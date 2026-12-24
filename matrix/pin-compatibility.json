@@ -1659,7 +1659,8 @@
    "id": "C-001",
    "severity": "critical",
    "title": "Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 feed 5 V into GPIO",
-   "pins": [
+   "pins": [],
+   "third_connector_pins": [
     94,
     96,
     98
@@ -15481,13 +15482,12 @@
    "population": "not fitted (DNC)",
    "status": "dnc",
    "compatibility": "conflict",
-   "divergence": "critical",
+   "divergence": "high",
    "conflict_ids": [
-    "C-001",
     "C-010",
     "C-020"
    ],
-   "conflict_severity": "critical",
+   "conflict_severity": "high",
    "treatment": "Leave unconnected; no carrier copper, pull-up or test pad.",
    "note": "Not used by the Rev A carrier baseline. See per-module rows for the pin's function.",
    "modules": {
@@ -15760,13 +15760,12 @@
    "population": "not fitted (DNC)",
    "status": "dnc",
    "compatibility": "conflict",
-   "divergence": "critical",
+   "divergence": "high",
    "conflict_ids": [
-    "C-001",
     "C-010",
     "C-020"
    ],
-   "conflict_severity": "critical",
+   "conflict_severity": "high",
    "treatment": "Leave unconnected; no carrier copper, pull-up or test pad.",
    "note": "Not used by the Rev A carrier baseline. See per-module rows for the pin's function.",
    "modules": {
@@ -16052,12 +16051,10 @@
    "carrier_net": "GND",
    "population": "baseline",
    "status": "baseline",
-   "compatibility": "conflict",
-   "divergence": "critical",
-   "conflict_ids": [
-    "C-001"
-   ],
-   "conflict_severity": "critical",
+   "compatibility": "universal",
+   "divergence": "none",
+   "conflict_ids": [],
+   "conflict_severity": "none",
    "treatment": "Bond every listed pin to the carrier ground plane at the connector with multiple vias.",
    "note": "Pin 167 is excluded on purpose: it is GND on seven modules but GPIOX_9 on Libre Alta/Solitude.",
    "modules": {

@@ -12,7 +12,8 @@ conflicts:
   - id: C-001
     severity: critical
     title: Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 feed 5 V into GPIO
-    pins: [94, 96, 98]
+    pins: []
+    third_connector_pins: [94, 96, 98]
     connector: "third connector J1 (not part of the 200-pin dual interface)"
     modules: [radxa-cm3, radxa-cm5, radxa-cm5-lite]
     summary: >-

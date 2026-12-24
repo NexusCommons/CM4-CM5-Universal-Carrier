@@ -2,16 +2,16 @@
 
 # Carrier Architecture — Rev A
 
-This document is the design intent behind [`data/carrier-contract.yaml`](../data/carrier-contract.yaml). The contract, not this prose, is what the generator and validator read.
+This document explains the Rev A carrier definition in [`data/carrier-contract.yaml`](../data/carrier-contract.yaml). The YAML contract is the machine-readable source of truth.
 
-## 1. Design principles
+## 1. Design approach
 
-1. **The matrix comes first.** Every carrier connection must be justified by at least one module needing it and no module being harmed by it. A pin only goes into the baseline if all nine modules agree on its electrical role or a documented profile element isolates it.
-2. **One board, one socket, install-time profiles.** Voltage rails and pin-role conflicts are resolved with physical jumpers/selectors, not firmware trust. A wrong `VSEL` or `RADXA_5V_HDMI` setting must be impossible to miss on the silkscreen and readme.
-3. **No raw SoC GPIO dependency.** Core functions use only dedicated interface pins. GPIO-heavy functions (40-pin header, HAT EEPROM, fan control, raw UART, ADC buttons) are excluded or optional DNP.
-4. **Conservative display and USB.** HDMI 0 and USB 2.0 are universal; USB 3.0 is an optional, module-specific assembly. No MIPI DSI, no eDP, no second HDMI.
-5. **Nothing back-feeds an unpowered module.** Carrier-side I/O power is load-switched and gated by the module's own 3.3 V output, which is otherwise used only as a reference/sense.
-6. **Everything is traceable.** Each pin cites a source ID. Unknowns are written as unknowns and tracked in the verification plan rather than filled with assumptions.
+1. **Baseline pins must have a common electrical role.** A pin enters the baseline only if all nine modules use it the same way or a documented profile selector isolates the difference.
+2. **Resolve voltage and pin-role differences in hardware.** Physical jumpers and selectors select the rail and route conflicting pins; firmware is not the safety mechanism.
+3. **Core functions avoid raw SoC GPIO.** GPIO-heavy functions (40-pin header, HAT EEPROM, fan control, raw UART, ADC buttons) are excluded or optional DNP.
+4. **HDMI 0 and USB 2.0 are the display and USB baseline.** USB 3.0 is an optional, module-specific assembly. No MIPI DSI, eDP or second HDMI.
+5. **Carrier I/O powers up only after the module is alive.** Carrier-side loads are switched and gated by the module's 3.3 V output; that output is otherwise used only as a reference/sense.
+6. **Every pin cites a source.** Undocumented behavior is recorded as undocumented and tracked in the verification plan.
 
 ## 2. Connector naming
 
@@ -86,6 +86,6 @@ Pins 84/86 (`CM_3V3`) and 88/90 (`CM_1V8`) are module outputs. Their current lim
 ## 8. Non-goals for Rev A
 
 - A production-ready carrier in one step.
-- Claiming all nine modules are drop-in compatible. They are **not**: this repository exists because they differ in dangerous ways.
+- Drop-in compatibility across all nine modules; the matrix records the differences.
 - Supporting every interface of every module. Rev A supports a conservative common subset and is honest about the rest.
 - A universal firmware image. The userspace is common; bootloaders, kernels and device trees are per-module.

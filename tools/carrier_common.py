@@ -187,6 +187,9 @@ def validate():
         for mid in c.get("modules", []):
             if mid not in mod_ids:
                 errors.append(f"conflict {c['id']}: unknown module {mid!r}")
+        for p in c.get("third_connector_pins", []):
+            if not isinstance(p, int) or not 1 <= p <= 100:
+                errors.append(f"conflict {c['id']}: bad third_connector_pin {p!r}")
         for p in c.get("pins", []):
             if not isinstance(p, int) or not 1 <= p <= 200:
                 errors.append(f"conflict {c['id']}: bad pin {p!r}")

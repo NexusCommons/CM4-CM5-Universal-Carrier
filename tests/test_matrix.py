@@ -96,8 +96,13 @@ class MatrixDataTests(unittest.TestCase):
         for cid in ("C-001", "C-002", "C-003", "C-005"):
             self.assertIn(cid, by_id)
             self.assertEqual(by_id[cid]["severity"], "critical")
-        self.assertEqual(by_id["C-001"]["pins"], [94, 96, 98])
+        self.assertEqual(by_id["C-001"]["pins"], [])
+        self.assertEqual(by_id["C-001"]["third_connector_pins"], [94, 96, 98])
         self.assertEqual(by_id["C-002"]["pins"], [167])
+        # Third-connector pins must not leak into the dual-interface pin conflicts.
+        self.assertNotIn("C-001", self.by_pin[94]["conflict_ids"])
+        self.assertNotIn("C-001", self.by_pin[96]["conflict_ids"])
+        self.assertNotIn("C-001", self.by_pin[98]["conflict_ids"])
 
     def test_radxa_cm5_lite_shares_pinout(self):
         for pin in range(1, 201):
@@ -117,6 +122,24 @@ class MatrixDataTests(unittest.TestCase):
         proc = subprocess.run([sys.executable, str(ROOT / "tools" / "build_matrix.py"), "--check"],
                               cwd=str(ROOT), capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_reference_tables_and_cards(self):
+        cards = {p.stem for p in (ROOT / "matrix" / "module-cards").glob("*.md")} - {"README"}
+        self.assertEqual(cards, set(cc.MODULE_ORDER))
+        support = cc.load_csv(ROOT / "matrix" / "support-matrix.csv")
+        self.assertEqual(len(support), 9)
+        self.assertEqual({r["module_id"] for r in support}, set(cc.MODULE_ORDER))
+        for r in support:
+            for k in ("eth0", "hdmi0", "usb2_host", "usb3_host", "sd", "nvme"):
+                self.assertIn(r[k], {"yes", "no", "optional", "verify", "lite_only"}, f"{r['module_id']}.{k}")
+        conflicts = cc.load_csv(ROOT / "matrix" / "conflicts.csv")
+        self.assertEqual(len(conflicts), 20)
+        c1 = next(r for r in conflicts if r["id"] == "C-001")
+        self.assertEqual((c1["pins"], c1["third_connector_pins"]), ("", "94;96;98"))
+        radxa_card = (ROOT / "matrix" / "module-cards" / "radxa-cm5.md").read_text(encoding="utf-8")
+        self.assertIn("RADXA_5V_HDMI", radxa_card)
+        self.assertIn("| 76 |", radxa_card)
+        self.assertNotIn("C-001", radxa_card)
 
     def test_netlist_covers_all_pins(self):
         rows = cc.load_csv(ROOT / "hardware" / "netlist" / "interface-netlist.csv")

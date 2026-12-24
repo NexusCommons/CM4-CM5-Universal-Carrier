@@ -393,17 +393,17 @@ body.drawer-open .drawer-overlay{opacity:1;pointer-events:auto}
   // Conflict cards
   const cg = $('#conflictGrid');
   cg.innerHTML = DATA.conflicts.slice().sort((a,b) => (SEV_ORDER[b.severity]-SEV_ORDER[a.severity]) || a.id.localeCompare(b.id)).map(c =>
-    `<article class="conflict" data-pin="${c.pins[0]}">
+    `<article class="conflict" data-pin="${c.pins.length ? c.pins[0] : ''}">
       <div class="cid">${esc(c.id)} · <span class="sev sev-${esc(c.severity)}">${esc(c.severity)}</span> · ${esc(c.status || '')}</div>
       <h3>${esc(c.title)}</h3>
       <p>${esc(c.hazard)}</p>
       <div class="rule"><b>Carrier rule:</b> ${esc(c.carrier_rule)}</div>
-      <div class="pinchips">${c.pins.map(p => `<span class="pinchip" data-jump="${p}">pin ${p}</span>`).join('')}</div>
+      <div class="pinchips">${c.pins.map(p => `<span class="pinchip" data-jump="${p}">pin ${p}</span>`).join('')}${(c.third_connector_pins || []).map(p => `<span class="pinchip" title="Radxa third connector J1, not part of the dual 200-pin interface">J1-${p}</span>`).join('')}</div>
     </article>`).join('');
   cg.addEventListener('click', e => {
     const jump = e.target.closest('[data-jump]');
     if(jump){ e.stopPropagation(); openPin(Number(jump.dataset.jump)); return; }
-    const card = e.target.closest('.conflict'); if(card) openPin(Number(card.dataset.pin));
+    const card = e.target.closest('.conflict'); if(card && card.dataset.pin) openPin(Number(card.dataset.pin));
   });
 
   render();
@@ -424,7 +424,7 @@ def generate(model) -> str:
             for m in model["modules"]
         ],
         "conflicts": [
-            {k: c[k] for k in ("id", "severity", "title", "pins", "hazard", "carrier_rule", "status")}
+            {k: c[k] for k in ("id", "severity", "title", "pins", "third_connector_pins", "hazard", "carrier_rule", "status") if k in c}
             for c in model["conflicts"]
         ],
         "pins": model["pins"],

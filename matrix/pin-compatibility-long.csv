@@ -836,15 +836,15 @@ pin,connector,module,module_key,signal,soc_signal,kind,voltage_v,direction,alt_f
 93,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,BOOT_SEL,BOOT_5,boot,1.8/3.3 (VIO),bidir,EMMC_D5; NOR_Q,BOOT_5 / BOOT_SEL via R88 4.7K: boot select strap,boot strap,board route via R88 4.7K,libre-pinout-alta,BOOT_RECOVERY,CM_BOOT_N,optional (DNP),conflict,high,C-009,high
 93,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,BOOT_SEL,BOOT_5,boot,1.8/3.3 (VIO),bidir,EMMC_D5; NOR_Q,BOOT_5 / BOOT_SEL via R88 4.7K: boot select strap,boot strap,board route via R88 4.7K,libre-pinout-solitude,BOOT_RECOVERY,CM_BOOT_N,optional (DNP),conflict,high,C-009,high
 93,A,Pine64 SOQuartz,soquartz,eMMC_CLKOUT,,boot,1.8/3.3 (VIO),in,,eMMC_CLKOUT / nRPIBOOT strap,verify,,pine-soquartz-pinout,BOOT_RECOVERY,CM_BOOT_N,optional (DNP),conflict,high,C-009,high
-94,A,Raspberry Pi Compute Module 4,pi_cm4,AnalogIP1,,analog,"analog (1.8/3.3, per bank)",in,,,,,rpi-cm4-datasheet,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-94,A,Raspberry Pi Compute Module 5,pi_cm5,CC1,,usb_cc,analog (CC),analog,,CC1: USB-C PD configuration channel (5 A at 5 V negotiation); not a boot strap,analog / CC,,rpi-cm5-datasheet,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-94,A,Radxa CM5,radxa_cm5,NC,,nc,-,nc,,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-94,A,Radxa CM5 Lite,radxa_cm5_lite,NC,,nc,-,nc,,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-94,A,Radxa CM3,radxa_cm3,NC,,nc,-,nc,,,,,radxa-cm3-pinout,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-94,A,ArmSoM CM5,armsom_cm5,ADC_VIN4_3V3,,analog,"analog (1.8/3.3, per bank)",in,,,,,armsom-cm5-pinlist,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-94,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,SARADC_CH2,SARADC_CH2,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R153 3.2K_1%,libre-pinout-alta,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-94,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,SARADC_CH2,SARADC_CH2,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R153 3.2K_1%,libre-pinout-solitude,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-94,A,Pine64 SOQuartz,soquartz,SARADC_VIN3,,analog,"analog (1.8/3.3, per bank)",in,,,,,pine-soquartz-pinout,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
+94,A,Raspberry Pi Compute Module 4,pi_cm4,AnalogIP1,,analog,"analog (1.8/3.3, per bank)",in,,,,,rpi-cm4-datasheet,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+94,A,Raspberry Pi Compute Module 5,pi_cm5,CC1,,usb_cc,analog (CC),analog,,CC1: USB-C PD configuration channel (5 A at 5 V negotiation); not a boot strap,analog / CC,,rpi-cm5-datasheet,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+94,A,Radxa CM5,radxa_cm5,NC,,nc,-,nc,,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+94,A,Radxa CM5 Lite,radxa_cm5_lite,NC,,nc,-,nc,,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+94,A,Radxa CM3,radxa_cm3,NC,,nc,-,nc,,,,,radxa-cm3-pinout,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+94,A,ArmSoM CM5,armsom_cm5,ADC_VIN4_3V3,,analog,"analog (1.8/3.3, per bank)",in,,,,,armsom-cm5-pinlist,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+94,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,SARADC_CH2,SARADC_CH2,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R153 3.2K_1%,libre-pinout-alta,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+94,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,SARADC_CH2,SARADC_CH2,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R153 3.2K_1%,libre-pinout-solitude,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+94,A,Pine64 SOQuartz,soquartz,SARADC_VIN3,,analog,"analog (1.8/3.3, per bank)",in,,,,,pine-soquartz-pinout,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
 95,A,Raspberry Pi Compute Module 4,pi_cm4,PI_LED_nPWR,,led,1.8/3.3 (VIO),out,,,,,rpi-cm4-datasheet,DNC,NC,not fitted (DNC),not-used,low,,none
 95,A,Raspberry Pi Compute Module 5,pi_cm5,LED_nPWR,,led,1.8/3.3 (VIO),out,,,,,rpi-cm5-datasheet,DNC,NC,not fitted (DNC),not-used,low,,none
 95,A,Radxa CM5,radxa_cm5,WIFI_LED,,led,1.8/3.3 (VIO),out,CIF_D9; FSPI_CS1N_M2; CAN2_TX_M0; UART5_RX_M1; SPI3_CS1_M3; GPIO3_C5_u,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),not-used,low,,none
@@ -854,15 +854,15 @@ pin,connector,module,module_key,signal,soc_signal,kind,voltage_v,direction,alt_f
 95,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,VDDAO_LED_RED,VDDAO_LED_RED,led,1.8/3.3 (VIO),out,,,,,libre-pinout-alta,DNC,NC,not fitted (DNC),not-used,low,,none
 95,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,VDDAO_LED_RED,VDDAO_LED_RED,led,1.8/3.3 (VIO),out,,,,,libre-pinout-solitude,DNC,NC,not fitted (DNC),not-used,low,,none
 95,A,Pine64 SOQuartz,soquartz,WORK_LED,,led,1.8/3.3 (VIO),out,transistor collector pin,,,raw: WORK_LED (transistor collector pin),pine-soquartz-pinout,DNC,NC,not fitted (DNC),not-used,low,,none
-96,A,Raspberry Pi Compute Module 4,pi_cm4,AnalogIP0,,analog,"analog (1.8/3.3, per bank)",in,,,,,rpi-cm4-datasheet,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-96,A,Raspberry Pi Compute Module 5,pi_cm5,CC2,,usb_cc,analog (CC),analog,,CC2: USB-C PD configuration channel (5 A at 5 V negotiation); not a boot strap,analog / CC,,rpi-cm5-datasheet,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-96,A,Radxa CM5,radxa_cm5,SARADC_VIN4,,analog,"analog (1.8/3.3, per bank)",in,SARADC_IN4,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-96,A,Radxa CM5 Lite,radxa_cm5_lite,SARADC_VIN4,,analog,"analog (1.8/3.3, per bank)",in,SARADC_IN4,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-96,A,Radxa CM3,radxa_cm3,NC,,nc,-,nc,,,,,radxa-cm3-pinout,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-96,A,ArmSoM CM5,armsom_cm5,ADC_VIN5_3V3,,analog,"analog (1.8/3.3, per bank)",in,,,,,armsom-cm5-pinlist,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-96,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,SARADC_CH3,SARADC_CH3,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R171 3.2K_1%,libre-pinout-alta,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-96,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,SARADC_CH3,SARADC_CH3,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R171 3.2K_1%,libre-pinout-solitude,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
-96,A,Pine64 SOQuartz,soquartz,SARADC_VIN2,,analog,"analog (1.8/3.3, per bank)",in,,,,,pine-soquartz-pinout,DNC,NC,not fitted (DNC),conflict,critical,C-001;C-010;C-020,critical
+96,A,Raspberry Pi Compute Module 4,pi_cm4,AnalogIP0,,analog,"analog (1.8/3.3, per bank)",in,,,,,rpi-cm4-datasheet,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+96,A,Raspberry Pi Compute Module 5,pi_cm5,CC2,,usb_cc,analog (CC),analog,,CC2: USB-C PD configuration channel (5 A at 5 V negotiation); not a boot strap,analog / CC,,rpi-cm5-datasheet,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+96,A,Radxa CM5,radxa_cm5,SARADC_VIN4,,analog,"analog (1.8/3.3, per bank)",in,SARADC_IN4,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+96,A,Radxa CM5 Lite,radxa_cm5_lite,SARADC_VIN4,,analog,"analog (1.8/3.3, per bank)",in,SARADC_IN4,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+96,A,Radxa CM3,radxa_cm3,NC,,nc,-,nc,,,,,radxa-cm3-pinout,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+96,A,ArmSoM CM5,armsom_cm5,ADC_VIN5_3V3,,analog,"analog (1.8/3.3, per bank)",in,,,,,armsom-cm5-pinlist,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+96,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,SARADC_CH3,SARADC_CH3,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R171 3.2K_1%,libre-pinout-alta,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+96,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,SARADC_CH3,SARADC_CH3,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R171 3.2K_1%,libre-pinout-solitude,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
+96,A,Pine64 SOQuartz,soquartz,SARADC_VIN2,,analog,"analog (1.8/3.3, per bank)",in,,,,,pine-soquartz-pinout,DNC,NC,not fitted (DNC),conflict,high,C-010;C-020,high
 97,A,Raspberry Pi Compute Module 4,pi_cm4,Camera_GPIO,,gpio,1.8/3.3 (VIO),bidir,,,,,rpi-cm4-datasheet,DNC,NC,not fitted (DNC),not-used,high,,none
 97,A,Raspberry Pi Compute Module 5,pi_cm5,CAM_GPIO0,,gpio,1.8/3.3 (VIO),bidir,PWM1[2]; GPCLK[3]; VBUS_EN; I2C4_SDA; AUDIO_IN_CLK; SYS_RIO2[0]; PROC_RIO2[0],,,,rpi-cm5-datasheet,DNC,NC,not fitted (DNC),not-used,high,,none
 97,A,Radxa CM5,radxa_cm5,USB_HOST_PWREN_H,,usb_ctrl,VIO (verify),out,PCIE20X1_1_CLKREQN_M2; DP0_HPDIN_M2; I2C2_SDA_M4; UART6_RX_M1; SPI4_MISO_M2; GPIO1_A0_d,,,,radxa-cm5-pinout,DNC,NC,not fitted (DNC),not-used,high,,none
@@ -872,15 +872,15 @@ pin,connector,module,module_key,signal,soc_signal,kind,voltage_v,direction,alt_f
 97,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,CSI_GPIO,GPIOAO_5,csi,diff,in,IR_REMOTE_IN; PWMAO_D,,pull-up at reset (bank VDDIO_AO),,libre-pinout-alta,DNC,NC,not fitted (DNC),not-used,high,,none
 97,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,CSI_GPIO,GPIOAO_5,csi,diff,in,IR_REMOTE_INPUT; PWMAO_D,,pull-up at reset (bank VDDIO_AO),,libre-pinout-solitude,DNC,NC,not fitted (DNC),not-used,high,,none
 97,A,Pine64 SOQuartz,soquartz,CAMERA_PDN_L,,csi,diff,in,,,,,pine-soquartz-pinout,DNC,NC,not fitted (DNC),not-used,high,,none
-98,A,Raspberry Pi Compute Module 4,pi_cm4,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet,PWR_GND,GND,baseline,conflict,critical,C-001,critical
-98,A,Raspberry Pi Compute Module 5,pi_cm5,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet,PWR_GND,GND,baseline,conflict,critical,C-001,critical
-98,A,Radxa CM5,radxa_cm5,GND,,gnd,0,passive,,,,,radxa-cm5-pinout,PWR_GND,GND,baseline,conflict,critical,C-001,critical
-98,A,Radxa CM5 Lite,radxa_cm5_lite,GND,,gnd,0,passive,,,,,radxa-cm5-pinout,PWR_GND,GND,baseline,conflict,critical,C-001,critical
-98,A,Radxa CM3,radxa_cm3,GND,,gnd,0,passive,,,,,radxa-cm3-pinout,PWR_GND,GND,baseline,conflict,critical,C-001,critical
-98,A,ArmSoM CM5,armsom_cm5,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist,PWR_GND,GND,baseline,conflict,critical,C-001,critical
-98,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,GND,GND,gnd,0,passive,,,,,libre-pinout-alta,PWR_GND,GND,baseline,conflict,critical,C-001,critical
-98,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,GND,GND,gnd,0,passive,,,,,libre-pinout-solitude,PWR_GND,GND,baseline,conflict,critical,C-001,critical
-98,A,Pine64 SOQuartz,soquartz,GND,,gnd,0,passive,,,,,pine-soquartz-pinout,PWR_GND,GND,baseline,conflict,critical,C-001,critical
+98,A,Raspberry Pi Compute Module 4,pi_cm4,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet,PWR_GND,GND,baseline,universal,none,,none
+98,A,Raspberry Pi Compute Module 5,pi_cm5,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet,PWR_GND,GND,baseline,universal,none,,none
+98,A,Radxa CM5,radxa_cm5,GND,,gnd,0,passive,,,,,radxa-cm5-pinout,PWR_GND,GND,baseline,universal,none,,none
+98,A,Radxa CM5 Lite,radxa_cm5_lite,GND,,gnd,0,passive,,,,,radxa-cm5-pinout,PWR_GND,GND,baseline,universal,none,,none
+98,A,Radxa CM3,radxa_cm3,GND,,gnd,0,passive,,,,,radxa-cm3-pinout,PWR_GND,GND,baseline,universal,none,,none
+98,A,ArmSoM CM5,armsom_cm5,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist,PWR_GND,GND,baseline,universal,none,,none
+98,A,Libre Computer Alta Compute Module (AML-A311D-CM),libre_alta,GND,GND,gnd,0,passive,,,,,libre-pinout-alta,PWR_GND,GND,baseline,universal,none,,none
+98,A,Libre Computer Solitude Compute Module (AML-S905D3-CM),libre_solitude,GND,GND,gnd,0,passive,,,,,libre-pinout-solitude,PWR_GND,GND,baseline,universal,none,,none
+98,A,Pine64 SOQuartz,soquartz,GND,,gnd,0,passive,,,,,pine-soquartz-pinout,PWR_GND,GND,baseline,universal,none,,none
 99,A,Raspberry Pi Compute Module 4,pi_cm4,GLOBAL_EN,,ctrl,1.8/3.3 (VIO),in,,GLOBAL_EN: must rise after +5 V for power-up; drive low for lowest-power shutdown,input; internal RC delay,,rpi-cm4-datasheet,PWR_KEY,CM_PWR_KEY_N,baseline,conflict,medium,C-008,medium
 99,A,Raspberry Pi Compute Module 5,pi_cm5,PMIC_Enable,,ctrl,1.8/3.3 (VIO),in,,PMIC_Enable: must rise after 5 V rail; drive low for lowest-power shutdown,input; internally pulled up 100 k to 5 V,,rpi-cm5-datasheet,PWR_KEY,CM_PWR_KEY_N,baseline,conflict,medium,C-008,medium
 99,A,Radxa CM5,radxa_cm5,PWRON_L,,ctrl,1.8/3.3 (VIO),in,,"PWRON_L: PMIC power-on key input, active low",verify,,radxa-cm5-pinout,PWR_KEY,CM_PWR_KEY_N,baseline,conflict,medium,C-008,medium

@@ -96,4 +96,4 @@ Open an issue using the “Hardware verification” form (or the closest issue t
 - test(s) run, instruments used, measured values (min/typ/max), pass/fail,
 - photos/scope captures where useful, and any matrix correction.
 
-A failed or surprising result is valuable. If a bench result contradicts the matrix, update `data/pinout/<module>.csv`, `data/conflicts.yaml` and this plan in the same pull request, then rebuild.
+If a bench result contradicts the matrix, update `data/pinout/<module>.csv`, `data/conflicts.yaml` and this plan in the same pull request, then rebuild.

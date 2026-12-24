@@ -108,6 +108,159 @@ def generate(model) -> dict[str, str]:
             })
     out["matrix/pin-compatibility-long.csv"] = csv_text(LONG_COLS, long_rows)
 
+    # ---- tabular registers ------------------------------------------------
+    conflict_rows = []
+    for c in conflicts:
+        conflict_rows.append({
+            "id": c["id"], "severity": c["severity"], "status": c.get("status", ""),
+            "pins": ";".join(str(p) for p in c["pins"]), "third_connector_pins": ";".join(str(p) for p in c.get("third_connector_pins", [])),
+            "modules": ";".join(c["modules"]),
+            "title": c["title"], "hazard": c["hazard"], "carrier_rule": c["carrier_rule"],
+            "sources": ";".join(c.get("sources", [])),
+        })
+    out["matrix/conflicts.csv"] = csv_text(
+        ["id", "severity", "status", "pins", "third_connector_pins", "modules", "title", "hazard", "carrier_rule", "sources"],
+        conflict_rows)
+
+    module_rows = []
+    for m in modules:
+        p = m["power"]
+        module_rows.append({
+            "id": m["id"], "short_name": m["short_name"], "name": m["name"], "vendor": m["vendor"],
+            "soc": m["soc"], "cpu": m["cpu"], "gpu": m.get("gpu") or "", "npu": m.get("npu") or "",
+            "arch": m["arch"], "connectors": m["connectors"], "third_connector": str(m["third_connector"]).lower(),
+            "recommended_v": p["recommended_v"], "min_v": "" if p["min_v"] is None else p["min_v"],
+            "max_v": "" if p["max_v"] is None else p["max_v"], "budget_a": p["budget_a"],
+            "profile": p.get("profile", ""), "pinout_revision": m["pinout_revision"], "status": m["status"],
+            "sources": ";".join(m.get("sources", [])),
+        })
+    out["matrix/modules.csv"] = csv_text(
+        ["id", "short_name", "name", "vendor", "soc", "cpu", "gpu", "npu", "arch", "connectors",
+         "third_connector", "recommended_v", "min_v", "max_v", "budget_a", "profile",
+         "pinout_revision", "status", "sources"], module_rows)
+
+    # ---- one-page module quick cards -------------------------------------
+    profile_dir = ROOT / "software" / "profiles"
+    card_index = ["# Module Quick Cards", "",
+                  "Generated from `data/pinout/`, `data/conflicts.yaml`, `data/modules.yaml` and `software/profiles/`. "
+                  "Do not edit by hand.", "",
+                  "| Module | SoC | Rail profile | Card | Source pinout | Capability profile |", "|---|---|---|---|---|---|"]
+    for m in modules:
+        mid = m["id"]
+        card = f"{mid}.md"
+        prof = json.loads((profile_dir / f"{mid}.json").read_text(encoding="utf-8"))
+        card_index.append(
+            f"| {md_escape(m['short_name'])} | {md_escape(m['soc'])} | {prof['rail_profile']} | "
+            f"[{card}]({card}) | [`data/pinout/{mid}.csv`](../../data/pinout/{mid}.csv) | "
+            f"[`software/profiles/{mid}.json`](../../software/profiles/{mid}.json) |")
+        S = [f"# {m['name']}", "",
+             f"**Vendor:** {m['vendor']} · **SoC:** {m['soc']} · **CPU:** {m['cpu']} · "
+             f"**GPU:** {m.get('gpu') or '—'} · **NPU:** {m.get('npu') or '—'}", "",
+             f"**Connectors:** {m['connectors']}"
+             + (" (third connector not populated on carrier)" if m["third_connector"] else "")
+             + f" · **Pinout revision:** {m['pinout_revision']} · **Status:** {m['status']}", "",
+             f"**Carrier designators:** " + "; ".join(f"{k}: {v}" for k, v in m["connector_designators"].items()), ""]
+        # Carrier profile
+        p = m["power"]
+        j = prof["jumpers"]
+        S += ["## Carrier profile", "",
+              "| Setting | Value |", "|---|---|",
+              f"| Rail profile | `{prof['rail_profile']}` — {p['recommended_v']:.1f} V recommended"
+              + (f", range {p['min_v']}–{p['max_v']} V" if p.get("min_v") is not None and p.get("max_v") is not None else "")
+              + " |",
+              f"| Module power pins | {', '.join(str(x) for x in p['rail_pins'])} (`{p['pin_name']}`) |",
+              f"| Carrier rail budget | {p['budget_a']:.1f} A |",
+              f"| `VSEL` | `{j['vsel']}` |",
+              f"| `RADXA_5V_HDMI` (pin 106) | `{j['radxa_5v_hdmi']}` |",
+              f"| `SD_DET_VBAT` (pin 76) | `{j['sd_det_vbat']}` |",
+              f"| `VREF_SEL` (pin 78) | `{j.get('vref_sel', '3V3')}` — {md_escape(p.get('io_ref_note',''))} |",
+              f"| `USB2_ROLE` | `{j.get('usb2_role', 'host')}` |",
+              f"| `USB3_CM5` block | `{j.get('usb3_cm5', 'dnp')}` |", ""]
+        if prof.get("notes"):
+            S += ["Profile notes:", ""] + [f"- {n}" for n in prof["notes"]] + [""]
+        # Feature status
+        S += ["## Carrier features", "", "| Feature | Status |", "|---|---|"]
+        for k, v in prof["features"].items():
+            S.append(f"| `{k}` | {v} |")
+        S += ["", "Status values: `yes` (wired, bench verification tracked separately), `optional` (DNP/assembly option), "
+              "`verify` (bench-verify before claiming), `lite_only`, `no`.", ""]
+        # Special pins: profile-controlled pins for every module, plus curated conflicts that name this module
+        profile_pins = {p for b in contract["blocks"] if b["status"] == "profile" for p in b["pins"]}
+        pin_conf = {}
+        for p_rec in pins:
+            relevant = [c for c in conflicts if p_rec["pin"] in c["pins"] and mid in c["modules"]]
+            if relevant or p_rec["pin"] in profile_pins:
+                pin_conf[p_rec["pin"]] = (p_rec, relevant)
+        S += ["## Special pins and carrier rules", ""]
+        if pin_conf:
+            S += ["| Pin | Signal | Carrier net | Carrier rule / treatment | Conflicts |", "|---|---|---|---|---|"]
+            for pin in sorted(pin_conf):
+                p_rec, relevant = pin_conf[pin]
+                mp = p_rec["modules"][mid]
+                if p_rec["block"] != "DNC":
+                    rule = p_rec["treatment"]
+                elif relevant:
+                    top = max(relevant, key=lambda c: cc.SEVERITY_ORDER[c["severity"]])
+                    rule = top["carrier_rule"]
+                else:
+                    rule = p_rec["treatment"]
+                cids = [c["id"] for c in relevant]
+                S.append(f"| {pin} | `{md_escape(mp['signal'])}` | `{md_escape(p_rec['carrier_net'])}` | "
+                         f"{md_escape(trunc(rule, 190))} | {', '.join(cids) or '—'} |")
+        else:
+            S.append("No profile or conflict pins target this module directly.")
+        S.append("")
+        # Boot/control pins
+        boot_rows = [(p_rec, p_rec["modules"][mid]) for p_rec in pins
+                     if p_rec["modules"][mid]["boot_function"]]
+        S += ["## Boot, strap and control pins", ""]
+        if boot_rows:
+            S += ["| Pin | Signal | Boot / strap behavior | Reset / strap state |", "|---|---|---|---|"]
+            for p_rec, mp in boot_rows:
+                S.append(f"| {p_rec['pin']} | `{md_escape(mp['signal'])}` | {md_escape(mp['boot_function'])} | "
+                         f"{md_escape(mp['reset_state'] or '—')} |")
+        else:
+            S.append("No boot-strap behavior is documented for this module in the reviewed source.")
+        S += ["", "Blank or omitted pins are documented in the full matrix. Reset pulls for ordinary GPIOs are in "
+              "[`matrix/pin-compatibility-long.csv`](../../matrix/pin-compatibility-long.csv).", ""]
+        # Caveats
+        if m.get("caveats"):
+            S += ["## Module caveats", ""] + [f"- {c}" for c in m["caveats"]] + [""]
+        # Sources
+        S += ["## Sources", ""]
+        for sid in m.get("sources", []):
+            src = model["sources"].get(sid, {})
+            S.append(f"- `{sid}` — [{src.get('title', sid)}]({src.get('url','')})"
+                     + (f" ({src.get('doc_id') or src.get('revision')})" if (src.get('doc_id') or src.get('revision')) else ""))
+        S += ["", "See [`docs/REFERENCES.md`](../../docs/REFERENCES.md) for what each source covers.", ""]
+        out[f"matrix/module-cards/{card}"] = "\n".join(S)
+    out["matrix/module-cards/README.md"] = "\n".join(card_index) + "\n"
+
+    # ---- module selection / support matrix -------------------------------
+    support_rows = []
+    for m in modules:
+        prof = json.loads((profile_dir / f"{m['id']}.json").read_text(encoding="utf-8"))
+        row = {"module_id": m["id"], "module": m["short_name"], "soc": m["soc"],
+               "npu": m.get("npu") or "—", "rail_profile": prof["rail_profile"]}
+        row.update(prof["features"])
+        support_rows.append(row)
+    feature_order = list(support_rows[0].keys())[5:] if support_rows else []
+    support_cols = ["module_id", "module", "soc", "npu", "rail_profile"] + feature_order
+    out["matrix/support-matrix.csv"] = csv_text(support_cols, support_rows)
+    primary_feats = ["eth0", "hdmi0", "usb2_host", "usb2_device", "usb3_host", "sd", "nvme", "hdmi1", "dsi", "gpio_header"]
+    SM = ["# Module Support Matrix", "",
+          "Generated from `software/profiles/*.json` and `data/modules.yaml`. `yes` = wired on Rev A; "
+          "`optional` = requires a DNP/assembly option; `verify` = bench-verify before claiming; "
+          "`lite_only` = only on the Lite (no-eMMC) SKU; `no` = not supported.", "",
+          "| Module | SoC | NPU | Rail | " + " | ".join(f"`{f}`" for f in primary_feats) + " |",
+          "|---|---|---|---|" + "---|" * len(primary_feats)]
+    for row in support_rows:
+        SM.append(f"| [{row['module']}](module-cards/{row['module_id']}.md) | {row['soc']} | {row['npu']} | "
+                  f"{row['rail_profile']} | " + " | ".join(row[f] for f in primary_feats) + " |")
+    SM += ["", "Full per-feature status (including `eth_leds`, `debug_uart`, `aux_i2c`, `boot_recovery`, "
+           "`eeprom_wp`, `csi`, `edp`, `fan`, `usb_pd`, `analog_audio`) is in [`support-matrix.csv`](support-matrix.csv).", ""]
+    out["matrix/support-matrix.md"] = "\n".join(SM)
+
     # ---- interface netlist (schematic source of truth) --------------------
     net_rows = [{"pin": p["pin"], "connector": p["connector"], "carrier_net": p["carrier_net"],
                  "carrier_block": p["block"], "population": p["population"]} for p in pins]
@@ -219,7 +372,11 @@ def generate(model) -> dict[str, str]:
     S += ["## Conflict register", "",
           "| ID | Severity | Pins | Title | Hazard | Carrier rule |", "|---|---|---|---|---|---|"]
     for c in sorted(conflicts, key=lambda c: (-cc.SEVERITY_ORDER[c["severity"]], c["id"])):
-        S.append(f"| {c['id']} | **{c['severity']}** | {md_escape(', '.join(str(p) for p in c['pins']))} | "
+        if c["pins"]:
+            pin_label = ", ".join(str(p) for p in c["pins"])
+        else:
+            pin_label = "J1 (third connector): " + ", ".join(str(p) for p in c.get("third_connector_pins", []))
+        S.append(f"| {c['id']} | **{c['severity']}** | {md_escape(pin_label)} | "
                  f"{md_escape(c['title'])} | {md_escape(trunc(c['hazard'], 160))} | {md_escape(trunc(c['carrier_rule'], 220))} |")
     S += ["", "Full hazard analysis and sources: [`../data/conflicts.yaml`](../data/conflicts.yaml) and "
           "[`../docs/conflicts.md`](../docs/conflicts.md).", ""]
@@ -243,10 +400,13 @@ def generate(model) -> dict[str, str]:
           "severity. A `low` rating means the pin has the same electrical role but different vendor names or options; "
           "it is not a failure risk by itself.", ""]
     S += ["## How to read the matrix", "",
+          "- `matrix/module-cards/<module>.md` — one-page per-module reference: carrier profile, feature status, special pins, boot pins and caveats.",
+          "- `matrix/support-matrix.md` / `.csv` — module-selection feature status table.",
           "- `matrix/by-pin/pins-*.md` — human-readable 25-pin slices with all nine modules side by side.",
           "- `matrix/pin-compatibility.csv` — wide table, one row per pin (best for spreadsheets).",
           "- `matrix/pin-compatibility-long.csv` — one row per pin-module (best for filtering/pivoting).",
           "- `matrix/pin-compatibility.json` — full data incl. alternate functions, boot notes and contract metadata.",
+          "- `matrix/conflicts.csv` and `matrix/modules.csv` — conflict register and module catalog as flat tables.",
           "- `data/pinout/<module>.csv` — editable source of truth for each module (do not edit generated matrix files).",
           "- `hardware/netlist/interface-netlist.csv` — derived carrier pin → net list for schematic capture.",
           "", "> Blank `boot_function` / `reset_state` means no boot-strap behavior was documented in the reviewed "
@@ -324,6 +484,10 @@ def main(argv=None):
         for p in BY_PIN.glob("pins-*.md"):
             if p.name not in expected:
                 p.unlink()
+    expected_cards = {Path(rel).name for rel in outputs if rel.startswith("matrix/module-cards/")}
+    for p in (MATRIX / "module-cards").glob("*.md"):
+        if p.name not in expected_cards:
+            p.unlink()
     print(f"Wrote {len(outputs)} files. {len(model['pins'])} pins × {len(model['modules'])} modules; "
           f"{len(model['conflicts'])} conflicts; 0 errors.")
     for w in warnings:

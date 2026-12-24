@@ -9,17 +9,17 @@
   "profile selector": 2
  },
  "compatibility": {
-  "universal": 95,
+  "universal": 96,
   "optional": 8,
-  "conflict": 44,
+  "conflict": 43,
   "not-used": 53
  },
  "divergence": {
-  "none": 49,
+  "none": 50,
   "low": 65,
-  "high": 53,
+  "high": 55,
   "medium": 27,
-  "critical": 6
+  "critical": 3
  },
  "conflicts": 20,
  "conflicts_by_severity": {

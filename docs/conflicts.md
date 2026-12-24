@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
-# Conflict Register — What Breaks If You Copy the Pi Reference
+# Conflict Register
 
-The matrix is only useful if it changes the design. This page explains the hazards behind the 20 curated entries in [`data/conflicts.yaml`](../data/conflicts.yaml). The generated [matrix summary](../matrix/summary.md) has the full table; each pin page in [`matrix/by-pin/`](../matrix/by-pin/README.md) shows the per-module view.
+This page documents the hazards behind the 20 curated entries in [`data/conflicts.yaml`](../data/conflicts.yaml), their carrier rules and their sources. The generated [matrix summary](../matrix/summary.md) has the full table; each pin page in [`matrix/by-pin/`](../matrix/by-pin/README.md) shows the per-module view.
 
 Severity: **critical** = plausible module damage or unbootable board; **high** = function failure or strap disturbance; **medium** = profile/configuration trap; **low** = documentation/usability mismatch. `status` is one of `mitigated-by-design`, `verify-hardware`, `profile-option`.
 
@@ -12,20 +12,20 @@ Severity: **critical** = plausible module damage or unbootable board; **high** =
 
 Radxa’s own FAQ and hardware-interface warning are unambiguous: do not put a Radxa CM5 on a Radxa CM3 IO board, because the CM3 baseboard feeds 5 V to third-connector pins 94/96/98 (`USB_5V_IN`), while those pins are **GPIO** on the Radxa CM5. The result is module damage.
 
-This repository treats that warning as a hard constraint:
+Rev A applies that warning as a hard constraint:
 
 - No third socket is fitted.
 - No 5 V net or pull-up reaches any third-connector pin.
 - A third-connector keepout is a mechanical requirement (see [`mechanical.md`](mechanical.md)).
-- The carrier never copies Radxa CM3 IO board power wiring.
+- The carrier does not reuse Radxa CM3 IO board power wiring.
 
-This is probably the single most important reason the project is not “just make a CM4 carrier that also fits Radxa”. [Sources: `radxa-cm5-faq`, `radxa-cm5-hardware-interface`, `radxa-cm3-datasheet`, `radxa-cm3-pinout`.]
+[Sources: `radxa-cm5-faq`, `radxa-cm5-hardware-interface`, `radxa-cm3-datasheet`, `radxa-cm3-pinout`.]
 
 ### C-002 — Pin 167 is GND on seven modules, GPIOX_9 on Libre
 
 Raspberry Pi CM4/CM5, Radxa CM3/CM5, ArmSoM CM5 and SOQuartz all tie pin 167 to ground. Libre Computer’s official pin data for Alta and Solitude assigns pin 167 to **GPIOX_9** (alternates include PCM_IN and SPI_A_MISO). A standard CM4/CM5 carrier grounds that pin.
 
-Rev A leaves **pin 167 unconnected**. There are 50 other ground pins, so nothing is lost electrically. This is exactly the kind of exception Libre’s own product page hints at when it says the modules fit CM4/CM5 IO boards “with the exceptions their specifications list”; the matrix makes the exception explicit. Verify with Libre before fabrication. [Sources: `libre-hardware-gpio`, `libre-pinout-alta`, `libre-pinout-solitude`, `libre-cm4-io-compat`.]
+Rev A leaves **pin 167 unconnected**; 50 other ground pins remain bonded. Libre's product page notes that the modules fit CM4/CM5 IO boards “with the exceptions their specifications list”; pin 167 is one such exception. Verify with Libre before fabrication. [Sources: `libre-hardware-gpio`, `libre-pinout-alta`, `libre-pinout-solitude`, `libre-cm4-io-compat`.]
 
 ### C-003 — Pin 76 is Pi CM5 RTC battery, not SD card detect
 
