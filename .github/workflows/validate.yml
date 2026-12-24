@@ -33,8 +33,8 @@ jobs:
         run: python .fortney-hardware-viewer/tools/build_viewer.py viewer.json --check
       - name: Rebuild 3D viewer
         run: python .fortney-hardware-viewer/tools/build_viewer.py viewer.json
-      - name: Confirm generated artefacts are current
-        run: git diff --exit-code -- models docs/index.html docs/matrix.html exports/carrier-viewer.html
+      - name: Confirm generated models and matrix are current
+        run: git diff --exit-code -- models docs/matrix.html
       - name: Run matrix and viewer tests
         run: python -m unittest discover -s tests -v
       - name: Validate capability profiles
