@@ -8,9 +8,11 @@ outlines and labels only.  No copper routing is drawn or implied.
 """
 from __future__ import annotations
 
-import io
 import math
+import struct
+import zlib
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 from concept_layout import (
@@ -221,9 +223,37 @@ class Surface:
         return self
 
     def png(self) -> bytes:
-        buf = io.BytesIO()
-        self.img.save(buf, format="PNG", optimize=False, compress_level=9)
-        return buf.getvalue()
+        """Encode as a deterministic 8-bit indexed PNG with one transparent palette entry.
+
+        The concept artwork uses flat sRGB colours and a hard alpha mask, so an indexed
+        palette is lossless and much smaller than RGBA.  Writing the PNG chunks and using
+        filter type 0 directly avoids platform-dependent encoder/filter heuristics.
+        """
+        return encode_indexed_png(self.img)
+
+
+def _png_chunk(kind: bytes, data: bytes) -> bytes:
+    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+
+
+def encode_indexed_png(img: Image.Image) -> bytes:
+    rgba = np.asarray(img.convert("RGBA"), dtype=np.uint8)
+    h, w, _ = rgba.shape
+    rgb = rgba[..., :3]
+    opaque = rgba[..., 3] >= 128
+    colors = rgb[opaque].reshape(-1, 3)
+    uniq, inverse = np.unique(colors, axis=0, return_inverse=True)
+    if len(uniq) > 255:
+        raise ValueError(f"indexed PNG palette overflow: {len(uniq)} opaque colours")
+    indices = np.zeros((h, w), dtype=np.uint8)
+    indices[opaque] = (inverse.reshape(-1) + 1).astype(np.uint8)
+    raw = b"".join(b"\x00" + indices[y].tobytes() for y in range(h))
+    compressed = zlib.compress(raw, 9)
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, 3, 0, 0, 0)  # indexed colour, filter 0, no interlace
+    plte = b"\x00\x00\x00" + uniq.astype(np.uint8).tobytes()
+    trns = b"\x00"  # palette index 0 is transparent; the remaining entries are opaque
+    return (b"\x89PNG\r\n\x1a\n" + _png_chunk(b"IHDR", ihdr) + _png_chunk(b"PLTE", plte)
+            + _png_chunk(b"tRNS", trns) + _png_chunk(b"IDAT", compressed) + _png_chunk(b"IEND", b""))
 
 
 # ------------------------------------------------------------------ carrier
