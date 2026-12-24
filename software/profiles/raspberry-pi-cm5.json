@@ -1,0 +1,45 @@
+{
+  "schema": "fortney.carrier-capability/v1",
+  "module_id": "raspberry-pi-cm5",
+  "module_name": "Raspberry Pi Compute Module 5",
+  "carrier_rev": "rev-a",
+  "rail_profile": "5v0",
+  "jumpers": {
+    "vsel": "5V0",
+    "radxa_5v_hdmi": "open",
+    "sd_det_vbat": "VBAT",
+    "vref_sel": "3V3",
+    "boot_recovery": "open",
+    "eeprom_wp": "open",
+    "usb2_role": "host",
+    "usb3_cm5": "dnp"
+  },
+  "features": {
+    "eth0": "yes",
+    "hdmi0": "yes",
+    "usb2_host": "yes",
+    "usb2_device": "optional",
+    "usb3_host": "optional",
+    "sd": "lite_only",
+    "nvme": "yes",
+    "eth_leds": "optional",
+    "debug_uart": "optional",
+    "aux_i2c": "optional",
+    "boot_recovery": "optional",
+    "eeprom_wp": "optional",
+    "hdmi1": "no",
+    "dsi": "no",
+    "csi": "no",
+    "edp": "no",
+    "gpio_header": "no",
+    "fan": "no",
+    "usb_pd": "no",
+    "analog_audio": "no"
+  },
+  "notes": [
+    "SD_DET_VBAT = VBAT connects the CR2032 holder to pin 76; never fit SD_DET here.",
+    "microSD is available only on CM5 Lite; non-Lite modules boot from eMMC.",
+    "USB 3.0 host is the DNP CM5-only assembly on pins 111/128/130/134/136/140/142 (port 0); fit usb3_cm5 = fitted only with the DNP parts populated.",
+    "Pins 94/96 (USB-C CC/PD) are not connected; the carrier does not negotiate 5 V/5 A."
+  ]
+}

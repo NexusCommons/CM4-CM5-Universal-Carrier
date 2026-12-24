@@ -1,0 +1,45 @@
+{
+  "schema": "fortney.carrier-capability/v1",
+  "module_id": "radxa-cm5",
+  "module_name": "Radxa CM5",
+  "carrier_rev": "rev-a",
+  "rail_profile": "4v0",
+  "jumpers": {
+    "vsel": "4V0",
+    "radxa_5v_hdmi": "fitted",
+    "sd_det_vbat": "OPEN",
+    "vref_sel": "3V3",
+    "boot_recovery": "open",
+    "eeprom_wp": "open",
+    "usb2_role": "host",
+    "usb3_cm5": "dnp"
+  },
+  "features": {
+    "eth0": "yes",
+    "hdmi0": "yes",
+    "usb2_host": "yes",
+    "usb2_device": "optional",
+    "usb3_host": "no",
+    "sd": "no",
+    "nvme": "verify",
+    "eth_leds": "optional",
+    "debug_uart": "optional",
+    "aux_i2c": "optional",
+    "boot_recovery": "no",
+    "eeprom_wp": "no",
+    "hdmi1": "no",
+    "dsi": "no",
+    "csi": "no",
+    "edp": "no",
+    "gpio_header": "no",
+    "fan": "no",
+    "usb_pd": "no",
+    "analog_audio": "no"
+  },
+  "notes": [
+    "RADXA_5V_HDMI must be fitted on the 4.0 V rail profile; it feeds 5 V to pin 106.",
+    "SDMMC_DET_L is on third connector J1 pin 74, which the carrier does not populate; microSD boot is not supported in Rev A. Use onboard eMMC or NVMe.",
+    "USB 3 / Type-C is on J1 and not available on the carrier; usb3_host is no.",
+    "NVMe support is verify until PCIe control levels (pins 102/109) are measured and M.2 PERST#/CLKREQ# conditioning is confirmed."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "fortney.carrier-capability/v1",
+  "module_id": "libre-alta",
+  "module_name": "Libre Computer Alta Compute Module (AML-A311D-CM)",
+  "carrier_rev": "rev-a",
+  "rail_profile": "5v0",
+  "jumpers": {
+    "vsel": "5V0",
+    "radxa_5v_hdmi": "open",
+    "sd_det_vbat": "SD_DET",
+    "vref_sel": "3V3",
+    "boot_recovery": "open",
+    "eeprom_wp": "open",
+    "usb2_role": "host",
+    "usb3_cm5": "dnp"
+  },
+  "features": {
+    "eth0": "yes",
+    "hdmi0": "yes",
+    "usb2_host": "yes",
+    "usb2_device": "optional",
+    "usb3_host": "no",
+    "sd": "yes",
+    "nvme": "verify",
+    "eth_leds": "optional",
+    "debug_uart": "optional",
+    "aux_i2c": "optional",
+    "boot_recovery": "no",
+    "eeprom_wp": "no",
+    "hdmi1": "no",
+    "dsi": "no",
+    "csi": "no",
+    "edp": "no",
+    "gpio_header": "no",
+    "fan": "no",
+    "usb_pd": "no",
+    "analog_audio": "no"
+  },
+  "notes": [
+    "Pin 167 is GPIOX_9, not GND; the carrier leaves pin 167 unconnected.",
+    "SD_DET_VBAT must be SD_DET; never fit VBAT (vendor warns the RTC coin cell must be removed on CM5 IO).",
+    "Libre pinout is marked preliminary by the vendor.",
+    "PCIe is muxed with USB 3: nvme is verify until the device tree and control levels are validated."
+  ]
+}

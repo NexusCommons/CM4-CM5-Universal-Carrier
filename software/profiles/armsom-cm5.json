@@ -1,0 +1,45 @@
+{
+  "schema": "fortney.carrier-capability/v1",
+  "module_id": "armsom-cm5",
+  "module_name": "ArmSoM CM5",
+  "carrier_rev": "rev-a",
+  "rail_profile": "4v0",
+  "jumpers": {
+    "vsel": "4V0",
+    "radxa_5v_hdmi": "open",
+    "sd_det_vbat": "SD_DET",
+    "vref_sel": "3V3",
+    "boot_recovery": "open",
+    "eeprom_wp": "open",
+    "usb2_role": "host",
+    "usb3_cm5": "dnp"
+  },
+  "features": {
+    "eth0": "yes",
+    "hdmi0": "yes",
+    "usb2_host": "yes",
+    "usb2_device": "optional",
+    "usb3_host": "no",
+    "sd": "yes",
+    "nvme": "verify",
+    "eth_leds": "optional",
+    "debug_uart": "optional",
+    "aux_i2c": "optional",
+    "boot_recovery": "no",
+    "eeprom_wp": "no",
+    "hdmi1": "no",
+    "dsi": "no",
+    "csi": "no",
+    "edp": "no",
+    "gpio_header": "no",
+    "fan": "no",
+    "usb_pd": "no",
+    "analog_audio": "no"
+  },
+  "notes": [
+    "RADXA_5V_HDMI must be open: pin 106 is USB3_OTG0_SSTX2N on ArmSoM.",
+    "Pin 78 is NC; VREF_SEL has no effect on ArmSoM.",
+    "Pin 76 is SDMMC0_DET_L: SD_DET_VBAT = SD_DET.",
+    "NVMe is verify until PCIe0 control levels and pin 100 PCIE1_PWR_EN handling are confirmed."
+  ]
+}

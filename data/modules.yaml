@@ -1,0 +1,420 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+schema: fortney.cm-carrier.modules/v1
+project: CM4 / CM5 Universal Carrier
+revision: rev-a-seed
+notes: >-
+  Candidate compute modules for the Rev A dual 100-pin universal carrier.
+  Electrical values are design inputs transcribed from vendor documentation; see
+  data/sources.yaml for the source behind each value. "budget_a" is the carrier
+  module-rail sizing budget, not a vendor guaranteed maximum unless labelled.
+
+modules:
+  - id: raspberry-pi-cm4
+    name: Raspberry Pi Compute Module 4
+    short_name: Pi CM4
+    vendor: Raspberry Pi Ltd
+    soc: BCM2711
+    cpu: 4x Arm Cortex-A72
+    gpu: VideoCore VI
+    npu: null
+    arch: arm64
+    pinout_revision: "CM4 datasheet RP-008168-DS-4 (2026-06-30), Table 6"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 2
+    connector_designators: {A: "pins 1-100", B: "pins 101-200"}
+    third_connector: false
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: +5V
+      recommended_v: 5.0
+      min_v: 4.75
+      max_v: 5.25
+      typical_a: 1.4
+      idle_a: 0.4
+      budget_a: 3.0
+      profile: 5V0
+      sequencing: >-
+        Single +5 V rail must rise monotonically to 4.75 V and stay above it. No pin may be
+        powered before +5 V. GLOBAL_EN rises after +5 V, then 3.3 V, then 1.8 V, RUN_PG, and
+        nEXTRST after at least 1 s.
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "600 mA total per rail (max 300 mA per pin)"}
+      io_ref_pin: 78
+      io_ref_note: "GPIO_VREF must be tied to CM4_3.3V (pins 84/86) or CM4_1.8V (pins 88/90); must not float or be grounded."
+      sources: [rpi-cm4-datasheet]
+    storage: "On-module eMMC (non-Lite) or microSD via carrier SD pins (CM4 Lite); optional NVMe via PCIe x1."
+    display: "2x HDMI 2.0, 2x MIPI DSI; universal carrier uses HDMI0 only."
+    ethernet: "On-module GbE PHY; 4 MDI pairs on pins 3-12."
+    usb: "1x USB 2.0 OTG (pins 101, 103, 105); no USB 3."
+    pcie: "1x PCIe Gen2 x1 on pins 102, 109, 110, 112, 116, 118, 122, 124."
+    config_note: "No NPU. 5 V only (4.0 V profile not valid)."
+    caveats:
+      - "Pins 89/91 WL_nDisable/BT_nDisable must stay high at boot for wireless."
+      - "Pin 100 nEXTRST is an output, unlike CM5 pin 100."
+      - "Pins 94/96 are analog video DAC inputs on the PMIC, not USB-C CC."
+      - "Pins 104 and 106 are reserved: do not connect."
+    sources: [rpi-cm4-datasheet]
+
+  - id: raspberry-pi-cm5
+    name: Raspberry Pi Compute Module 5
+    short_name: Pi CM5
+    vendor: Raspberry Pi Ltd
+    soc: BCM2712
+    cpu: 4x Arm Cortex-A76 @ 2.4 GHz
+    gpu: VideoCore VII
+    npu: null
+    arch: arm64
+    pinout_revision: "CM5 datasheet RP-008180-DS-8 (2026-11-20), Table 4"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 2
+    connector_designators: {A: "pins 1-100", B: "pins 101-200"}
+    third_connector: false
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: 5V
+      recommended_v: 5.0
+      min_v: 4.75
+      max_v: 5.25
+      typical_a: 0.9
+      idle_a: 0.4
+      budget_a: 3.0
+      profile: 5V0
+      sequencing: >-
+        Regulated 5 V, monotonic rise to at least 4.75 V. No pin powered before 5 V. PMIC_EN
+        rises after 5 V, then CM5_3.3V, then CM5_1.8V at least 1 ms later.
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "600 mA total per rail (max 300 mA per pin)"}
+      io_ref_pin: 78
+      io_ref_note: "GPIO_VREF must be tied to CM5_3.3V (pins 84/86) or CM5_1.8V (pins 88/90); must not float or be grounded."
+      sources: [rpi-cm5-datasheet]
+    storage: "On-module eMMC (non-Lite) or microSD via carrier SD pins (CM5 Lite); optional NVMe via PCIe x1."
+    display: "2x HDMI 2.0, 2x MIPI; universal carrier uses HDMI0 only."
+    ethernet: "On-module GbE PHY; 4 MDI pairs on pins 3-12."
+    usb: "1x USB 2.0 OTG (pins 101, 103, 105); 2x USB 3.0 (port 0 on pins 128-142, port 1 on pins 157-171); 5 V/5 A USB-C PD negotiation is not supported by the baseline carrier."
+    pcie: "1x PCIe Gen2 x1 on pins 102, 109, 110, 112, 116, 118, 122, 124; nWAKE/PWR_EN on pins 104/106."
+    config_note: "No NPU. Carrier-side receptacle may be Amphenol 10164227-1001A1RLF (1.5 mm stack) or 10164227-1004A1RLF (4.0 mm stack); 4.0 mm selected for Rev A."
+    caveats:
+      - "Pin 76 is VBAT (RTC backup battery, 2.5-3.5 V), not an SD detect input."
+      - "Pins 94/96 are USB-C CC1/CC2 for PD negotiation; baseline carrier does not connect them."
+      - "Pin 100 is CAM_GPIO1 (pulled up, driven low during boot to emulate nRESET), not an nEXTRST input."
+      - "Pins 16/19 are Fan_Tacho/Fan_PWM, not Ethernet SYNC_IN/nLED1."
+      - "USB 3 port 0 pins 128-142 overlap CSI/audio pins on other modules; optional USB3 circuit must stay DNP unless a CM5 is fitted."
+    sources: [rpi-cm5-datasheet, rpi-cm5-forward-guidance]
+
+  - id: radxa-cm5
+    name: Radxa CM5
+    short_name: Radxa CM5
+    vendor: Radxa Computer (Shenzhen) Co., Ltd
+    soc: RK3588S2
+    cpu: 4x Arm Cortex-A76 + 4x Arm Cortex-A55
+    gpu: Arm Mali-G610 MC4
+    npu: 6 TOPS (INT8)
+    arch: arm64
+    pinout_revision: "Radxa CM5 V2.21 pinout XLSX (U13-A / U13-B)"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 3
+    connector_designators: {A: "U13-A pins 1-100", B: "U13-B pins 101-200", extra: "J1 pins 1-100 (not populated on carrier)"}
+    third_connector: true
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: VCC_SYSIN
+      recommended_v: 4.0
+      min_v: 3.6
+      max_v: 5.2
+      typical_a: 2.0
+      idle_a: null
+      budget_a: 3.0
+      profile: 4V0 (5V0 allowed; 4V0 recommended)
+      sequencing: >-
+        VCC_SYSIN 3.6-5.2 V. 4.0 V is recommended for RK806 PMIC efficiency; 5 V is allowed
+        (possible DC-DC audible noise). When VCC_SYSIN is below 5 V, J1 pin 106 (pin 106 of
+        the dual interface) must be supplied with 5 V; when VCC_SYSIN is 5 V it may be NC.
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "vendor does not state per-rail output current in reviewed pinout"}
+      io_ref_pin: 78
+      io_ref_note: "GPIO_VREF I/O reference; GPIO banks include both 1.8 V and 3.3 V types."
+      sources: [radxa-cm5-pinout, radxa-cm5-design-note, radxa-cm5-product-brief]
+    storage: "On-module eMMC; microSD via SDMMC0 on pins 57/61-63/67/69 (power enable pin 75). SDMMC_DET_L is on the third connector J1 pin 74, not on the dual 200-pin interface. Optional NVMe via PCIe 2.0 x1."
+    display: "HDMI0 on pins 151/153/170-190/199/200; MIPI DSI on the dual interface; MIPI DSI/UFC and other I/O on third connector."
+    ethernet: "On-module GbE PHY with PHY1_MDI pairs on pins 3-12."
+    usb: "USB 2.0 OTG (pins 101, 103, 105); USB 3 / Type-C and DisplayPort alternate mode are on third connector J1, not on the dual interface."
+    pcie: "PCIe 2.0 x1 on pins 102, 109, 110, 112, 116, 118, 122, 124."
+    config_note: "Third connector J1 carries extra I/O. It is not populated on the carrier and needs a mechanical keepout. Never put 5 V on J1 pins 94/96/98."
+    caveats:
+      - "CRITICAL: Radxa CM3 IO/older designs feed 5 V to third-connector pins 94/96/98; those pins are GPIO on Radxa CM5 and Radxa states the module will be damaged."
+      - "Pin 20 is HP_INT, not EEPROM_nWP."
+      - "Pin 73 is VCCIO_FLASH, not SD_VDD_OVERRIDE."
+      - "Pin 106 is 5V_HDMI when VCC_SYSIN is below 5 V."
+      - "SDMMC_DET_L requires a pull-down by default for microSD boot (third connector J1 pin 74); third connector J1 pin 90 (RTC_32K_SOC) is already in use."
+    sources: [radxa-cm5-pinout, radxa-cm5-design-note, radxa-cm5-product-brief, radxa-cm5-faq, radxa-cm5-hardware-interface]
+
+  - id: radxa-cm5-lite
+    name: Radxa CM5 Lite
+    short_name: Radxa CM5 Lite
+    vendor: Radxa Computer (Shenzhen) Co., Ltd
+    soc: RK3582
+    cpu: 2x Arm Cortex-A76 + 4x Arm Cortex-A55
+    gpu: null
+    npu: 5 TOPS (INT8)
+    arch: arm64
+    pinout_revision: "Same carrier pinout as Radxa CM5 V2.21 (U13-A / U13-B)"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 3
+    connector_designators: {A: "U13-A pins 1-100", B: "U13-B pins 101-200", extra: "J1 pins 1-100 (not populated on carrier)"}
+    third_connector: true
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: VCC_SYSIN
+      recommended_v: 4.0
+      min_v: 3.6
+      max_v: 5.2
+      typical_a: 2.0
+      idle_a: null
+      budget_a: 3.0
+      profile: 4V0 (5V0 allowed; 4V0 recommended)
+      sequencing: "Same as Radxa CM5: 5 V_HDMI on pin 106 is required when VCC_SYSIN is below 5 V."
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "shared Radxa CM5 carrier design"}
+      io_ref_pin: 78
+      io_ref_note: "GPIO_VREF I/O reference; bank voltages differ between 1.8 V and 3.3 V GPIO."
+      sources: [radxa-cm5-pinout, radxa-cm5-product-brief, radxa-cm5-design-note]
+    storage: "Same as Radxa CM5: onboard eMMC SKUs, microSD via dual-interface SDMMC0, optional NVMe via PCIe 2.0 x1."
+    display: "Same as Radxa CM5."
+    ethernet: "On-module GbE PHY; same MDI pins."
+    usb: "Same as Radxa CM5 (USB 2.0 OTG on dual interface; USB 3 on third connector J1)."
+    pcie: "Same as Radxa CM5."
+    config_note: >-
+      The user-supplied comparison table listed no NPU for CM5 Lite; Radxa's product brief and
+      launch material state RK3582 with a 5 TOPS NPU and no GPU. Pinout is taken as identical
+      to Radxa CM5; verify against the physical Lite SKU.
+    caveats:
+      - "Shares every Radxa CM5 pinout conflict; see radxa-cm5."
+      - "No GPU; NPU rating differs from the user-supplied table (vendor states 5 TOPS)."
+    sources: [radxa-cm5-product-brief, radxa-cm5-pinout, radxa-cm5-product-page]
+
+  - id: radxa-cm3
+    name: Radxa CM3
+    short_name: Radxa CM3
+    vendor: Radxa Computer (Shenzhen) Co., Ltd
+    soc: RK3566
+    cpu: 4x Arm Cortex-A55 @ up to 1.8 GHz
+    gpu: Arm Mali-G52
+    npu: 0.8 TOPS (vendor also lists 1 TOPS for some variants)
+    arch: arm64
+    pinout_revision: "V1.32 (v1.3 pinout XLSX + V1.32 change log on the same sheet)"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 3
+    connector_designators: {A: "J69 pins 1-100", B: "J68 pins 101-200", extra: "J1 pins 1-100 (not populated on carrier)"}
+    third_connector: true
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: +5V_INPUT
+      recommended_v: 5.0
+      min_v: 3.8
+      max_v: 5.2
+      typical_a: 3.0
+      idle_a: null
+      budget_a: 3.0
+      profile: 5V0
+      sequencing: >-
+        +5V_INPUT on J69 pins 77/79/81/83/85/87; automatic PMIC power-on when 5 V is present.
+        Do not power USB_5V_IN on third connector J1 pins 94/96/98 at the same time as
+        +5V_INPUT.
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "200 mA each per Radxa CM3 datasheet"}
+      io_ref_pin: 78
+      io_ref_note: "GPIO_VREF input, 3.3 V default or 1.8 V; tie to pins 84/86 or 88/90."
+      sources: [radxa-cm3-datasheet, radxa-cm3-pinout]
+    storage: "On-module eMMC; microSD via SDMMC0 pins 57/61-63/67/69; SDMMC0_DET_L on pin 76; optional NVMe via PCIe 2.0 x1."
+    display: "HDMI0 on pins 151/153/170-190/199/200; DSI on dual interface."
+    ethernet: "On-module GbE PHY with PHY1_MDI pairs on pins 3-12."
+    usb: "USB 2.0 OTG (pins 101, 103, 105); USB 3 and extra I/O on third connector J1."
+    pcie: "PCIe 2.0 x1 on pins 102, 109, 110, 112, 116, 118, 122, 124 (shared with SATA on third connector)."
+    config_note: "V1.32 pinout pinned; V1.3 differs at pins 37 and 93 (ADC/boot-key functions moved to J1). Third connector J1 carries USB_5V_IN on pins 94/96/98; it is not populated on the universal carrier."
+    caveats:
+      - "V1.32 swaps functions between J69 pin 37/93 and J1 pin 14/26; older V1.3 modules differ."
+      - "SD card detect is pin 76 on Radxa CM3 but third connector J1 pin 74 on Radxa CM5."
+      - "J1 pins 94/96/98 are USB_5V_IN; never feed 5 V to those pins on a Radxa CM5."
+      - "Datasheet states +5V_INPUT range 3.8-5.2 V; use the 5.0 V profile."
+    sources: [radxa-cm3-datasheet, radxa-cm3-pinout, radxa-cm5-faq]
+
+  - id: armsom-cm5
+    name: ArmSoM CM5
+    short_name: ArmSoM CM5
+    vendor: ArmSoM
+    soc: RK3576
+    cpu: 4x Arm Cortex-A72 @ 2.2 GHz + 4x Arm Cortex-A53 @ 1.8 GHz
+    gpu: Arm Mali-G52 MC3
+    npu: 6 TOPS (INT8)
+    arch: arm64
+    pinout_revision: "ArmSoM-CM5 pin list updated 2024-12-12 (vendor docs image); older 2024-04-22 XLSX differs"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 2
+    connector_designators: {A: "CON1 pins 1-100", B: "pins 101-200"}
+    third_connector: false
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: VCC5V0_SYS_S5
+      recommended_v: 4.0
+      min_v: 4.0
+      max_v: 5.5
+      typical_a: 1.04
+      idle_a: 0.35
+      budget_a: 3.0
+      profile: 4V0 (do not default to 5 V)
+      sequencing: >-
+        Module input 4.0 V recommended, 5.5 V absolute ceiling; peak input current 3 A at the
+        module input (excluding carrier and peripherals). Vendor guidance: do not power
+        directly from 5 V by default; allow margin for transients.
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "vendor does not state per-rail output current in reviewed pin list"}
+      io_ref_pin: 78
+      io_ref_note: "Pin 78 is NC on ArmSoM CM5 per updated vendor pin list; it is not the GPIO_VREF input. GPIO/I2C/ADC pins are 3.3 V."
+      sources: [armsom-cm5-docs, armsom-cm5-pinlist]
+    storage: "On-module eMMC; microSD via SDMMC0 pins 57/61-63/67/69 with SDMMC0_DET_L on pin 76; optional NVMe via PCIe0 x1."
+    display: "HDMI_TX on pins 170-190, CEC/HPD/DDC on 151/153/199/200; MIPI DSI on pins 175-196."
+    ethernet: "On-module GbE PHY (RTL8211F family); MDI pairs on pins 3-12."
+    usb: "USB 2.0 OTG (pins 101, 103, 105); USB2 host on pins 16/18; USB 3 on pins 104/106/146/148/152/154/158/160/164/166."
+    pcie: "2x PCIe 2.1 x1; PCIe0 on pins 102, 109, 110, 112, 116, 118, 122, 124; PCIe1 shares pins with USB 3 / Type-C AUX and PCIE1_PWR_EN is pin 100."
+    config_note: "4.0 V module rail profile. Pin 106 is a USB3 SuperSpeed lane, never a 5 V input."
+    caveats:
+      - "Pin 76 is SDMMC0_DET_L (unlike Pi CM5 VBAT)."
+      - "Pin 78 is NC; do not depend on an internal GPIO_VREF connection."
+      - "Pin 100 is PCIE1_PWR_EN; pin 100 is not a reset pin."
+      - "Pins 16/18 are USB2_HOST1_DP/DM, not Ethernet SYNC/NC."
+      - "Updated 2024-12-12 vendor pin list differs from the 2024-04-22 XLSX at pins including 1, 21, 76, 78, 94-97, 100; matrix uses the 2024-12-12 image."
+      - "v1.2 modules had a pin 21 defect; fixed in v1.3."
+    sources: [armsom-cm5-docs, armsom-cm5-pinlist]
+
+  - id: libre-alta
+    name: Libre Computer Alta Compute Module (AML-A311D-CM)
+    short_name: Libre Alta
+    vendor: Libre Computer (Imprecision Systems LLC)
+    soc: Amlogic A311D
+    cpu: 4x Arm Cortex-A73 + 2x Arm Cortex-A53
+    gpu: Arm Mali-G52 MC2
+    npu: 5 TOPS
+    arch: arm64
+    pinout_revision: "Libre Computer hardware-gpio data/aml-a311d-cm.json (vendor pinout marked preliminary and not final)"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 2
+    connector_designators: {A: "J1 pins 1-100", B: "J2 pins 101-200"}
+    third_connector: false
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: 5V_IN
+      recommended_v: 5.0
+      min_v: 5.0
+      max_v: 5.5
+      typical_a: null
+      idle_a: null
+      budget_a: 3.0
+      profile: 5V0
+      sequencing: >-
+        Vendor does not publish module-level power sequencing in the reviewed pinout. Carrier
+        treats 5 V_IN as a 5 V rail and gates all carrier-side I/O power until module 3V3 is up.
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "vendor does not state per-rail output current in reviewed pinout"}
+      io_ref_pin: 78
+      io_ref_note: "GPIO_VREF / GPIOA_VIO sets the voltage of GPIOA bank (1.8 V, 2.5 V or 3.3 V)."
+      sources: [libre-pinout-alta, libre-hardware-gpio]
+    storage: "eMMC and SD simultaneously with card detect; SDIO for external wireless; SPI NOR/NAND boot pins on 64/68/70/72; optional NVMe via PCIe (muxed with USB 3)."
+    display: "HDMI0 on pins 151/153/170-190/199/200; second HDMI not supported (vendor says do not connect a display to it); MIPI DSI."
+    ethernet: "GbE PHY MDI pairs on pins 3-12."
+    usb: "USB 2.0 OTG on pins 101/103/105; USB 2.0 host on pins 163/165; USB 3 muxed with PCIe (not on a separate fixed pin group)."
+    pcie: "PCIe and USB 3 muxed; PCIe lanes on pins 110/112/116/118/122/124; reset on pin 109; power/wake control on 104/106."
+    config_note: "GPIO-heavy module: 25 GPIO board functions on pins that are other interfaces on Pi; carrier keeps them unconnected. Pin 167 is GPIOX_9, not GND."
+    caveats:
+      - "Vendor pinout is explicitly preliminary and not final."
+      - "Pin 167 is GPIOX_9, not GND; a standard CM4/CM5 carrier grounds it. This carrier leaves pin 167 open."
+      - "Second HDMI not supported; do not connect a display to it (vendor)."
+      - "PCM input not supported; USB-A power/USB-A port 0, USB 3, USB-C PD, fan tachometer and RTC coin cell are not supported on the CM5 IO board per vendor."
+      - "On the CM5 IO board the RTC coin cell must be removed before fitting the module."
+      - "GPIO bank voltage is selectable; matrix gives 1.8/3.3 V (VIO) unless the pin is a fixed function."
+    sources: [libre-pinout-alta, libre-hardware-gpio, libre-product-alta, libre-cm4-compatible, libre-cm4-io-compat]
+
+  - id: libre-solitude
+    name: Libre Computer Solitude Compute Module (AML-S905D3-CM)
+    short_name: Libre Solitude
+    vendor: Libre Computer (Imprecision Systems LLC)
+    soc: Amlogic S905D3
+    cpu: 4x Arm Cortex-A55
+    gpu: Arm Mali-G31 MC1
+    npu: 1.2 TOPS
+    arch: arm64
+    pinout_revision: "Libre Computer hardware-gpio data/aml-s905d3-cm.json (vendor pinout marked preliminary and not final)"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 2
+    connector_designators: {A: "J1 pins 1-100", B: "J2 pins 101-200"}
+    third_connector: false
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: 5V_IN
+      recommended_v: 5.0
+      min_v: 5.0
+      max_v: 5.5
+      typical_a: null
+      idle_a: null
+      budget_a: 3.0
+      profile: 5V0
+      sequencing: "Same carrier assumptions as Libre Alta; verify with vendor bring-up guide."
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "vendor does not state per-rail output current in reviewed pinout"}
+      io_ref_pin: 78
+      io_ref_note: "GPIO_VREF / GPIOA_VIO sets the voltage of GPIOA bank (1.8 V, 2.5 V or 3.3 V)."
+      sources: [libre-pinout-solitude, libre-hardware-gpio]
+    storage: "eMMC and SD simultaneously with card detect; SDIO for external wireless; SPI NOR/NAND boot pins on 64/68/70/72; optional NVMe via PCIe (muxed with USB 3)."
+    display: "HDMI0 on pins 151/153/170-190/199/200; second HDMI not supported; MIPI DSI; eARC available on pin 144/149 options."
+    ethernet: "GbE PHY MDI pairs on pins 3-12."
+    usb: "USB 2.0 OTG on pins 101/103/105; USB 2.0 host on pins 163/165; USB 3 muxed with PCIe."
+    pcie: "PCIe and USB 3 muxed; same lane pins as Alta."
+    config_note: "Pin 167 is GPIOX_9, not GND. Pin 144 can be GND or eARC_P via 0R options; baseline leaves 144 grounded."
+    caveats:
+      - "Vendor pinout is explicitly preliminary and not final."
+      - "Pin 167 is GPIOX_9, not GND; carrier leaves pin 167 open."
+      - "Second HDMI not supported; do not connect a display to it."
+      - "CSI is 2-lane on Solitude; pins 133-142 CSI lanes are NC on this BOM."
+    sources: [libre-pinout-solitude, libre-hardware-gpio, libre-product-solitude, libre-cm4-compatible, libre-cm4-io-compat]
+
+  - id: pine64-soquartz
+    name: Pine64 SOQuartz
+    short_name: SOQuartz
+    vendor: Pine Store Limited (Pine64)
+    soc: RK3566
+    cpu: 4x Arm Cortex-A55 @ 1.8 GHz
+    gpu: Arm Mali-G52
+    npu: 0.8 TOPS
+    arch: arm64
+    pinout_revision: "SOQuartz Module Connector Pin Assignments ver 1.0 (ODS)"
+    status: candidate
+    form_factor_mm: [55, 40]
+    connectors: 2
+    connector_designators: {A: "Top connector pins 1-100", B: "Bottom connector pins 101-200"}
+    third_connector: false
+    power:
+      rail_pins: [77, 79, 81, 83, 85, 87]
+      pin_name: VBUS
+      recommended_v: 5.0
+      min_v: null
+      max_v: null
+      typical_a: null
+      idle_a: null
+      budget_a: 3.0
+      profile: 5V0
+      sequencing: "SOQuartz BLADE baseboard specifies DC 5 V @ 3 A input; vendor module-level sequencing not stated in reviewed pinout."
+      outputs: {3v3_pins: [84, 86], 1v8_pins: [88, 90], current_note: "vendor does not state per-rail output current in reviewed pinout"}
+      io_ref_pin: 78
+      io_ref_note: "VCCIO6_1/VCCIO6_2: I/O bank 6 supply reference; SOQuartz BLADE provides a 3.3 V / 1.8 V GPIO voltage jumper."
+      sources: [pine-soquartz-pinout, pine-soquartz-docs]
+    storage: "microSD via SDMMC0 pins 57/61-63/67/69; optional eMMC and SPI flash (FLASH_WPn pin 20); optional NVMe via PCIe 2.0 x1."
+    display: "HDMI0 on pins 151/153/170-190/199/200; eDP on pins 143-166 instead of HDMI1/DSI; MIPI DSI."
+    ethernet: "On-module GbE PHY with PHY0_MDI pairs on pins 3-12."
+    usb: "USB 2.0 OTG on pins 101/103/105; USB 3 not provided on dual interface."
+    pcie: "1x PCIe 2.0 x1 on pins 102, 109, 110, 112, 116, 118, 122, 124."
+    config_note: "One HDMI, not two; pins 143-166 carry eDP. Pin 73 is VCC3V3_SD output, not SD_VDD_OVERRIDE."
+    caveats:
+      - "Pin 73 is VCC3V3_SD (3.3 V power output); do not tie it to Pi SD_VDD_OVERRIDE circuits."
+      - "Pin 76 is reserved (not SD detect)."
+      - "HDMI1 pins carry eDP on SOQuartz; baseline does not use them."
+      - "Vendor publishes no pin-level list of CM4 differences; matrix relies on the official ODS."
+    sources: [pine-soquartz-pinout, pine-soquartz-docs, pine-soquartz-blade]

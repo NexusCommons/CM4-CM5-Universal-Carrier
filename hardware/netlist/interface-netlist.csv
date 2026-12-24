@@ -1,0 +1,201 @@
+pin,connector,carrier_net,carrier_block,population
+1,A,GND,PWR_GND,baseline
+2,A,GND,PWR_GND,baseline
+3,A,ETH_MDI_P3_P,ETH_MDI,baseline
+4,A,ETH_MDI_P1_P,ETH_MDI,baseline
+5,A,ETH_MDI_P3_N,ETH_MDI,baseline
+6,A,ETH_MDI_P1_N,ETH_MDI,baseline
+7,A,GND,PWR_GND,baseline
+8,A,GND,PWR_GND,baseline
+9,A,ETH_MDI_P2_N,ETH_MDI,baseline
+10,A,ETH_MDI_P0_N,ETH_MDI,baseline
+11,A,ETH_MDI_P2_P,ETH_MDI,baseline
+12,A,ETH_MDI_P0_P,ETH_MDI,baseline
+13,A,GND,PWR_GND,baseline
+14,A,GND,PWR_GND,baseline
+15,A,ETH_LED2,ETH_LED,optional (DNP)
+16,A,NC,DNC,not fitted (DNC)
+17,A,ETH_LED1,ETH_LED,optional (DNP)
+18,A,NC,DNC,not fitted (DNC)
+19,A,NC,DNC,not fitted (DNC)
+20,A,CM_EEPROM_WP,EEPROM_WP,optional (DNP)
+21,A,NC,DNC,not fitted (DNC)
+22,A,GND,PWR_GND,baseline
+23,A,GND,PWR_GND,baseline
+24,A,NC,DNC,not fitted (DNC)
+25,A,NC,DNC,not fitted (DNC)
+26,A,NC,DNC,not fitted (DNC)
+27,A,NC,DNC,not fitted (DNC)
+28,A,NC,DNC,not fitted (DNC)
+29,A,NC,DNC,not fitted (DNC)
+30,A,NC,DNC,not fitted (DNC)
+31,A,NC,DNC,not fitted (DNC)
+32,A,GND,PWR_GND,baseline
+33,A,GND,PWR_GND,baseline
+34,A,NC,DNC,not fitted (DNC)
+35,A,NC,DNC,not fitted (DNC)
+36,A,NC,DNC,not fitted (DNC)
+37,A,NC,DNC,not fitted (DNC)
+38,A,NC,DNC,not fitted (DNC)
+39,A,NC,DNC,not fitted (DNC)
+40,A,NC,DNC,not fitted (DNC)
+41,A,NC,DNC,not fitted (DNC)
+42,A,GND,PWR_GND,baseline
+43,A,GND,PWR_GND,baseline
+44,A,NC,DNC,not fitted (DNC)
+45,A,NC,DNC,not fitted (DNC)
+46,A,NC,DNC,not fitted (DNC)
+47,A,NC,DNC,not fitted (DNC)
+48,A,NC,DNC,not fitted (DNC)
+49,A,NC,DNC,not fitted (DNC)
+50,A,NC,DNC,not fitted (DNC)
+51,A,DBG_UART_RX_A,DEBUG_UART,optional (DNP)
+52,A,GND,PWR_GND,baseline
+53,A,GND,PWR_GND,baseline
+54,A,DBG_UART_TX_B,DEBUG_UART,optional (DNP)
+55,A,DBG_UART_TX_A,DEBUG_UART,optional (DNP)
+56,A,DBG_UART_RX_B,DEBUG_UART,optional (DNP)
+57,A,SD_CLK,SD_BUS,baseline
+58,A,NC,DNC,not fitted (DNC)
+59,A,GND,PWR_GND,baseline
+60,A,GND,PWR_GND,baseline
+61,A,SD_DAT3,SD_BUS,baseline
+62,A,SD_CMD,SD_BUS,baseline
+63,A,SD_DAT0,SD_BUS,baseline
+64,A,NC,DNC,not fitted (DNC)
+65,A,GND,PWR_GND,baseline
+66,A,GND,PWR_GND,baseline
+67,A,SD_DAT1,SD_BUS,baseline
+68,A,NC,DNC,not fitted (DNC)
+69,A,SD_DAT2,SD_BUS,baseline
+70,A,NC,DNC,not fitted (DNC)
+71,A,GND,PWR_GND,baseline
+72,A,NC,DNC,not fitted (DNC)
+73,A,NC_OR_SD_VDD_OVERRIDE,SD_VDD_OVERRIDE,optional (DNP)
+74,A,GND,PWR_GND,baseline
+75,A,SD_PWR_EN,SD_PWR,baseline
+76,A,SD_DET_VBAT,SD_DET_VBAT,profile selector
+77,A,VSYS_CM,MODULE_PWR,baseline
+78,A,CM_VREF,MODULE_VREF,baseline
+79,A,VSYS_CM,MODULE_PWR,baseline
+80,A,AUX_I2C_SCL,I2C_AUX,optional (DNP)
+81,A,VSYS_CM,MODULE_PWR,baseline
+82,A,AUX_I2C_SDA,I2C_AUX,optional (DNP)
+83,A,VSYS_CM,MODULE_PWR,baseline
+84,A,CM_3V3,MODULE_3V3,baseline
+85,A,VSYS_CM,MODULE_PWR,baseline
+86,A,CM_3V3,MODULE_3V3,baseline
+87,A,VSYS_CM,MODULE_PWR,baseline
+88,A,CM_1V8,MODULE_1V8,baseline
+89,A,NC,DNC,not fitted (DNC)
+90,A,CM_1V8,MODULE_1V8,baseline
+91,A,NC,DNC,not fitted (DNC)
+92,A,NC,DNC,not fitted (DNC)
+93,A,CM_BOOT_N,BOOT_RECOVERY,optional (DNP)
+94,A,NC,DNC,not fitted (DNC)
+95,A,NC,DNC,not fitted (DNC)
+96,A,NC,DNC,not fitted (DNC)
+97,A,NC,DNC,not fitted (DNC)
+98,A,GND,PWR_GND,baseline
+99,A,CM_PWR_KEY_N,PWR_KEY,baseline
+100,A,NC,DNC,not fitted (DNC)
+101,B,USB2_ID,USB2_OTG,baseline
+102,B,PCIE_CLKREQ_N,PCIE_CTRL,baseline
+103,B,USB2_DM,USB2_OTG,baseline
+104,B,NC,DNC,not fitted (DNC)
+105,B,USB2_DP,USB2_OTG,baseline
+106,B,RADXA_5V_HDMI,RADXA_5V_HDMI,profile selector
+107,B,GND,PWR_GND,baseline
+108,B,GND,PWR_GND,baseline
+109,B,PCIE_PERST_N,PCIE_CTRL,baseline
+110,B,PCIE_REFCLK_P,PCIE_LANES,baseline
+111,B,USB3_CM5_VBUS_EN,USB3_CM5,optional (DNP)
+112,B,PCIE_REFCLK_N,PCIE_LANES,baseline
+113,B,GND,PWR_GND,baseline
+114,B,GND,PWR_GND,baseline
+115,B,NC,DNC,not fitted (DNC)
+116,B,PCIE_RX_P,PCIE_LANES,baseline
+117,B,NC,DNC,not fitted (DNC)
+118,B,PCIE_RX_N,PCIE_LANES,baseline
+119,B,GND,PWR_GND,baseline
+120,B,GND,PWR_GND,baseline
+121,B,NC,DNC,not fitted (DNC)
+122,B,PCIE_TX_P,PCIE_LANES,baseline
+123,B,NC,DNC,not fitted (DNC)
+124,B,PCIE_TX_N,PCIE_LANES,baseline
+125,B,GND,PWR_GND,baseline
+126,B,GND,PWR_GND,baseline
+127,B,NC,DNC,not fitted (DNC)
+128,B,USB3_CM5_RX_N,USB3_CM5,optional (DNP)
+129,B,NC,DNC,not fitted (DNC)
+130,B,USB3_CM5_RX_P,USB3_CM5,optional (DNP)
+131,B,GND,PWR_GND,baseline
+132,B,GND,PWR_GND,baseline
+133,B,NC,DNC,not fitted (DNC)
+134,B,USB3_CM5_DP,USB3_CM5,optional (DNP)
+135,B,NC,DNC,not fitted (DNC)
+136,B,USB3_CM5_DM,USB3_CM5,optional (DNP)
+137,B,GND,PWR_GND,baseline
+138,B,GND,PWR_GND,baseline
+139,B,NC,DNC,not fitted (DNC)
+140,B,USB3_CM5_TX_N,USB3_CM5,optional (DNP)
+141,B,NC,DNC,not fitted (DNC)
+142,B,USB3_CM5_TX_P,USB3_CM5,optional (DNP)
+143,B,NC,DNC,not fitted (DNC)
+144,B,GND,PWR_GND,baseline
+145,B,NC,DNC,not fitted (DNC)
+146,B,NC,DNC,not fitted (DNC)
+147,B,NC,DNC,not fitted (DNC)
+148,B,NC,DNC,not fitted (DNC)
+149,B,NC,DNC,not fitted (DNC)
+150,B,GND,PWR_GND,baseline
+151,B,HDMI0_CEC,HDMI0_CTRL,baseline
+152,B,NC,DNC,not fitted (DNC)
+153,B,HDMI0_HPD,HDMI0_CTRL,baseline
+154,B,NC,DNC,not fitted (DNC)
+155,B,GND,PWR_GND,baseline
+156,B,GND,PWR_GND,baseline
+157,B,NC,DNC,not fitted (DNC)
+158,B,NC,DNC,not fitted (DNC)
+159,B,NC,DNC,not fitted (DNC)
+160,B,NC,DNC,not fitted (DNC)
+161,B,GND,PWR_GND,baseline
+162,B,GND,PWR_GND,baseline
+163,B,NC,DNC,not fitted (DNC)
+164,B,NC,DNC,not fitted (DNC)
+165,B,NC,DNC,not fitted (DNC)
+166,B,NC,DNC,not fitted (DNC)
+167,B,NC,DNC,not fitted (DNC)
+168,B,GND,PWR_GND,baseline
+169,B,NC,DNC,not fitted (DNC)
+170,B,HDMI0_TX2_P,HDMI0_TMDS,baseline
+171,B,NC,DNC,not fitted (DNC)
+172,B,HDMI0_TX2_N,HDMI0_TMDS,baseline
+173,B,GND,PWR_GND,baseline
+174,B,GND,PWR_GND,baseline
+175,B,NC,DNC,not fitted (DNC)
+176,B,HDMI0_TX1_P,HDMI0_TMDS,baseline
+177,B,NC,DNC,not fitted (DNC)
+178,B,HDMI0_TX1_N,HDMI0_TMDS,baseline
+179,B,GND,PWR_GND,baseline
+180,B,GND,PWR_GND,baseline
+181,B,NC,DNC,not fitted (DNC)
+182,B,HDMI0_TX0_P,HDMI0_TMDS,baseline
+183,B,NC,DNC,not fitted (DNC)
+184,B,HDMI0_TX0_N,HDMI0_TMDS,baseline
+185,B,GND,PWR_GND,baseline
+186,B,GND,PWR_GND,baseline
+187,B,NC,DNC,not fitted (DNC)
+188,B,HDMI0_CLK_P,HDMI0_TMDS,baseline
+189,B,NC,DNC,not fitted (DNC)
+190,B,HDMI0_CLK_N,HDMI0_TMDS,baseline
+191,B,GND,PWR_GND,baseline
+192,B,GND,PWR_GND,baseline
+193,B,NC,DNC,not fitted (DNC)
+194,B,NC,DNC,not fitted (DNC)
+195,B,NC,DNC,not fitted (DNC)
+196,B,NC,DNC,not fitted (DNC)
+197,B,GND,PWR_GND,baseline
+198,B,GND,PWR_GND,baseline
+199,B,HDMI0_SDA,HDMI0_CTRL,baseline
+200,B,HDMI0_SCL,HDMI0_CTRL,baseline

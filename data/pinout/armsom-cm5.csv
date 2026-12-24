@@ -1,0 +1,201 @@
+pin,connector,signal,soc_signal,kind,voltage_v,direction,alt_functions,boot_function,reset_state,notes,source
+1,A,GND,,gnd,0,passive,,GND (updated vendor pin list); older 2024-04-22 sheet marked NC,verify,,armsom-cm5-pinlist
+2,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+3,A,PHY0_MDI3+,,eth,diff,diff,,,,,armsom-cm5-pinlist
+4,A,PHY0_MDI1+,,eth,diff,diff,,,,,armsom-cm5-pinlist
+5,A,PHY0_MDI3-,,eth,diff,diff,,,,,armsom-cm5-pinlist
+6,A,PHY0_MDI1-,,eth,diff,diff,,,,,armsom-cm5-pinlist
+7,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+8,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+9,A,PHY0_MDI2-,,eth,diff,diff,,,,,armsom-cm5-pinlist
+10,A,PHY0_MDI0-,,eth,diff,diff,,,,,armsom-cm5-pinlist
+11,A,PHY0_MDI2+,,eth,diff,diff,,,,,armsom-cm5-pinlist
+12,A,PHY0_MDI0+,,eth,diff,diff,,,,,armsom-cm5-pinlist
+13,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+14,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+15,A,LAN0_YLED-,,eth_led,3.3,out,,,,,armsom-cm5-pinlist
+16,A,USB2_HOST1_DP,,usb2,diff,bidir,,,,,armsom-cm5-pinlist
+17,A,LAN0_GLED+,,eth_led,3.3,out,,,,,armsom-cm5-pinlist
+18,A,USB2_HOST1_DM,,usb2,diff,bidir,,,,,armsom-cm5-pinlist
+19,A,PWM2_CH6_M2,,pwm,3.3 (per vendor pin list),out,SAI3_MCLK_M2,,,,armsom-cm5-pinlist
+20,A,EEPROM_NWP,,ctrl,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+21,A,LED_GREEN_EN,,led,3.3 (per vendor pin list),out,UART4_TX; I2C6_SCL,LED_GREEN_EN / UART4_TX / I2C6_SCL; v1.2 pin issue fixed in v1.3,module revision dependent,,armsom-cm5-pinlist
+22,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+23,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+24,A,SAI1_MCLK_M0,,audio,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+25,A,SPI3_CLK_M0,,spi,3.3 (per vendor pin list),out,SAI3_SCLK_M2,,,,armsom-cm5-pinlist
+26,A,SAI1_SCLK_M0,,i2c,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+27,A,SPI3_MOSI_M0,,spi,3.3 (per vendor pin list),out,SAI3_LRCK_M2,,,,armsom-cm5-pinlist
+28,A,SAI1_LRCK_M0,,audio,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+29,A,SPI3_MISO_M0,,spi,3.3 (per vendor pin list),in,SAI3_SDO_M2,,,,armsom-cm5-pinlist
+30,A,SAI1_SDI0_M0,,audio,3.3 (per vendor pin list),in,,,,,armsom-cm5-pinlist
+31,A,SPI3_CSN0_M0,,spi,3.3 (per vendor pin list),out,SAI3_SDI_M2,,,,armsom-cm5-pinlist
+32,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+33,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+34,A,SAI1_SDO0_M0,,audio,3.3 (per vendor pin list),out,,,,,armsom-cm5-pinlist
+35,A,I2C4_SCL_M3_MIPI_CAM2_3V3,,i2c,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+36,A,I2C4_SDA_M3_MIPI_CAM2_3V3,,i2c,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+37,A,LCD_PWREN_H,,lcd_ctrl,3.3 (per vendor pin list),verify,,,,,armsom-cm5-pinlist
+38,A,CAN1_RX,,can,verify,verify,I2C3_SDA; UART_RX2,,,,armsom-cm5-pinlist
+39,A,LCD_RESET_L,,lcd_ctrl,3.3 (per vendor pin list),verify,,,,,armsom-cm5-pinlist
+40,A,CAN1_TX,,can,verify,verify,I2C3_SCL; UART_TX2,,,,armsom-cm5-pinlist
+41,A,LCD_BL_PWM1_CH1_M0,,lcd_ctrl,3.3 (per vendor pin list),verify,,,,,armsom-cm5-pinlist
+42,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+43,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+44,A,I2C0_SCL_M1_TP,,i2c,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+45,A,OTG0_PWREN_H,,usb_ctrl,VIO (verify),out,,,,,armsom-cm5-pinlist
+46,A,I2C0_SDA_M1_TP,,i2c,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+47,A,HP_DET_L,,ctrl,3.3 (per vendor pin list),in,,,,,armsom-cm5-pinlist
+48,A,TP_INT_L,,ctrl,3.3 (per vendor pin list),in,,,,,armsom-cm5-pinlist
+49,A,USB3_HOST_PWREN_H,,usb3,diff,diff,,,,,armsom-cm5-pinlist
+50,A,TP_RST_L,,ctrl,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+51,A,CAM1_CLKI_OUT_1V8,,csi,diff,in,,CAM1_CLKI_OUT_1V8 (1.8 V camera clock output),1.8 V output,,armsom-cm5-pinlist
+52,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+53,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+54,A,UART0_TX_M0_DEBUG,,uart,3.3 (per vendor pin list),out,,,,,armsom-cm5-pinlist
+55,A,MIPI_DPHY_CSI_CAM1_PDN_3V3,,csi,diff,in,,,,,armsom-cm5-pinlist
+56,A,UART0_RX_M0_DEBUG,,uart,3.3 (per vendor pin list),in,,,,,armsom-cm5-pinlist
+57,A,SDMMC0_CLK,,sd,3.3 (per vendor pin list),out,,,,,armsom-cm5-pinlist
+58,A,USBCC_INT_L,,usb_ctrl,VIO (verify),out,,,,,armsom-cm5-pinlist
+59,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+60,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+61,A,SDMMC0_D3,,sd,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+62,A,SDMMC0_CMD,,sd,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+63,A,SDMMC0_D0,,sd,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+64,A,NC,,nc,-,nc,,,,,armsom-cm5-pinlist
+65,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+66,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+67,A,SDMMC0_D1,,sd,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+68,A,NC,,nc,-,nc,,,,,armsom-cm5-pinlist
+69,A,SDMMC0_D2,,sd,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+70,A,NC,,nc,-,nc,,,,,armsom-cm5-pinlist
+71,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+72,A,NC,,nc,-,nc,,,,,armsom-cm5-pinlist
+73,A,NC,,nc,-,nc,,,,,armsom-cm5-pinlist
+74,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+75,A,SDMMC0_PWREN_H,,sd_ctrl,3.3 (per vendor pin list),out,,,,,armsom-cm5-pinlist
+76,A,SDMMC0_DET_L,,sd_ctrl,3.3 (per vendor pin list),in,,SDMMC0_DET_L: microSD card detect input,verify,,armsom-cm5-pinlist
+77,A,VCC5V0_SYS_S5,,power_in,4.0 rec. (5.5 max),power_in,,,,,armsom-cm5-pinlist
+78,A,NC,,nc,-,nc,,NC on ArmSoM CM5: not connected to GPIO_VREF; carrier must not rely on this pin as an output,NC on module,,armsom-cm5-pinlist
+79,A,VCC5V0_SYS_S5,,power_in,4.0 rec. (5.5 max),power_in,,,,,armsom-cm5-pinlist
+80,A,I2C5_SCL_M3_MIPI_CAM1_3V3,,i2c,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+81,A,VCC5V0_SYS_S5,,power_in,4.0 rec. (5.5 max),power_in,,,,,armsom-cm5-pinlist
+82,A,I2C5_SDA_M3_MIPI_CAM1_3V3,,i2c,3.3 (per vendor pin list),bidir,,,,,armsom-cm5-pinlist
+83,A,VCC5V0_SYS_S5,,power_in,4.0 rec. (5.5 max),power_in,,,,,armsom-cm5-pinlist
+84,A,VCC_3V3_S0,,power_out_3v3,3.3,power_out,,,,,armsom-cm5-pinlist
+85,A,VCC5V0_SYS_S5,,power_in,4.0 rec. (5.5 max),power_in,,,,,armsom-cm5-pinlist
+86,A,VCC_3V3_S0,,power_out_3v3,3.3,power_out,,,,,armsom-cm5-pinlist
+87,A,VCC5V0_SYS_S5,,power_in,4.0 rec. (5.5 max),power_in,,,,,armsom-cm5-pinlist
+88,A,VCCIO_1V8_S0,,power_out_1v8,1.8,power_out,,,,,armsom-cm5-pinlist
+89,A,MIPI_DPHY_CSI_CAM2_RST_3V3,,csi,diff,in,,,,,armsom-cm5-pinlist
+90,A,VCCIO_1V8_S0,,power_out_1v8,1.8,power_out,,,,,armsom-cm5-pinlist
+91,A,CAM_CLK3_OUT_M1_3V3,,csi,diff,in,,,,,armsom-cm5-pinlist
+92,A,RESET_L,,ctrl,3.3 (per vendor pin list),bidir,,"RESET_L: module reset input, active low",verify,,armsom-cm5-pinlist
+93,A,SARADC_VIN0_BOOT,,analog,"analog (1.8/3.3, per bank)",in,,SARADC_VIN0_BOOT: ADC boot key input,verify,,armsom-cm5-pinlist
+94,A,ADC_VIN4_3V3,,analog,"analog (1.8/3.3, per bank)",in,,,,,armsom-cm5-pinlist
+95,A,LED_RED_EN,,led,3.3 (per vendor pin list),out,UART4_RX; I2C6_SDA,,,,armsom-cm5-pinlist
+96,A,ADC_VIN5_3V3,,analog,"analog (1.8/3.3, per bank)",in,,,,,armsom-cm5-pinlist
+97,A,MIPI_DPHY_CSI_CAM1_RST_H_3V3,,csi,diff,in,,,,,armsom-cm5-pinlist
+98,A,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+99,A,PWRON_L,,ctrl,3.3 (per vendor pin list),in,,"PWRON_L: power key input, active low",verify,,armsom-cm5-pinlist
+100,A,PCIE1_PWR_EN,,pcie_ctrl,3.3 (verify),depends,,PCIE1_PWR_EN: PCIe 1 power enable output,verify,,armsom-cm5-pinlist
+101,B,USB2_OTG0_ID,,usb_ctrl,VIO (verify),in,,,,,armsom-cm5-pinlist
+102,B,PCIE0_CLKREQn_M0,,pcie_ctrl,3.3 (verify),depends,,,,,armsom-cm5-pinlist
+103,B,USB2_OTG0_DM,,usb2,diff,bidir,,,,,armsom-cm5-pinlist
+104,B,USB3_OTG0_SSTX2P/D3P,,usb3,diff,diff,,,,,armsom-cm5-pinlist
+105,B,USB2_OTG0_DP,,usb2,diff,bidir,,,,,armsom-cm5-pinlist
+106,B,USB3_OTG0_SSTX2N/D3N,,usb3,diff,diff,,"USB3_OTG0_SSTX2N/D3N: high-speed USB3 lane, not a power pin",do not feed 5 V,,armsom-cm5-pinlist
+107,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+108,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+109,B,PCIE0_PERSTn,,pcie_ctrl,3.3 (verify),depends,,,,,armsom-cm5-pinlist
+110,B,PCIE0_REFCLKP,,pcie_clk,diff,out,,,,,armsom-cm5-pinlist
+111,B,PCIE0_WAKEn_M0,,pcie_ctrl,3.3 (verify),depends,,,,,armsom-cm5-pinlist
+112,B,PCIE0_REFCLKN,,pcie_clk,diff,out,,,,,armsom-cm5-pinlist
+113,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+114,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+115,B,MIPI_DPHY_CSI1_RX_D0N,,csi,diff,in,,,,,armsom-cm5-pinlist
+116,B,PCIE0_RXP,,pcie_data,diff,diff,,,,,armsom-cm5-pinlist
+117,B,MIPI_DPHY_CSI1_RX_D0P,,csi,diff,in,,,,,armsom-cm5-pinlist
+118,B,PCIE0_RXN,,pcie_data,diff,diff,,,,,armsom-cm5-pinlist
+119,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+120,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+121,B,MIPI_DPHY_CSI1_RX_D1N,,csi,diff,in,,,,,armsom-cm5-pinlist
+122,B,PCIE0_TXP,,pcie_data,diff,diff,,,,,armsom-cm5-pinlist
+123,B,MIPI_DPHY_CSI1_RX_D1P,,csi,diff,in,,,,,armsom-cm5-pinlist
+124,B,PCIE0_TXN,,pcie_data,diff,diff,,,,,armsom-cm5-pinlist
+125,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+126,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+127,B,MIPI_DPHY_CSI1_RX_CLKN,,csi,diff,in,,,,,armsom-cm5-pinlist
+128,B,MIPI_DPHY_CSI3_RX_D0N,,csi,diff,in,,,,,armsom-cm5-pinlist
+129,B,MIPI_DPHY_CSI1_RX_CLKP,,csi,diff,in,,,,,armsom-cm5-pinlist
+130,B,MIPI_DPHY_CSI3_RX_D0P,,csi,diff,in,,,,,armsom-cm5-pinlist
+131,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+132,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+133,B,MIPI_DPHY_CSI1_RX_D2N,,csi,diff,in,,,,,armsom-cm5-pinlist
+134,B,MIPI_DPHY_CSI3_RX_D1N,,csi,diff,in,,,,,armsom-cm5-pinlist
+135,B,MIPI_DPHY_CSI1_RX_D2P,,csi,diff,in,,,,,armsom-cm5-pinlist
+136,B,MIPI_DPHY_CSI3_RX_D1P,,csi,diff,in,,,,,armsom-cm5-pinlist
+137,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+138,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+139,B,MIPI_DPHY_CSI1_RX_D3N,,csi,diff,in,,,,,armsom-cm5-pinlist
+140,B,MIPI_DPHY_CSI3_RX_CLKN,,csi,diff,in,,,,,armsom-cm5-pinlist
+141,B,MIPI_DPHY_CSI1_RX_D3P,,csi,diff,in,,,,,armsom-cm5-pinlist
+142,B,MIPI_DPHY_CSI3_RX_CLKP,,csi,diff,in,,,,,armsom-cm5-pinlist
+143,B,MIPI_DPHY_CSI_CAM2_PDN_3V3,,csi,diff,in,,,,,armsom-cm5-pinlist
+144,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+145,B,NC,,nc,-,nc,,,,,armsom-cm5-pinlist
+146,B,USB3_OTG0_SSRX2P/D2P,,usb3,diff,diff,,,,,armsom-cm5-pinlist
+147,B,HDMI_TX_SBDP,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,armsom-cm5-pinlist
+148,B,USB3_OTG0_SSRX2N/D2N,,usb3,diff,diff,,,,,armsom-cm5-pinlist
+149,B,HDMI_TX_SBDN,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,armsom-cm5-pinlist
+150,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+151,B,HDMI_TX_CEC_M0,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,armsom-cm5-pinlist
+152,B,USB3_OTG0_SSTX1P/D1P,,usb3,diff,diff,,,,,armsom-cm5-pinlist
+153,B,HDMI_TX_HPDIN_M0,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,armsom-cm5-pinlist
+154,B,USB3_OTG0_SSTX1N/D1N,,usb3,diff,diff,,,,,armsom-cm5-pinlist
+155,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+156,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+157,B,PCIE1_REFCLKP,,pcie_clk,diff,out,,,,,armsom-cm5-pinlist
+158,B,USB3_OTG0_SSRX1P/D0P,,usb3,diff,diff,,,,,armsom-cm5-pinlist
+159,B,PCIE1_REFCLKN,,pcie_clk,diff,out,,,,,armsom-cm5-pinlist
+160,B,USB3_OTG0_SSRX1N/D0N,,usb3,diff,diff,,,,,armsom-cm5-pinlist
+161,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+162,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+163,B,PCIE1_RXP,,pcie_data,diff,diff,USB3_OTG1_SSRXP,,,,armsom-cm5-pinlist
+164,B,TYPEC_AUXP,,usb_aux,diff/analog,bidir,,,,,armsom-cm5-pinlist
+165,B,PCIE1_RXN,,pcie_data,diff,diff,USB3_OTG1_SSRXN,,,,armsom-cm5-pinlist
+166,B,TYPEC_AUXN,,usb_aux,diff/analog,bidir,,,,,armsom-cm5-pinlist
+167,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+168,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+169,B,PCIE1_TXP,,pcie_data,diff,diff,USB3_OTG1_SSTXP,,,,armsom-cm5-pinlist
+170,B,HDMI_TX_D2P,,hdmi_tx,diff,out,,,,,armsom-cm5-pinlist
+171,B,PCIE1_TXN,,pcie_data,diff,diff,USB3_OTG1_SSTXN,,,,armsom-cm5-pinlist
+172,B,HDMI_TX_D2N,,hdmi_tx,diff,out,,,,,armsom-cm5-pinlist
+173,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+174,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+175,B,MIPI_DPHY_DSI_TX_D0N,,dsi,diff,out,,,,,armsom-cm5-pinlist
+176,B,HDMI_TX_D1P,,hdmi_tx,diff,out,,,,,armsom-cm5-pinlist
+177,B,MIPI_DPHY_DSI_TX_D0P,,dsi,diff,out,,,,,armsom-cm5-pinlist
+178,B,HDMI_TX_D1N,,hdmi_tx,diff,out,,,,,armsom-cm5-pinlist
+179,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+180,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+181,B,MIPI_DPHY_DSI_TX_D1N,,dsi,diff,out,,,,,armsom-cm5-pinlist
+182,B,HDMI_TX_D0P,,hdmi_tx,diff,out,,,,,armsom-cm5-pinlist
+183,B,MIPI_DPHY_DSI_TX_D1P,,dsi,diff,out,,,,,armsom-cm5-pinlist
+184,B,HDMI_TX_D0N,,hdmi_tx,diff,out,,,,,armsom-cm5-pinlist
+185,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+186,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+187,B,MIPI_DPHY_DSI_TX_CLKN,,dsi,diff,out,,,,,armsom-cm5-pinlist
+188,B,HDMI_TX_D3P,,hdmi_tx,diff,out,,,,,armsom-cm5-pinlist
+189,B,MIPI_DPHY_DSI_TX_CLKP,,dsi,diff,out,,,,,armsom-cm5-pinlist
+190,B,HDMI_TX_D3N,,hdmi_tx,diff,out,,,,,armsom-cm5-pinlist
+191,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+192,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+193,B,MIPI_DPHY_DSI_TX_D2N,,dsi,diff,out,,,,,armsom-cm5-pinlist
+194,B,MIPI_DPHY_DSI_TX_D3N,,dsi,diff,out,,,,,armsom-cm5-pinlist
+195,B,MIPI_DPHY_DSI_TX_D2P,,dsi,diff,out,,,,,armsom-cm5-pinlist
+196,B,MIPI_DPHY_DSI_TX_D3P,,dsi,diff,out,,,,,armsom-cm5-pinlist
+197,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+198,B,GND,,gnd,0,passive,,,,,armsom-cm5-pinlist
+199,B,HDMI_TX_SDA,,hdmi_ctrl,5.0 (DDC),bidir,,,,,armsom-cm5-pinlist
+200,B,HDMI_TX_SCL,,hdmi_ctrl,5.0 (DDC),bidir,,,,,armsom-cm5-pinlist

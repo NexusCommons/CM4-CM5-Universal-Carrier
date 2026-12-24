@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+schema: fortney.cm-carrier.sources/v1
+retrieved: "2026-12-23"
+notes: >-
+  Authoritative vendor documents used to build data/pinout/*.csv. Source files are
+  referenced by URL and are not redistributed in this repository. Pinout facts are recorded
+  in our own normalized schema; consult the original documents before fabrication.
+
+sources:
+  - id: rpi-cm4-datasheet
+    title: Raspberry Pi Compute Module 4 datasheet
+    publisher: Raspberry Pi Ltd
+    doc_id: RP-008168-DS-4
+    revision: "4 (2026-06-30)"
+    url: https://pip-assets.raspberrypi.com/categories/634-raspberry-pi-compute-module-4/documents/RP-008168-DS-4-cm4-datasheet.pdf
+    used_for: "CM4 pinout (Table 6), GPIO alternate functions (Table 1), electrical/power (sections 3-5)"
+    license_note: "Raspberry Pi documentation; not redistributed. Facts transcribed."
+
+  - id: rpi-cm5-datasheet
+    title: Raspberry Pi Compute Module 5 datasheet
+    publisher: Raspberry Pi Ltd
+    doc_id: RP-008180-DS-8
+    revision: "8 (2026-11-20)"
+    url: https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-8-cm5-datasheet.pdf
+    used_for: "CM5 pinout (Table 4), GPIO alternate functions (Table 1), power/sequencing (section 3), GPIO/DDC/HDMI electricals"
+    license_note: "Raspberry Pi documentation; not redistributed. Facts transcribed."
+
+  - id: rpi-cm5-forward-guidance
+    title: Raspberry Pi Compute Module 5 forward guidance
+    publisher: Raspberry Pi Ltd
+    doc_id: RP-005110-WP-7
+    revision: "7 (2024-06-25)"
+    url: https://pip-assets.raspberrypi.com/categories/945-forward-guidance/documents/RP-005110-WP-7-CM5%20Forward%20Guidance.pdf
+    used_for: "CM5 connector stack options; Amphenol 10164227-1001A1RLF mating connector"
+    license_note: "Raspberry Pi documentation; not redistributed."
+
+  - id: radxa-cm5-pinout
+    title: Radxa CM5 V2.21 pinout spreadsheet
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    revision: "V2.21 (file radxa_cm5_v2210_pinout.xlsx)"
+    url: https://dl.radxa.com/cm5/v2210/radxa_cm5_v2210_pinout.xlsx
+    used_for: "Radxa CM5 U13-A (1-100), U13-B (101-200) and third connector J1; alt functions; power pin notes"
+    license_note: "Vendor documentation; not redistributed. Facts transcribed."
+
+  - id: radxa-cm5-design-note
+    title: Radxa CM5 Carrier Board design note
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    revision: "v1.0 (2024-03-13)"
+    url: https://dl.radxa.com/cm5/radxa_cm5_carrier_board_design_note.pdf
+    used_for: "VCC_SYSIN 4 V recommendation, 5V_HDMI pin 106 rule, SDMMC_DET_L pull-down, GPIO voltage warning, HDMI HPD note"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: radxa-cm5-schematic
+    title: Radxa CM5 V2.21 schematic
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    revision: "V2.21 (2024-03-25)"
+    url: https://dl.radxa.com/cm5/v2210/radxa_cm5_v2210_schematic.pdf
+    used_for: "Cross-check of Radxa CM5 pin multiplexing and power nets"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: radxa-cm5-product-brief
+    title: Radxa CM5 product brief
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    revision: "2024-09-04"
+    url: https://dl.radxa.com/cm5/radxa_cm5_product_brief.pdf
+    used_for: "Radxa CM5 / CM5 Lite SoC, CPU, NPU, memory, shared pinout"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: radxa-cm5-product-page
+    title: Radxa CM5 product page
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    url: https://radxa.com/products/cm/cm5/
+    used_for: "CM5 Lite 5 TOPS NPU / no GPU claim; three 100-pin connector overview"
+    license_note: "Vendor web page; not redistributed."
+
+  - id: radxa-cm5-faq
+    title: Radxa CM5 FAQ
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    url: https://docs.radxa.com/en/compute-module/cm5/faq
+    used_for: "CRITICAL CM3 vs CM5 third-connector 94/96/98 5 V/GPIO damage warning; SD detect pin location difference"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: radxa-cm5-hardware-interface
+    title: Radxa CM5 hardware interface
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    url: https://docs.radxa.com/en/som/cm/cm5/hardware/hw-interface
+    used_for: "Damage warning for Radxa CM5 on Radxa CM3 IO board; GPIO voltage limits"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: radxa-cm3-pinout
+    title: Radxa CM3 V1.3 to V1.32 pinout spreadsheet
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    revision: "V1.3 base + V1.32 change log"
+    url: https://dl.radxa.com/cm3/docs/radxa_cm3_v1300_to_1320_pinout.xlsx
+    used_for: "Radxa CM3 J69 (1-100), J68 (101-200), J1 third connector, alt functions, revision changes"
+    license_note: "Vendor documentation; not redistributed. Facts transcribed."
+
+  - id: radxa-cm3-datasheet
+    title: Radxa CM3 datasheet
+    publisher: Radxa Computer (Shenzhen) Co., Ltd
+    revision: "Revision 1.2 (2024-07-12)"
+    url: https://dl.radxa.com/cm3/docs/radxa_cm3_datasheet.pdf
+    used_for: "Power pins and limits (5 V 3 A, 3.8-5.2 V), 3.3 V/1.8 V output current, GPIO_VREF, USB_5V_IN warning"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: armsom-cm5-docs
+    title: ArmSoM CM5 product introduction
+    publisher: ArmSoM
+    url: https://docs.armsom.org/armsom-cm5
+    used_for: "4.0 V recommended / 5.5 V max / 3 A peak power guidance, interfaces, CPU/NPU, v1.2 pin 21 erratum"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: armsom-cm5-pinlist
+    title: ArmSoM-CM5 pin list (vendor spreadsheet 2024-04-22 and docs image updated 2024-12-12)
+    publisher: ArmSoM
+    revision: "XLSX 2024-04-22; docs image 2024-12-12 (matrix uses the image where they differ)"
+    url: https://docs.google.com/spreadsheets/d/1TFBTV2u73eYIFKA2MqlkeFjA-SvN_Uhu/edit
+    secondary_url: https://docs.armsom.org/armsom-cm5
+    used_for: "ArmSoM CM5 200-pin assignments and alternate functions"
+    license_note: "Vendor documentation; not redistributed. Facts transcribed from the docs image."
+
+  - id: libre-hardware-gpio
+    title: Libre Computer hardware-gpio pinout data
+    publisher: Libre Computer Project
+    url: https://github.com/libre-computer-project/hardware-gpio
+    data_files:
+      - https://raw.githubusercontent.com/libre-computer-project/hardware-gpio/master/data/aml-a311d-cm.json
+      - https://raw.githubusercontent.com/libre-computer-project/hardware-gpio/master/data/aml-s905d3-cm.json
+      - https://raw.githubusercontent.com/libre-computer-project/hardware-gpio/master/data/rpi-cm4.json
+      - https://raw.githubusercontent.com/libre-computer-project/hardware-gpio/master/data/rpi-cm5.json
+    used_for: "Libre Alta/Solitude pin mux, reset pulls, pad types, bank domains; rpi-cm4/cm5 fallback structures cross-checked against official Pi datasheets"
+    license_note: "Pin data from libretech-wiring-tool (MIT); not redistributed as files. Facts transcribed."
+
+  - id: libre-pinout-alta
+    title: Libre Computer Alta Compute Module (AML-A311D-CM) GPIO pinout
+    publisher: Libre Computer (Imprecision Systems LLC)
+    url: https://gpio.hardware.libre.computer/aml-a311d-cm/
+    used_for: "Human-readable Alta Compute Module pinout; preliminary status and pin functions"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: libre-pinout-solitude
+    title: Libre Computer Solitude Compute Module (AML-S905D3-CM) GPIO pinout
+    publisher: Libre Computer (Imprecision Systems LLC)
+    url: https://gpio.hardware.libre.computer/aml-s905d3-cm/
+    used_for: "Human-readable Solitude Compute Module pinout; preliminary status, BOM NC notes"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: libre-product-alta
+    title: Alta Compute Module AML-A311D-CM product page
+    publisher: Libre Computer (Imprecision Systems LLC)
+    url: https://libre.computer/products/aml-a311d-cm/
+    used_for: "Form factor, supported/unsupported IO on CM4/CM5 IO boards, RTC coin cell warning, preliminary pinout note"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: libre-product-solitude
+    title: Solitude Compute Module AML-S905D3-CM product page
+    publisher: Libre Computer (Imprecision Systems LLC)
+    url: https://libre.computer/products/aml-s905d3-cm/
+    used_for: "Form factor, supported/unsupported IO, RTC coin cell warning"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: libre-cm4-compatible
+    title: Raspberry Pi CM4-compatible compute modules (Alta / Solitude)
+    publisher: Libre Computer (Imprecision Systems LLC)
+    url: https://libre.computer/products/cm4-compatible-compute-modules/
+    used_for: "Compatibility exceptions for second HDMI, PCM input, fan tachometer"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: libre-cm4-io-compat
+    title: Libre Computer Solitude and Alta Compute Module on CM4 IO and CM5 IO (forum hardware notes)
+    publisher: Libre Computer Hub
+    url: https://hub.libre.computer/t/libre-computer-solitude-compute-module-and-alta-compute-module-on-cm4-io/4868
+    used_for: "Pin-by-pin differences vs CM4 (GPIOX_9 on pin 167, pin 76 SD detect, pin 73 SD voltage override, boot straps, HDMI2 unsupported)"
+    license_note: "Vendor forum post; not redistributed."
+
+  - id: pine-soquartz-pinout
+    title: SOQuartz Module Connector Pin Assignments ver 1.0
+    publisher: Pine Store Limited (Pine64)
+    revision: "ver 1.0 (ODS)"
+    url: https://files.pine64.org/doc/quartz64/SOQuartz%20Connector%20Pin%20Assignments%20ver%201.0.ods
+    used_for: "SOQuartz 200-pin assignments, alternate functions in parentheses, CM4 reference column"
+    license_note: "Vendor documentation; not redistributed. Facts transcribed."
+
+  - id: pine-soquartz-docs
+    title: SOQuartz documentation and pin page
+    publisher: Pine Store Limited (Pine64)
+    url: https://pine64.org/documentation/SOQuartz/Pins
+    used_for: "Pinout reference, BLADE baseboard features (5 V 3 A, OTG ID jumper, GPIO voltage jumper)"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: pine-soquartz-blade
+    title: SOQuartz BLADE baseboard section (SOQuartz single-page documentation)
+    publisher: Pine Store Limited (Pine64)
+    url: https://pine64.org/documentation/SOQuartz/_full
+    used_for: "5 V @ 3 A input, OTG ID jumper, 3.3 V/1.8 V GPIO voltage select"
+    license_note: "Vendor documentation; not redistributed."
+
+  - id: pine-soquartz-wiki
+    title: SOQuartz wiki page
+    publisher: Pine Store Limited (Pine64)
+    url: https://wiki.pine64.org/wiki/SOQuartz
+    used_for: "Overview, connector pin definition link"
+    license_note: "Vendor/community documentation; not redistributed."

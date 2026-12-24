@@ -1,0 +1,201 @@
+pin,connector,signal,soc_signal,kind,voltage_v,direction,alt_functions,boot_function,reset_state,notes,source
+1,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+2,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+3,A,MDI_3P,MDI_3P,eth,diff,diff,,,,,libre-pinout-alta
+4,A,MDI_1P,MDI_1P,eth,diff,diff,,,,,libre-pinout-alta
+5,A,MDI_3N,MDI_3N,eth,diff,diff,,,,,libre-pinout-alta
+6,A,MDI_1N,MDI_1N,eth,diff,diff,,,,,libre-pinout-alta
+7,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+8,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+9,A,MDI_2N,MDI_2N,eth,diff,diff,,,,,libre-pinout-alta
+10,A,MDI_0N,MDI_0N,eth,diff,diff,,,,,libre-pinout-alta
+11,A,MDI_2P,MDI_2P,eth,diff,diff,,,,,libre-pinout-alta
+12,A,MDI_0P,MDI_0P,eth,diff,diff,,,,,libre-pinout-alta
+13,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+14,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+15,A,"ETH_LED2 (PHY LED2, R10 510R)",ETH_LED2,eth_led,3.3,out,,,,,libre-pinout-alta
+16,A,LINUX_RX,GPIOAO_1,uart,1.8/3.3 (VIO),bidir,UART_AO_A_RX,,pull-up at reset (bank VDDIO_AO),board route via R13 240R_1%,libre-pinout-alta
+17,A,"ETH_LED1 (PHY LED1, R11 510R)",ETH_LED1,eth_led,3.3,out,,,,,libre-pinout-alta
+18,A,LINUX_TX,GPIOAO_0,uart,1.8/3.3 (VIO),bidir,UART_AO_A_TX,,pull-up at reset (bank VDDIO_AO),board route via R14 240R_1%,libre-pinout-alta
+19,A,FAN_PWM,GPIOX_16,ctrl,1.8/3.3 (VIO),bidir,PWM_E,,pull-up at reset (bank VDDIO_X),board route via R183 22R,libre-pinout-alta
+20,A,SPI_WPN,BOOT_7,spi,1.8/3.3 (VIO),bidir,EMMC_D7; NOR_WP,BOOT_7 / SPI_WPN: eMMC D7 and SPI NOR write-protect strap,boot strap; do not load,board route via R80 0R,libre-pinout-alta
+21,A,VDDEE_LED_GREEN,VDDEE_LED_GREEN,led,1.8/3.3 (VIO),out,,,,,libre-pinout-alta
+22,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+23,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+24,A,GPIOA_10,GPIOA_10,gpio,1.8/3.3 (VIO),bidir,SPDIF_IN; TDMC_D0; TDMC_DIN0,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+25,A,GPIOA_4,GPIOA_4,gpio,1.8/3.3 (VIO),bidir,PWM_D; TDMB_D1; TDMB_DIN1,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+26,A,GPIOA_2,GPIOA_2,gpio,1.8/3.3 (VIO),bidir,TDMB_FS; TDMB_SLV_FS,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+27,A,GPIOA_3,GPIOA_3,gpio,1.8/3.3 (VIO),bidir,TDMB_D0; TDMB_DIN0,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+28,A,GPIOA_11,GPIOA_11,gpio,1.8/3.3 (VIO),bidir,MCLK_1; PWM_F; SPDIF_OUT,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+29,A,GPIOA_9,GPIOA_9,gpio,1.8/3.3 (VIO),bidir,PDM_DIN1; TDMC_D1; TDMC_DIN1,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+30,A,GPIOA_13,GPIOA_13,gpio,1.8/3.3 (VIO),bidir,SPDIF_OUT; TDMC_FS; TDMC_SLV_FS,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+31,A,PWMAO_A,GPIOAO_11,pwm,1.8/3.3 (VIO),bidir,GEN_CLK_AO; GEN_CLK_EE; PWMAO_A_HIZ,,pull-down at reset (bank VDDIO_AO),,libre-pinout-alta
+32,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+33,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+34,A,GPIOA_12,GPIOA_12,gpio,1.8/3.3 (VIO),bidir,SPDIF_IN; TDMC_SCLK; TDMC_SLV_SCLK,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+35,A,I2C_EE_M3_SCL,GPIOA_15,i2c,1.8/3.3 (VIO),bidir,IR_REMOTE_IN,,pull-up at reset (bank VDDIO_A),board route via Q15 2SK3018,libre-pinout-alta
+36,A,I2C_EE_M3_SDA,GPIOA_14,i2c,1.8/3.3 (VIO),bidir,WORLD_SYNC,,pull-up at reset (bank VDDIO_A),board route via Q16 2SK3018,libre-pinout-alta
+37,A,SPI_B_CS1,GPIOH_8,spi,1.8/3.3 (VIO),bidir,,,high-z at reset (bank VDDIO_H),,libre-pinout-alta
+38,A,SPI_B_SCLK,GPIOH_7,spi,1.8/3.3 (VIO),bidir,I2C_EE_M1_SCL; ISO7816_DATA; PWM_B; UART_EE_C_TX,,pull-down at reset (bank VDDIO_H),,libre-pinout-alta
+39,A,SPI_B_CS0,GPIOH_6,spi,1.8/3.3 (VIO),bidir,I2C_EE_M1_SDA; IR_REMOTE_OUT; ISO7816_CLK; SPI_B_SS0; UART_EE_C_RX,,pull-down at reset (bank VDDIO_H),,libre-pinout-alta
+40,A,SPI_B_MISO,GPIOH_5,spi,1.8/3.3 (VIO),bidir,PWM_F; SPDIF_IN; TDMB_D3; TDMB_DIN3; UART_EE_C_CTS,,pull-down at reset (bank VDDIO_H),,libre-pinout-alta
+41,A,GPIOA_6,GPIOA_6,gpio,1.8/3.3 (VIO),bidir,PDM_DIN2; TDMB_D3; TDMB_DIN3,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+42,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+43,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+44,A,SPI_B_MOSI,GPIOH_4,spi,1.8/3.3 (VIO),bidir,SPDIF_OUT; UART_EE_C_RTS,,pull-down at reset (bank VDDIO_H),,libre-pinout-alta
+45,A,GPIOA_5,GPIOA_5,gpio,1.8/3.3 (VIO),bidir,PDM_DIN3; TDMB_D2; TDMB_DIN2,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+46,A,GPIOA_0,GPIOA_0,gpio,1.8/3.3 (VIO),bidir,MCLK_0,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+47,A,GPIOA_7,GPIOA_7,gpio,1.8/3.3 (VIO),bidir,PDM_DCLK; TDMC_D3; TDMC_DIN3,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+48,A,GPIOA_8,GPIOA_8,gpio,1.8/3.3 (VIO),bidir,PDM_DIN0; TDMC_D2; TDMC_DIN2,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+49,A,GPIOA_1,GPIOA_1,gpio,1.8/3.3 (VIO),bidir,TDMB_SCLK; TDMB_SLV_SCLK,,pull-down at reset (bank VDDIO_A),,libre-pinout-alta
+50,A,GPIOAO_7,GPIOAO_7,gpio,1.8/3.3 (VIO),bidir,JTAG_A_TMS; TDMB_FS; TDMB_SLV_FS; TSIN_A_DIN0,,pull-up at reset (bank VDDIO_AO),,libre-pinout-alta
+51,A,UART_AO_B_RX,GPIOAO_9,uart,1.8/3.3 (VIO),bidir,IR_REMOTE_OUT; JTAG_A_TDO; MCLK_0; TSIN_A_VALID,,pull-down at reset (bank VDDIO_AO),,libre-pinout-alta
+52,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+53,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+54,A,GPIOAO_6,GPIOAO_6,gpio,1.8/3.3 (VIO),bidir,JTAG_A_CLK; PWMAO_C; TDMB_D2; TDMB_DIN2; TSIN_A_SOP,,pull-down at reset (bank VDDIO_AO),,libre-pinout-alta
+55,A,UART_AO_B_TX,GPIOAO_8,uart,1.8/3.3 (VIO),bidir,JTAG_A_TDI; TDMB_SCLK; TDMB_SLV_SCLK; TSIN_A_CLK,,pull-up at reset (bank VDDIO_AO),,libre-pinout-alta
+56,A,I2C_AO_M0_SCL,GPIOAO_2,i2c,1.8/3.3 (VIO),bidir,I2C_AO_S0_SCL; UART_AO_B_TX,,pull-down at reset (bank VDDIO_AO),,libre-pinout-alta
+57,A,SD_CLK,GPIOC_4,sd,1.8/3.3 (SD),bidir,JTAG_B_CLK; PDM_DCLK; PWM_C; SDCARD_CLK,,pull-up at reset (bank VDDIO_C),board route via R122 22R,libre-pinout-alta
+58,A,I2C_AO_M0_SDA,GPIOAO_3,i2c,1.8/3.3 (VIO),bidir,I2C_AO_S0_SDA; UART_AO_B_RX,,pull-up at reset (bank VDDIO_AO),,libre-pinout-alta
+59,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+60,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+61,A,SD_D3,GPIOC_3,sd,1.8/3.3 (SD),bidir,PDM_DIN3; SDCARD_D3; SPI_A_SCLK; UART_AO_A_TX,,pull-up at reset (bank VDDIO_C),,libre-pinout-alta
+62,A,SD_CMD,GPIOC_5,sd,1.8/3.3 (SD),bidir,I2C_EE_M0_SDA; ISO7816_CLK; JTAG_B_TMS; SDCARD_CMD,,pull-up at reset (bank VDDIO_C),,libre-pinout-alta
+63,A,SD_D0,GPIOC_0,sd,1.8/3.3 (SD),bidir,JTAG_B_TDO; PDM_DIN0; SDCARD_D0; SPI_A_MOSI,,pull-up at reset (bank VDDIO_C),,libre-pinout-alta
+64,A,SPI_HOLD,BOOT_3,spi,1.8/3.3 (VIO),bidir,EMMC_D3; NOR_HOLD,BOOT_3 / SPI_HOLD (via R76 0R): eMMC D3 / NOR hold,boot strap,board route via R76 0R,libre-pinout-alta
+65,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+66,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+67,A,SD_D1,GPIOC_1,sd,1.8/3.3 (SD),bidir,JTAG_B_TDI; PDM_DIN1; SDCARD_D1; SPI_A_MISO,,pull-up at reset (bank VDDIO_C),,libre-pinout-alta
+68,A,SPI_D,BOOT_4,spi,1.8/3.3 (VIO),bidir,EMMC_D4; NOR_D,BOOT_4 / SPI_D (via R77 0R): eMMC D4 / NOR data,boot strap,board route via R77 0R,libre-pinout-alta
+69,A,SD_D2,GPIOC_2,sd,1.8/3.3 (SD),bidir,PDM_DIN2; SDCARD_D2; SPI_A_SS0; UART_AO_A_RX,,pull-up at reset (bank VDDIO_C),,libre-pinout-alta
+70,A,SPI_Q,BOOT_5,spi,1.8/3.3 (VIO),bidir,EMMC_D5; NOR_Q,BOOT_5 / SPI_Q (via R78 0R): eMMC D5 / NOR data,boot strap,board route via R78 0R,libre-pinout-alta
+71,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+72,A,SPI_C,BOOT_6,spi,1.8/3.3 (VIO),bidir,EMMC_D6; NOR_C,BOOT_6 / SPI_C (via R79 0R): eMMC D6 / NOR data,boot strap,board route via R79 0R,libre-pinout-alta
+73,A,SD_VDD_OVERRIDE,SD_VDD_OVERRIDE,sd_ctrl,1.8/3.3 (VIO),out,,SD_VDD_OVERRIDE: SDIO voltage override,verify,,libre-pinout-alta
+74,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+75,A,SD_PWR_ON,BOOT_9,sd_ctrl,1.8/3.3 (VIO),bidir,NAND_ALE,BOOT_9 / SD_PWR_ON via Q14: microSD power enable,boot strap / output,"board route via Q14 2SK3018, R82 0R",libre-pinout-alta
+76,A,SD_DET,GPIOC_6,sd_ctrl,1.8/3.3 (VIO),bidir,I2C_EE_M0_SCL; ISO7816_DATA,GPIOX_6 / SD_DET: microSD card detect,verify,board route via R7 0R,libre-pinout-alta
+77,A,5V_IN,5V_IN,power_in,5.0,power_in,,,,,libre-pinout-alta
+78,A,GPIOA_VIO,GPIO_VREF,io_ref,1.8/3.3 selectable,in,,GPIO_VREF / GPIOA_VIO: sets voltage of GPIOA bank (1.8/3.3 V; 2.5 V possible),supply reference,,libre-pinout-alta
+79,A,5V_IN,5V_IN,power_in,5.0,power_in,,,,,libre-pinout-alta
+80,A,GPIOA_15,GPIOA_15,gpio,1.8/3.3 (VIO),bidir,I2C_EE_M3_SCL; IR_REMOTE_IN,,pull-up at reset (bank VDDIO_A),"board route via R205 0R, Q15 2SK3018",libre-pinout-alta
+81,A,5V_IN,5V_IN,power_in,5.0,power_in,,,,,libre-pinout-alta
+82,A,GPIOA_14,GPIOA_14,gpio,1.8/3.3 (VIO),bidir,I2C_EE_M3_SDA; WORLD_SYNC,,pull-up at reset (bank VDDIO_A),"board route via R207 0R, Q16 2SK3018",libre-pinout-alta
+83,A,5V_IN,5V_IN,power_in,5.0,power_in,,,,,libre-pinout-alta
+84,A,VDDAO_3_3V,VDDAO_3V3,power_out_3v3,3.3,power_out,,,,,libre-pinout-alta
+85,A,5V_IN,5V_IN,power_in,5.0,power_in,,,,,libre-pinout-alta
+86,A,VDDAO_3_3V,VDDAO_3V3,power_out_3v3,3.3,power_out,,,,,libre-pinout-alta
+87,A,5V_IN,5V_IN,power_in,5.0,power_in,,,,,libre-pinout-alta
+88,A,VDDIO_AO18,VDDIO_AO18,power_out_1v8,1.8,power_out,,,,,libre-pinout-alta
+89,A,GPIOX_12,GPIOX_12,gpio,1.8/3.3 (VIO),bidir,UART_EE_A_TX,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+90,A,VDDIO_AO18,VDDIO_AO18,power_out_1v8,1.8,power_out,,,,,libre-pinout-alta
+91,A,GPIOX_13,GPIOX_13,gpio,1.8/3.3 (VIO),bidir,UART_EE_A_RX,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+92,A,GPIOX_7,GPIOX_7,gpio,1.8/3.3 (VIO),bidir,PWM_B; PWM_F; UART_EE_B_RX,GPIOX_7 (not RUN_PG); boot/reset behavior per Libre firmware,verify,,libre-pinout-alta
+93,A,BOOT_SEL,BOOT_5,boot,1.8/3.3 (VIO),bidir,EMMC_D5; NOR_Q,BOOT_5 / BOOT_SEL via R88 4.7K: boot select strap,boot strap,board route via R88 4.7K,libre-pinout-alta
+94,A,SARADC_CH2,SARADC_CH2,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R153 3.2K_1%,libre-pinout-alta
+95,A,VDDAO_LED_RED,VDDAO_LED_RED,led,1.8/3.3 (VIO),out,,,,,libre-pinout-alta
+96,A,SARADC_CH3,SARADC_CH3,analog,"analog (1.8/3.3, per bank)",in,,,,board route via R171 3.2K_1%,libre-pinout-alta
+97,A,CSI_GPIO,GPIOAO_5,csi,diff,in,IR_REMOTE_IN; PWMAO_D,,pull-up at reset (bank VDDIO_AO),,libre-pinout-alta
+98,A,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+99,A,GLOBAL_EN,GLOBAL_EN,ctrl,1.8/3.3 (VIO),in,,GLOBAL_EN: power enable input,verify,,libre-pinout-alta
+100,A,NEXTRST,GPIOX_17,ctrl,1.8/3.3 (VIO),bidir,I2C_EE_M2_SDA,GPIOX_17 / NEXTRST: reset (I2C_EE_M2_SDA alt); active low,verify,,libre-pinout-alta
+101,B,USBOTG_B_ID,USBOTG_B_ID,usb_ctrl,VIO (verify),in,,,,,libre-pinout-alta
+102,B,PCIE_CLK_REQ_N,GPIOC_7,pcie_ctrl,VIO (1.8/3.3),depends,PCIECK_REQN; WORLD_SYNC,,high-z at reset (bank VDDIO_C),,libre-pinout-alta
+103,B,USBOTG_B_DM,USBOTG_B_DM,usb2,diff,bidir,,,,,libre-pinout-alta
+104,B,PCIE_DET_NWAKE,GPIOX_18,pcie_ctrl,VIO (1.8/3.3),depends,I2C_EE_M2_SCL,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+105,B,USBOTG_B_DP,USBOTG_B_DP,usb2,diff,bidir,,,,,libre-pinout-alta
+106,B,PCIE_PWR_EN,GPIOX_6,pcie_ctrl,VIO (1.8/3.3),depends,PWM_A; PWM_D; UART_EE_B_TX,,pull-down at reset (bank VDDIO_X),board route via R187 22R,libre-pinout-alta
+107,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+108,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+109,B,PCIE_RST_N,BOOT_15,pcie_ctrl,VIO (1.8/3.3),depends,NAND_CE1,BOOT_15 / PCIE_RST_N via Q8: PCIe reset (also boot strap),boot strap / output,board route via Q8 2SK3018,libre-pinout-alta
+110,B,PCIE_CLK_P,PCIE_CLK_P,pcie_clk,diff,out,,,,,libre-pinout-alta
+111,B,GPIOX_19,GPIOX_19/CVBS,gpio,1.8/3.3 (VIO),bidir,GEN_CLK_EE; PWM_B; WORLD_SYNC; CVBS,,high-z at reset (bank VDDIO_X),board route via R161 0R,libre-pinout-alta
+112,B,PCIE_CLK_N,PCIE_CLK_N,pcie_clk,diff,out,,,,,libre-pinout-alta
+113,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+114,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+115,B,CSI_D0_N,CSI_D0_N,csi,diff,in,,,,,libre-pinout-alta
+116,B,PCIE_RXP/USB3_0_RXP,PCIE_RXP,pcie_data,diff,diff,,,,board route via R123 0R,libre-pinout-alta
+117,B,CSI_D0_P,CSI_D0_P,csi,diff,in,,,,,libre-pinout-alta
+118,B,PCIE_RXN/USB3_0_RXN,PCIE_RXN,pcie_data,diff,diff,,,,board route via R124 0R,libre-pinout-alta
+119,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+120,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+121,B,CSI_D1_N,CSI_D1_N,csi,diff,in,,,,,libre-pinout-alta
+122,B,PCIE_TXP/USB3_0_TXP,PCIE_TXP,pcie_data,diff,diff,,,,,libre-pinout-alta
+123,B,CSI_D1_P,CSI_D1_P,csi,diff,in,,,,,libre-pinout-alta
+124,B,PCIE_TXN/USB3_0_TXN,PCIE_TXN,pcie_data,diff,diff,,,,,libre-pinout-alta
+125,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+126,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+127,B,CSI_CLKA_N,CSI_CLKA_N,csi,diff,in,,,,,libre-pinout-alta
+128,B,AL_CH_N,AL_CH_N,audio,1.8/3.3 (VIO),bidir,DAC,,,,libre-pinout-alta
+129,B,CSI_CLKA_P,CSI_CLKA_P,csi,diff,in,,,,,libre-pinout-alta
+130,B,AL_CH_P,AL_CH_P,audio,1.8/3.3 (VIO),bidir,DAC,,,,libre-pinout-alta
+131,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+132,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+133,B,CSI_D2_N,CSI_D2_N,csi,diff,in,,,,,libre-pinout-alta
+134,B,AR_CH_N,AR_CH_N,audio,1.8/3.3 (VIO),bidir,DAC,,,,libre-pinout-alta
+135,B,CSI_D2_P,CSI_D2_P,csi,diff,in,,,,,libre-pinout-alta
+136,B,AR_CH_P,AR_CH_P,audio,1.8/3.3 (VIO),bidir,DAC,,,,libre-pinout-alta
+137,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+138,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+139,B,CSI_D3_N,CSI_D3_N,csi,diff,in,,,,,libre-pinout-alta
+140,B,CSI_CLKB_N,CSI_CLKB_N,csi,diff,in,,,,board route via R131 0R,libre-pinout-alta
+141,B,CSI_D3_P,CSI_D3_P,csi,diff,in,,,,,libre-pinout-alta
+142,B,CSI_CLKB_P,CSI_CLKB_P,csi,diff,in,,,,board route via R132 0R,libre-pinout-alta
+143,B,HDMI1_HPD,HDMI1_HPD,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,libre-pinout-alta
+144,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+145,B,HDMI1_SDA,GPIOAO_3,hdmi_ctrl,5.0 (DDC),bidir,I2C_AO_M0_SDA; I2C_AO_S0_SDA; UART_AO_B_RX,,pull-up at reset (bank VDDIO_AO),board route via Q12 2SK3018,libre-pinout-alta
+146,B,SDIO_CLK,GPIOX_4,sd,1.8/3.3 (SD),bidir,PDM_DCLK,,pull-up at reset (bank VDDIO_X),board route via R182 0R,libre-pinout-alta
+147,B,HDMI1_SCL,GPIOAO_2,hdmi_ctrl,5.0 (DDC),bidir,I2C_AO_M0_SCL; I2C_AO_S0_SCL; UART_AO_B_TX,,pull-down at reset (bank VDDIO_AO),board route via Q13 2SK3018,libre-pinout-alta
+148,B,SDIO_CMD,GPIOX_5,sd,1.8/3.3 (SD),bidir,MCLK_1; PWM_C,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+149,B,HDMI1_CEC,HDMI1_CEC,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,libre-pinout-alta
+150,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+151,B,HDMI0_CEC,GPIOH_3,hdmi_ctrl,3.3 (5V tolerant),bidir,AO_CEC_A; AO_CEC_B; I2C_EE_M1_SCL,,high-z at reset (bank VDDIO_H),"board route via Q9 2SK3018, R141 100R",libre-pinout-alta
+152,B,SDIO_D0,GPIOX_0,sd,1.8/3.3 (SD),bidir,PDM_DIN0; TSIN_A_DIN0,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+153,B,HDMI0_HPD,GPIOH_2,hdmi_ctrl,3.3 (5V tolerant),bidir,HDMITX_HPD_IN; I2C_EE_M1_SDA,,high-z at reset (bank VDDIO_H),board route via R128 10K,libre-pinout-alta
+154,B,SDIO_D1,GPIOX_1,sd,1.8/3.3 (SD),bidir,PDM_DIN1; TSIN_A_SOP,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+155,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+156,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+157,B,PCM_CLK,GPIOX_11,audio,1.8/3.3 (VIO),bidir,I2C_EE_M1_SCL; SPI_A_SCLK; TDMA_SCLK; TDMA_SLV_SCLK; TSIN_B_CLK,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+158,B,SDIO_D2,GPIOX_2,sd,1.8/3.3 (SD),bidir,PDM_DIN2; TSIN_A_VALID,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+159,B,PCM_SYNC,GPIOX_10,audio,1.8/3.3 (VIO),bidir,I2C_EE_M1_SDA; SPI_A_SS0; TDMA_FS; TDMA_SLV_FS; TSIN_B_DIN0,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+160,B,SDIO_D3,GPIOX_3,sd,1.8/3.3 (SD),bidir,PDM_DIN3; PWM_D; TSIN_A_CLK,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+161,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+162,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+163,B,USBHOST_A_DP,USBHOST_A_DP,usb2,diff,bidir,,,,,libre-pinout-alta
+164,B,GPIOX_14,GPIOX_14,gpio,1.8/3.3 (VIO),bidir,UART_EE_A_CTS,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+165,B,USBHOST_A_DM,USBHOST_A_DM,usb2,diff,bidir,,,,,libre-pinout-alta
+166,B,GPIOX_15,GPIOX_15,gpio,1.8/3.3 (VIO),bidir,UART_EE_A_RTS,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+167,B,GPIOX_9,GPIOX_9,gpio,1.8/3.3 (VIO),bidir,PCM_IN; ISO7816_DATA; SPI_A_MISO; TDMA_D0; TDMA_DIN0; TSIN_B_VALID,GPIOX_9 (PCM_IN/SPI): NOT ground; do not bond pin 167 to carrier ground,GPIO; conflicts with Pi/Radxa/SOQuartz GND,"Pin 167 is GPIOX_9 on Libre modules, not GND. Leave carrier pin 167 unconnected.",libre-pinout-alta
+168,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+169,B,PCM_OUT,GPIOX_8,audio,1.8/3.3 (VIO),bidir,ISO7816_CLK; PWM_C; SPI_A_MOSI; TDMA_D1; TDMA_DIN1; TSIN_B_SOP,,pull-up at reset (bank VDDIO_X),,libre-pinout-alta
+170,B,HDMI0_TX2_P,HDMI0_TX2_P,hdmi_tx,diff,out,,,,,libre-pinout-alta
+171,B,NC,NC,nc,-,nc,,,,board_ref: NC,libre-pinout-alta
+172,B,HDMI0_TX2_N,HDMI0_TX2_N,hdmi_tx,diff,out,,,,,libre-pinout-alta
+173,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+174,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+175,B,DSI_D0_N,DSI_D0N,dsi,diff,out,,,,,libre-pinout-alta
+176,B,HDMI0_TX1_P,HDMI0_TX1_P,hdmi_tx,diff,out,,,,,libre-pinout-alta
+177,B,DSI_D0_P,DSI_D0P,dsi,diff,out,,,,,libre-pinout-alta
+178,B,HDMI0_TX1_N,HDMI0_TX1_N,hdmi_tx,diff,out,,,,,libre-pinout-alta
+179,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+180,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+181,B,DSI_D1_N,DSI_D1N,dsi,diff,out,,,,,libre-pinout-alta
+182,B,HDMI0_TX0_P,HDMI0_TX0_P,hdmi_tx,diff,out,,,,,libre-pinout-alta
+183,B,DSI_D1_P,DSI_D1P,dsi,diff,out,,,,,libre-pinout-alta
+184,B,HDMI0_TX0_N,HDMI0_TX0_N,hdmi_tx,diff,out,,,,,libre-pinout-alta
+185,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+186,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+187,B,DSI_CLK_N,DSI_CLKN,dsi,diff,out,,,,,libre-pinout-alta
+188,B,HDMI0_TXC_P,HDMI0_TXC_P,hdmi_tx,diff,out,,,,,libre-pinout-alta
+189,B,DSI_CLK_P,DSI_CLKP,dsi,diff,out,,,,,libre-pinout-alta
+190,B,HDMI0_TXC_N,HDMI0_TXC_N,hdmi_tx,diff,out,,,,,libre-pinout-alta
+191,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+192,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+193,B,DSI_D2_N,DSI_D2N,dsi,diff,out,,,,,libre-pinout-alta
+194,B,DSI_D3_N,DSI_D3N,dsi,diff,out,,,,,libre-pinout-alta
+195,B,DSI_D2_P,DSI_D2P,dsi,diff,out,,,,,libre-pinout-alta
+196,B,DSI_D3_P,DSI_D3P,dsi,diff,out,,,,,libre-pinout-alta
+197,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+198,B,GND,GND,gnd,0,passive,,,,,libre-pinout-alta
+199,B,HDMI0_SDA,GPIOH_0,hdmi_ctrl,5.0 (DDC),bidir,HDMITX_SDA; I2C_EE_M3_SDA,,high-z at reset (bank VDDIO_H),board route via R143 100R,libre-pinout-alta
+200,B,HDMI0_SCL,GPIOH_1,hdmi_ctrl,5.0 (DDC),bidir,HDMITX_SCL; I2C_EE_M3_SCL,,high-z at reset (bank VDDIO_H),board route via R145 100R,libre-pinout-alta

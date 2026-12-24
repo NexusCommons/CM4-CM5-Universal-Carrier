@@ -1,0 +1,201 @@
+pin,connector,signal,soc_signal,kind,voltage_v,direction,alt_functions,boot_function,reset_state,notes,source
+1,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+2,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+3,A,PHY1_MDI3+,,eth,diff,diff,,,,,radxa-cm5-pinout
+4,A,PHY1_MDI1+,,eth,diff,diff,,,,,radxa-cm5-pinout
+5,A,PHY1_MDI3-,,eth,diff,diff,,,,,radxa-cm5-pinout
+6,A,PHY1_MDI1-,,eth,diff,diff,,,,,radxa-cm5-pinout
+7,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+8,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+9,A,PHY1_MDI2-,,eth,diff,diff,,,,,radxa-cm5-pinout
+10,A,PHY1_MDI0-,,eth,diff,diff,,,,,radxa-cm5-pinout
+11,A,PHY1_MDI2+,,eth,diff,diff,,,,,radxa-cm5-pinout
+12,A,PHY1_MDI0+,,eth,diff,diff,,,,,radxa-cm5-pinout
+13,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+14,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+15,A,PHY1_LED2_Y,,led,1.8/3.3 (VIO),out,,,,,radxa-cm5-pinout
+16,A,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+17,A,PHY1_LED1_G,,led,1.8/3.3 (VIO),out,,,,,radxa-cm5-pinout
+18,A,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+19,A,PHY1_LED0_Y1,,led,1.8/3.3 (VIO),out,,,,,radxa-cm5-pinout
+20,A,HP_INT,,ctrl,1.8/3.3 (VIO),in,REFCLK_OUT; GPIO0_A0_d,HP_INT on Radxa CM5 (not EEPROM write-protect),do not reuse as Pi EEPROM_nWP,,radxa-cm5-pinout
+21,A,PWM15_M1,,pwm,1.8/3.3 (VIO),out,CIF_VSYNC; BT1120_D9; I2S1_SDO2_M0; PCIE20X1_2_BUTTON_RSTN; I2C7_SDA_M3; UART8_CTSN_M0; PWM15_IR_M1; CAN1_TX_M1; GPIO4_B3_u,,,,radxa-cm5-pinout
+22,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+23,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+24,A,PCIE20X1_2_WAKEN_M0,,pcie_ctrl,1.8/3.3 (verify bank),depends,CIF_D12; HDMI_TX0_SDA_M2; I2C5_SDA_M0; UART4_RX_M1; PWM8_M2; SPI3_CLK_M3; GPIO3_D0_u,,,,radxa-cm5-pinout
+25,A,I2C4_SDA_M3_WIFI,,i2c,1.8/3.3 (VIO),bidir,VOP_POST_EMPTY; I2C4_SDA_M3; UART6_RTSN_M1; PWM0_M2; SPI4_CLK_M2; GPIO1_A2_d,,,,radxa-cm5-pinout
+26,A,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+27,A,WIFI_REG_ON_E,,ctrl,1.8/3.3 (VIO),bidir,PCIE20X1_1_WAKEN_M2; I2C2_SCL_M4; UART6_TX_M1; SPI4_MOSI_M2; GPIO1_A1_d,,,,radxa-cm5-pinout
+28,A,SPI0_MOSI_M1,,spi,1.8/3.3 (VIO),out,CIF_D1; BT1120_D1; I2S1_SCLK_TX_M0; PCIE20X1_1_WAKEN_M1; UART9_CTSN_M1; SPI0_MOSI_M1; GPIO4_A1_d,,,vendor sheet spells SPIO_MOSI_M1; normalized to SPI0_MOSI_M1,radxa-cm5-pinout
+29,A,GSENSOR_INT,,ctrl,1.8/3.3 (VIO),in,SPI2_MISO_M0; GPIO1_A4_d,,,,radxa-cm5-pinout
+30,A,SPI0_CLK_M1,,spi,1.8/3.3 (VIO),out,CIF_D2; BT1120_D2; I2S1_LRCK_TX_M0; PCIE20X1_1_PERSTN_M1; SPI0_CLK_M1; GPIO4_A2_d,,,vendor sheet spells SPIO_CLK_M1; normalized to SPI0_CLK_M1,radxa-cm5-pinout
+31,A,SPI0_CS0_M1,,spi,1.8/3.3 (VIO),out,CIF_HREF; BT1120_D8; I2S1_SDO1_M0; PCIE20X1_1_BUTTON_RSTN; I2C7_SCL_M3; UART8_RTSN_M0; PWM14_M1; SPI0_CS0_M1; CAN1_RX_M1; GPIO4_B2_u,,,vendor sheet spells SPIO_CS0M1; normalized to SPI0_CS0_M1,radxa-cm5-pinout
+32,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+33,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+34,A,I2S0_SDO0,,audio,1.8/3.3 (VIO),out,I2C4_SCL_M4; UART4_CTSN; GPIO1_C7_d,,,,radxa-cm5-pinout
+35,A,I2C8_SCL_M2_CAM,,i2c,1.8/3.3 (VIO),bidir,MIPI_CAMERA3_CLK_M0; I2C8_SCL_M2; UART1_RTSN_M1; PWM14_M2; GPIO1_D6_u,,,,radxa-cm5-pinout
+36,A,I2C8_SDA_M2_CAM,,i2c,1.8/3.3 (VIO),bidir,MIPI_CAMERA4_CLK_M0; I2C8_SDA_M2; UART1_CTSN_M1; PWM15_IR_M3; GPIO1_D7_u,,,,radxa-cm5-pinout
+37,A,TP_INT_L,,ctrl,1.8/3.3 (VIO),in,UART7_TX_M2; SPI0_CS1_M2; GPIO1_B5_u,,,,radxa-cm5-pinout
+38,A,MIPI_CAM2_RST_L,,csi,diff,in,PDM1_CLK1_M1; SATA0_ACT_LED_M1; UART4_TX_M2; SPI0_CLK_M2; GPIO1_B3_d,,,,radxa-cm5-pinout
+39,A,TP_RST_L,,ctrl,1.8/3.3 (VIO),bidir,PDM1_CLK0_M1; UART7_RX_M2; SPI0_CS0_M2; GPIO1_B4_u,,,,radxa-cm5-pinout
+40,A,GPIO1_B1,,gpio,1.8/3.3 (VIO),bidir,PDM1_SDI2_M1; SPI0_MISO_M2; GPIO1_B1_d,,,,radxa-cm5-pinout
+41,A,LCD_RESET_L,,lcd_ctrl,1.8/3.3 (VIO),verify,PDM1_SDI1_M1; SPI2_CS1_M0; GPIO1_B0_u,,,,radxa-cm5-pinout
+42,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+43,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+44,A,GPIO1_B2_CAM1,,csi,diff,in,PDM1_SDI3_M1; UART4_RX_M2; SPI0_MOSI_M2; GPIO1_B2_d,,,,radxa-cm5-pinout
+45,A,GPIO1_A6_CAM1,,csi,diff,in,SPI2_CLK_M0; GPIO1_A6_d,,,,radxa-cm5-pinout
+46,A,I2S0_SCLK_TX,,i2c,1.8/3.3 (VIO),bidir,I2C6_SCL_M1; UART3_CTSN; PWM7_IR_M2; SPI4_CS0_M0; GPIO1_C3_d,,,,radxa-cm5-pinout
+47,A,MIPI_CAM2_PDN_L,,csi,diff,in,PDM1_SDI0_M1; PCIE20X1_1_PERSTN_M2; PWM3_IR_M3; SPI2_CS0_M0; GPIO1_A7_u,,,,radxa-cm5-pinout
+48,A,I2S0_LRCK_TX,,audio,1.8/3.3 (VIO),out,I2C2_SCL_M3; UART4_RTSN; GPIO1_C5_d,,,,radxa-cm5-pinout
+49,A,I2C4_SCL_M3_WIFI,,i2c,1.8/3.3 (VIO),bidir,I2C4_SCL_M3; UART6_CTSN_M1; PWM1_M2; SPI4_CS0_M2; GPIO1_A3_d,,,,radxa-cm5-pinout
+50,A,I2S0_MCLK,,audio,1.8/3.3 (VIO),bidir,I2C6_SDA_M1; UART3_RTSN; PWM3_IR_M2; SPI4_CLK_M0; GPIO1_C2_d,,,,radxa-cm5-pinout
+51,A,UART2_RX_M0,,uart,1.8/3.3 (VIO),in,I2S1_SCLK_TX_M1; JTAG_TMS_M2; I2C1_SDA_M0; PCIE20X1_1_WAKEN_M0; GPIO0_B6_d,,,,radxa-cm5-pinout
+52,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+53,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+54,A,I2S0_SDI0,,audio,1.8/3.3 (VIO),in,GPIO1_D4_d,,,,radxa-cm5-pinout
+55,A,UART2_TX_M0,,uart,1.8/3.3 (VIO),out,I2S1_MCLK_M1; JTAG_TCK_M2; I2C1_SCL_M0; PCIE20X1_1_CLKREQN_M0; GPIO0_B5_d,,,,radxa-cm5-pinout
+56,A,GPIO0_C7,,gpio,1.8/3.3 (VIO),bidir,I2S1_SDI2_M1; PDM0_SDI0_M1; I2C6_SDA_M0; UART1_RTSN_M2; PWM6_M0; SPI0_MISO_M0; GPIO0_C7_d,,,,radxa-cm5-pinout
+57,A,SDMMC_CLK,,sd,1.8/3.3 (SD),out,PDM1_CLK0_M0; TEST_CLKOUT_M0; MCU_JTAG_TMS_M0; CAN0_RX_M1; UART5_TX_M0; GPIO4_D5_d,,,,radxa-cm5-pinout
+58,A,GPIO0_D0,,gpio,1.8/3.3 (VIO),bidir,I2S1_SDI3_M1; PDM0_SDI1_M1; I2C6_SCL_M0; UART1_CTSN_M2; PWM7_IR_M0; SPI3_MISO_M2; GPIO0_D0_d,,,,radxa-cm5-pinout
+59,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+60,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+61,A,SDMMC_D3,,sd,1.8/3.3 (SD),bidir,PDM1_SDI0_M0; JTAG_TMS_M0; I2C8_SDA_M0; UART5_RTSN_M0; PWM10_M1; GPIO4_D3_u,,,,radxa-cm5-pinout
+62,A,SDMMC_CMD,,sd,1.8/3.3 (SD),bidir,PDM1_CLK1_M0; MCU_JTAG_TCK_M0; CAN0_TX_M1; UART5_RX_M0; PWM7_IR_M1; GPIO4_D4_u,,,,radxa-cm5-pinout
+63,A,SDMMC_D0,,sd,1.8/3.3 (SD),bidir,PDM1_SDI3_M0; JTAG_TCK_M1; I2C3_SCL_M4; UART2_TX_M1; PWM8_M1; GPIO4_D0_u,,,,radxa-cm5-pinout
+64,A,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+65,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+66,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+67,A,SDMMC_D1,,sd,1.8/3.3 (SD),bidir,PDM1_SDI2_M0; JTAG_TMS_M1; I2C3_SDA_M4; UART2_RX_M1; PWM9_M1; GPIO4_D1_u,,,,radxa-cm5-pinout
+68,A,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+69,A,SDMMC_D2,,sd,1.8/3.3 (SD),bidir,PDM1_SDI1_M0; JTAG_TCK_M0; I2C8_SCL_M0; UART5_CTSN_M0; GPIO4_D2_u,,,,radxa-cm5-pinout
+70,A,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+71,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+72,A,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+73,A,VCCIO_FLASH,,power_out_flash,1.8/3.3 (vendor-defined),power_out,,,,,radxa-cm5-pinout
+74,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+75,A,SD_PWR_ON,,sd_ctrl,1.8/3.3 (VIO),out,CIF_D10; SPI3_MISO_M3; GPIO3_C6_u,,,,radxa-cm5-pinout
+76,A,NC,,nc,-,nc,,NC on the two 100-pin connectors; SDMMC_DET_L is on third connector J1 pin 74,no connect on dual interface,,radxa-cm5-pinout
+77,A,VCC_SYSIN,,power_in,3.6-5.2 (4.0 rec.),power_in,,,,,radxa-cm5-pinout
+78,A,GPIO_VREF,,io_ref,1.8/3.3 selectable,in,,GPIO_VREF: I/O reference input (1.8 V or 3.3 V),supply reference,,radxa-cm5-pinout
+79,A,VCC_SYSIN,,power_in,3.6-5.2 (4.0 rec.),power_in,,,,default is 4V,radxa-cm5-pinout
+80,A,I2C7_SCL_M2,,i2c,1.8/3.3 (VIO),bidir,CIF_D14; UART9_RTSN_M2; SPI0_MOSI_M3; GPIO3_D2_d,,,,radxa-cm5-pinout
+81,A,VCC_SYSIN,,power_in,3.6-5.2 (4.0 rec.),power_in,,,,default is 4V,radxa-cm5-pinout
+82,A,I2C7_SDA_M2,,i2c,1.8/3.3 (VIO),bidir,CIF_D15; UART9_CTSN_M2; PWM10_M2; SPI0_CLK_M3; GPIO3_D3_d,,,,radxa-cm5-pinout
+83,A,VCC_SYSIN,,power_in,3.6-5.2 (4.0 rec.),power_in,,,,default is 4V,radxa-cm5-pinout
+84,A,VCC_3V3_S3,,power_out_3v3,3.3,power_out,,,,,radxa-cm5-pinout
+85,A,VCC_SYSIN,,power_in,3.6-5.2 (4.0 rec.),power_in,,,,default is 4V,radxa-cm5-pinout
+86,A,VCC_3V3_S3,,power_out_3v3,3.3,power_out,,,,,radxa-cm5-pinout
+87,A,VCC_SYSIN,,power_in,3.6-5.2 (4.0 rec.),power_in,,,,default is 4V,radxa-cm5-pinout
+88,A,VCC_1V8_S0,,power_out_1v8,1.8,power_out,,,,,radxa-cm5-pinout
+89,A,PWM4_M0,,pwm,1.8/3.3 (VIO),out,I2S1_SDI0_M1; GPU_AVS; UART0_TX_M0; I2C4_SCL_M2; GPIO0_C5_u,,,,radxa-cm5-pinout
+90,A,VCC_1V8_S0,,power_out_1v8,1.8,power_out,,,,,radxa-cm5-pinout
+91,A,HOST_WAKE_BT_H,,ctrl,1.8/3.3 (VIO),bidir,I2S1_SDI1_M1; NPU_AVS; UART0_RTSN; PWM5_M1; SPI0_CLK_M0; SATA_CP_POD; GPIO0_C6_u,,,,radxa-cm5-pinout
+92,A,RESET_L,,ctrl,1.8/3.3 (VIO),bidir,NPOR,"RESET_L: module reset input, active low",verify,,radxa-cm5-pinout
+93,A,SARADC_VIN0_BOOT,,analog,"analog (1.8/3.3, per bank)",in,SARADC_IN0_BOOT,SARADC_VIN0_BOOT: ADC boot/recovery key input,verify,,radxa-cm5-pinout
+94,A,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+95,A,WIFI_LED,,led,1.8/3.3 (VIO),out,CIF_D9; FSPI_CS1N_M2; CAN2_TX_M0; UART5_RX_M1; SPI3_CS1_M3; GPIO3_C5_u,,,,radxa-cm5-pinout
+96,A,SARADC_VIN4,,analog,"analog (1.8/3.3, per bank)",in,SARADC_IN4,,,,radxa-cm5-pinout
+97,A,USB_HOST_PWREN_H,,usb_ctrl,VIO (verify),out,PCIE20X1_1_CLKREQN_M2; DP0_HPDIN_M2; I2C2_SDA_M4; UART6_RX_M1; SPI4_MISO_M2; GPIO1_A0_d,,,,radxa-cm5-pinout
+98,A,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+99,A,PWRON_L,,ctrl,1.8/3.3 (VIO),in,,"PWRON_L: PMIC power-on key input, active low",verify,,radxa-cm5-pinout
+100,A,SPI0_MISO_M1,,spi,1.8/3.3 (VIO),in,CIF_D0; BT1120_D0; I2S1_MCLK_M0; PCIE20X1_1_CLKREQN_M1; UART9_RTSN_M1; SPI0_MISO_M1; GPIO4_A0_d,,,vendor sheet spells SPIO_MISO_M1; normalized to SPI0_MISO_M1,radxa-cm5-pinout
+101,B,TYPEC0_USB20_OTG_ID,,usb_ctrl,VIO (verify),in,,,,,radxa-cm5-pinout
+102,B,PCIE20X1_2_CLKREQN_M0,,pcie_ctrl,1.8/3.3 (verify bank),depends,CIF_D11; HDMI_TX0_SCL_M2; I2C5_SCL_M0; SPI3_MOSI_M3; GPIO3_C7_u,,,,radxa-cm5-pinout
+103,B,TYPEC0_OTG_DM,,usb2,diff,bidir,TYPEC0_USB20_OTG_DM,,,,radxa-cm5-pinout
+104,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+105,B,TYPEC0_OTG_DP,,usb2,diff,bidir,TYPEC0_USB20_OTG_DP,,,,radxa-cm5-pinout
+106,B,5V_HDMI,,power_in_aux5v,5.0,power_in,,5V_HDMI: supply 5 V here when VCC_SYSIN is below 5 V (e.g. 4.0 V profile); NC when VCC_SYSIN = 5 V,power input in <5 V profile,"If VCC_SYSIN provides 5V input, this pin can be No Connect; if VCC_SYSIN provides less than 5V, this pin needs to provide 5v from the IO board to the Radxa CM5 .",radxa-cm5-pinout
+107,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+108,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+109,B,PCIE20X1_2_PERSTN_M0,,pcie_ctrl,1.8/3.3 (verify bank),depends,CIF_D13; UART4_TX_M1; PWM9_M2; SPI0_MISO_M3; GPIO3_D1_d,,,,radxa-cm5-pinout
+110,B,PCIE20_0_REFCLKP,,pcie_clk,diff,out,,,,,radxa-cm5-pinout
+111,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+112,B,PCIE20_0_REFCLKN,,pcie_clk,diff,out,,,,,radxa-cm5-pinout
+113,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+114,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+115,B,MIPI_DPHY0_RX_D0N,,csi,diff,in,MIPI_CPHY0_RX_TRIO0_A,,,,radxa-cm5-pinout
+116,B,PCIE20_0_RXP,,pcie_data,diff,diff,SATA30_0_RXP,,,,radxa-cm5-pinout
+117,B,MIPI_DPHY0_RX_D0P,,csi,diff,in,MIPI_CPHY0_RX_TRIO0_B,,,,radxa-cm5-pinout
+118,B,PCIE20_0_RXN,,pcie_data,diff,diff,SATA30_0_RXN,,,,radxa-cm5-pinout
+119,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+120,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+121,B,MIPI_DPHY0_RX_D1N,,csi,diff,in,MIPI_CPHY0_RX_TRIO0_C,,,,radxa-cm5-pinout
+122,B,PCIE20_0_TXP,,pcie_data,diff,diff,SATA30_0_TXP,,,,radxa-cm5-pinout
+123,B,MIPI_DPHY0_RX_D1P,,csi,diff,in,MIPI_CPHY0_RX_TRIO1_A,,,,radxa-cm5-pinout
+124,B,PCIE20_0_TXN,,pcie_data,diff,diff,SATA30_0_TXN,,,,radxa-cm5-pinout
+125,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+126,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+127,B,MIPI_DPHY0_RX_CLKN,,csi,diff,in,MIPI_CPHY0_RX_TRIO1_B,,,,radxa-cm5-pinout
+128,B,MIPI_CSI0_RX_D0N,,csi,diff,in,MIPI_CSI0_D0N,,,,radxa-cm5-pinout
+129,B,MIPI_DPHY0_RX_CLKP,,csi,diff,in,MIPI_CPHY0_RX_TRIO1_C,,,,radxa-cm5-pinout
+130,B,MIPI_CSI0_RX_D0P,,csi,diff,in,MIPI_CSI0_D0P,,,,radxa-cm5-pinout
+131,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+132,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+133,B,MIPI_DPHY0_RX_D2N,,csi,diff,in,MIPI_CPHY0_RX_TRIO2_A,,,,radxa-cm5-pinout
+134,B,MIPI_CSI0_RX_D1N,,csi,diff,in,MIPI_CSI0_D1N,,,,radxa-cm5-pinout
+135,B,MIPI_DPHY0_RX_D2P,,csi,diff,in,MIPI_CPHY0_RX_TRIO2_B,,,,radxa-cm5-pinout
+136,B,MIPI_CSI0_RX_D1P,,csi,diff,in,MIPI_CSI0_D1P,,,,radxa-cm5-pinout
+137,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+138,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+139,B,MIPI_DPHY0_RX_D3N,,csi,diff,in,MIPI_CPHY0_RX_TRIO2_C,,,,radxa-cm5-pinout
+140,B,MIPI_CSI0_RX_CLK0N,,csi,diff,in,MIPI_CSI0_CLK0N,,,,radxa-cm5-pinout
+141,B,MIPI_DPHY0_RX_D3P,,csi,diff,in,NO_USE,,,,radxa-cm5-pinout
+142,B,MIPI_CSI0_RX_CLK0P,,csi,diff,in,MIPI_CSI0_CLK0P,,,,radxa-cm5-pinout
+143,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+144,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+145,B,HDMI0_TX_SBDP,,hdmi_ctrl,3.3 (5V tolerant),bidir,HDMI_TX0_SBDP; EDP_TX0_AUXP,,,,radxa-cm5-pinout
+146,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+147,B,HDMI0_TX_SBDN,,hdmi_ctrl,3.3 (5V tolerant),bidir,HDMI_TX0_SBDN; EDP_TX0_AUXN,,,,radxa-cm5-pinout
+148,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+149,B,NC,,nc,-,nc,BT1120_D12; SATA0_ACT_LED_M0; I2C5_SCL_M1; PWM13_M1; SPI3_MOSI_M1; GPIO4_B6_d,,,,radxa-cm5-pinout
+150,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+151,B,HDMI_TX0_CEC_PORT,,hdmi_ctrl,3.3 (5V tolerant),bidir,BT1120_D15; SPDIF1_TX_M2; PCIE20X1_2_PERSTN_M1; HDMI_TX0_CEC_M0; I2C8_SDA_M3; PWM6_M1; SPI3_CS1_M1; GPIO4_C1_d,,,,radxa-cm5-pinout
+152,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+153,B,HDMI_TX0_HPD,,hdmi_ctrl,3.3 (5V tolerant),bidir,HDMI_TX0_HPD_M0; SPI2_MOSI_M0; GPIO1_A5_d,,,,radxa-cm5-pinout
+154,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+155,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+156,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+157,B,MIPI_DPHY0_TX_D0N,,dsi,diff,out,MIPI_CPHY0_TX_TRIO0_A,,,,radxa-cm5-pinout
+158,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+159,B,MIPI_DPHY0_TX_D0P,,dsi,diff,out,MIPI_CPHY0_TX_TRIO0_B,,,,radxa-cm5-pinout
+160,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+161,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+162,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+163,B,MIPI_DPHY0_TX_D1N,,dsi,diff,out,MIPI_CPHY0_TX_TRIO0_C,,,,radxa-cm5-pinout
+164,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+165,B,MIPI_DPHY0_TX_D1P,,dsi,diff,out,MIPI_CPHY0_TX_TRIO1_A,,,,radxa-cm5-pinout
+166,B,NC,,nc,-,nc,,,,,radxa-cm5-pinout
+167,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+168,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+169,B,MIPI_DPHY0_TX_CLKN,,dsi,diff,out,MIPI_CPHY0_TX_TRIO1_B,,,,radxa-cm5-pinout
+170,B,HDMI0_TX2P,,hdmi_tx,diff,out,HDMI_TX0_D2P; EDP_TX0_D2P,,,,radxa-cm5-pinout
+171,B,MIPI_DPHY0_TX_CLKP,,dsi,diff,out,MIPI_CPHY0_TX_TRIO1_C,,,,radxa-cm5-pinout
+172,B,HDMI0_TX2N,,hdmi_tx,diff,out,HDMI_TX0_D2N; EDP_TX0_D2N,,,,radxa-cm5-pinout
+173,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+174,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+175,B,MIPI_DPHY1_TX_D0N,,dsi,diff,out,MIPI_CPHY1_TX_TRIO0_A,,,,radxa-cm5-pinout
+176,B,HDMI0_TX1P,,hdmi_tx,diff,out,HDMI_TX0_D1P; EDP_TX0_D1P,,,,radxa-cm5-pinout
+177,B,MIPI_DPHY1_TX_D0P,,dsi,diff,out,MIPI_CPHY1_TX_TRIO0_B,,,,radxa-cm5-pinout
+178,B,HDMI0_TX1N,,hdmi_tx,diff,out,HDMI_TX0_D1N; EDP_TX0_D1N,,,,radxa-cm5-pinout
+179,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+180,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+181,B,MIPI_DPHY1_TX_D1N,,dsi,diff,out,MIPI_CPHY1_TX_TRIO0_C,,,,radxa-cm5-pinout
+182,B,HDMI0_TX0P,,hdmi_tx,diff,out,HDMI_TX0_D0P; EDP_TX0_D0P,,,,radxa-cm5-pinout
+183,B,MIPI_DPHY1_TX_D1P,,dsi,diff,out,MIPI_CPHY1_TX_TRIO1_A,,,,radxa-cm5-pinout
+184,B,HDMI0_TX0N,,hdmi_tx,diff,out,HDMI_TX0_D0N; EDP_TX0_D0N,,,,radxa-cm5-pinout
+185,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+186,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+187,B,MIPI_DPHY1_TX_CLKN,,dsi,diff,out,MIPI_CPHY1_TX_TRIO1_B,,,,radxa-cm5-pinout
+188,B,HDMI0_TX3P,,hdmi_tx,diff,out,HDMI_TX0_D3P; EDP_TX0_D3P,,,,radxa-cm5-pinout
+189,B,MIPI_DPHY1_TX_CLKP,,dsi,diff,out,MIPI_CPHY1_TX_TRIO1_C,,,,radxa-cm5-pinout
+190,B,HDMI0_TX3N,,hdmi_tx,diff,out,HDMI_TX0_D3N; EDP_TX0_D3N,,,,radxa-cm5-pinout
+191,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+192,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+193,B,MIPI_DPHY1_TX_D2N,,dsi,diff,out,MIPI_CPHY1_TX_TRIO2_A,,,,radxa-cm5-pinout
+194,B,MIPI_DPHY1_TX_D3N,,dsi,diff,out,MIPI_CPHY1_TX_TRIO2_C,,,,radxa-cm5-pinout
+195,B,MIPI_DPHY1_TX_D2P,,dsi,diff,out,MIPI_CPHY1_TX_TRIO2_B,,,,radxa-cm5-pinout
+196,B,MIPI_DPHY1_TX_D3P,,dsi,diff,out,NO_USE,,,,radxa-cm5-pinout
+197,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+198,B,GND,,gnd,0,passive,,,,,radxa-cm5-pinout
+199,B,HDMI_TX0_SDA_5V,,hdmi_ctrl,5.0 (DDC),bidir,BT1120_D14; PCIE20X1_2_WAKEN_M1; HDMI_TX0_SDA_M0; I2C8_SCL_M3; SPI3_CS0_M1; GPIO4_C0_u,,,,radxa-cm5-pinout
+200,B,HDMI_TX0_SCL_5V,,hdmi_ctrl,5.0 (DDC),bidir,BT1120_D13; PCIE20X1_2_CLKREQN_M1; HDMI_TX0_SCL_M0; I2C5_SDA_M1; SPI3_CLK_M1; GPIO4_B7_u,,,,radxa-cm5-pinout

@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+CM4 / CM5 Universal Carrier
+Copyright (c) 2026 Fortney Manufacturing LLC
+
+This repository is a mixed-license project. The summary below is not a substitute for the
+license texts; see LICENSE, LICENSES/, THIRD_PARTY_NOTICES.md and the "Licensing" section of
+README.md for the component-by-component map.
+
+First-party material (owned or controlled by Fortney Manufacturing LLC):
+  - Hardware design and data - carrier contract, pin compatibility matrix, module/source/
+    conflict data, generated interface netlist, KiCad schematic seed and any future KiCad
+    project, footprints, models, validation reports and design images:
+        CERN-OHL-S-2.0  (LICENSE, LICENSES/CERN-OHL-S-2.0.txt)
+  - Tools and explorer code - Python generators/validators under tools/, tests/, software/
+    capability.py and the code of docs/index.html:
+        GPL-3.0-only    (LICENSES/GPL-3.0-only.txt)
+  - Documentation - README.md, docs/*.md, software/README.md, this file and the other policy
+    documents:
+        CC-BY-SA-4.0    (LICENSES/CC-BY-SA-4.0.txt)
+  - Logos, trademarks and brand assets:
+        All rights reserved (TRADEMARKS.md)
+
+Mixed artifacts: docs/index.html embeds the pin matrix data (CERN-OHL-S-2.0) in a
+GPL-3.0-only web explorer; the embedded data keeps its CERN-OHL-S-2.0 terms. The icons and
+wordmark under docs/assets/ are brand assets and are not licensed under the documentation
+license.
+
+Third-party material is NOT licensed under the first-party licenses above. It remains subject
+to its own copyright, license and trademark terms and is listed in THIRD_PARTY_NOTICES.md.
+Vendor datasheets, pinout spreadsheets, schematics, 3D models and manuals are referenced by
+URL only and are not redistributed. Pinout facts are transcribed into our own schema with
+citations. Product names and trademarks (Raspberry Pi, Radxa, ArmSoM, Libre Computer, Pine64,
+SOQuartz, HDMI, KiCad and others) belong to their respective owners; no affiliation or
+endorsement is implied.
+
+No alternative commercial license is currently offered (see COMMERCIAL_LICENSING.md).

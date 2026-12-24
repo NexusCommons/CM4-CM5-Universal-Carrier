@@ -1,0 +1,201 @@
+pin,connector,signal,soc_signal,kind,voltage_v,direction,alt_functions,boot_function,reset_state,notes,source
+1,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+2,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+3,A,Ethernet_Pair3_P,,eth,diff,diff,,,,,rpi-cm4-datasheet
+4,A,Ethernet_Pair1_P,,eth,diff,diff,,,,,rpi-cm4-datasheet
+5,A,Ethernet_Pair3_N,,eth,diff,diff,,,,,rpi-cm4-datasheet
+6,A,Ethernet_Pair1_N,,eth,diff,diff,,,,,rpi-cm4-datasheet
+7,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+8,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+9,A,Ethernet_Pair2_N,,eth,diff,diff,,,,,rpi-cm4-datasheet
+10,A,Ethernet_Pair0_N,,eth,diff,diff,,,,,rpi-cm4-datasheet
+11,A,Ethernet_Pair2_P,,eth,diff,diff,,,,,rpi-cm4-datasheet
+12,A,Ethernet_Pair0_P,,eth,diff,diff,,,,,rpi-cm4-datasheet
+13,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+14,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+15,A,Ethernet_nLED3,,eth_led,3.3,out,,,,,rpi-cm4-datasheet
+16,A,Ethernet_SYNC_IN,,eth,diff,diff,,,,,rpi-cm4-datasheet
+17,A,Ethernet_nLED2,,eth_led,3.3,out,,,,,rpi-cm4-datasheet
+18,A,Ethernet_SYNC_OUT,,eth,diff,diff,,,,,rpi-cm4-datasheet
+19,A,Ethernet_nLED1,,eth_led,3.3,out,,,,,rpi-cm4-datasheet
+20,A,EEPROM_nWP,,ctrl,1.8/3.3 (VIO),bidir,,EEPROM write-protect strap: pull low before power-up to write-protect boot EEPROM,internally pulled up to 3.3 V via 100 k,,rpi-cm4-datasheet
+21,A,Pi_nLED_Activity,,led,1.8/3.3 (VIO),out,,activity LED output after boot,output; no boot strap,,rpi-cm4-datasheet
+22,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+23,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+24,A,GPIO26,,gpio,1.8/3.3 (VIO),bidir,SD0_DAT2; reserved; DPI_D22; SD1_DAT2; ARM_TDI; SPI5_CE1_N,,pull-down at reset,,rpi-cm4-datasheet
+25,A,GPIO21,,gpio,1.8/3.3 (VIO),bidir,PCM_DOUT; SD13; DPI_D17; SPI6_SCLK; SPI1_SCLK; GPCLK1,,pull-down at reset,,rpi-cm4-datasheet
+26,A,GPIO19,,gpio,1.8/3.3 (VIO),bidir,PCM_FS; SD11; DPI_D15; SPI6_MISO; SPI1_MISO; PWM0_1,,pull-down at reset,,rpi-cm4-datasheet
+27,A,GPIO20,,gpio,1.8/3.3 (VIO),bidir,PCM_DIN; SD12; DPI_D16; SPI6_MOSI; SPI1_MOSI; GPCLK0,,pull-down at reset,,rpi-cm4-datasheet
+28,A,GPIO13,,gpio,1.8/3.3 (VIO),bidir,PWM0_1; SD5; DPI_D9; SPI5_MISO; RXD5; SCL5,,pull-down at reset,,rpi-cm4-datasheet
+29,A,GPIO16,,gpio,1.8/3.3 (VIO),bidir,reserved; SD8; DPI_D12; CTS0; SPI1_CE2_N; CTS1,,pull-down at reset,,rpi-cm4-datasheet
+30,A,GPIO6,,gpio,1.8/3.3 (VIO),bidir,GPCLK2; SOE_N/SE; DPI_D2; SPI4_MOSI; CTS3; SDA4,,pull-up at reset,,rpi-cm4-datasheet
+31,A,GPIO12,,gpio,1.8/3.3 (VIO),bidir,PWM0_0; SD4; DPI_D8; SPI5_CE0_N; TXD5; SDA5,,pull-down at reset,,rpi-cm4-datasheet
+32,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+33,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+34,A,GPIO5,,gpio,1.8/3.3 (VIO),bidir,GPCLK1; SA0; DPI_D1; SPI4_MISO; RXD3; SCL3,,pull-up at reset,,rpi-cm4-datasheet
+35,A,ID_SC,,i2c,1.8/3.3 (VIO),bidir,SCL0; SA4; DE; SPI3_MISO; RXD2; SCL6,,pull-up at reset,,rpi-cm4-datasheet
+36,A,ID_SD,,i2c,1.8/3.3 (VIO),bidir,SDA0; SA5; PCLK; SPI3_CE0_N; TXD2; SDA6,,pull-up at reset,,rpi-cm4-datasheet
+37,A,GPIO7,,gpio,1.8/3.3 (VIO),bidir,SPI0_CE1_N; SWE_N/SRW_N; DPI_D3; SPI4_SCLK; RTS3; SCL4,,pull-up at reset,,rpi-cm4-datasheet
+38,A,GPIO11,,gpio,1.8/3.3 (VIO),bidir,SPI0_SCLK; SD3; DPI_D7; BSCSL_SCL/SCLK; RTS4; SCL5,,pull-down at reset,,rpi-cm4-datasheet
+39,A,GPIO8,,gpio,1.8/3.3 (VIO),bidir,SPI0_CE0_N; SD0; DPI_D4; BSCSL/CE_N; TXD4; SDA4,,pull-up at reset,,rpi-cm4-datasheet
+40,A,GPIO9,,gpio,1.8/3.3 (VIO),bidir,SPI0_MISO; SD1; DPI_D5; BSCSL/MISO; RXD4; SCL4,,pull-down at reset,,rpi-cm4-datasheet
+41,A,GPIO25,,gpio,1.8/3.3 (VIO),bidir,SD0_DAT1; SD17; DPI_D21; SD1_DAT1; ARM_TCK; SPI4_CE1_N,,pull-down at reset,,rpi-cm4-datasheet
+42,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+43,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+44,A,GPIO10,,gpio,1.8/3.3 (VIO),bidir,SPI0_MOSI; SD2; DPI_D6; BSCSL_SDA/MOSI; CTS4; SDA5,,pull-down at reset,,rpi-cm4-datasheet
+45,A,GPIO24,,gpio,1.8/3.3 (VIO),bidir,SD0_DAT0; SD16; DPI_D20; SD1_DAT0; ARM_TDO; SPI3_CE1_N,,pull-down at reset,,rpi-cm4-datasheet
+46,A,GPIO22,,gpio,1.8/3.3 (VIO),bidir,SD0_CLK; SD14; DPI_D18; SD1_CLK; ARM_TRST; SDA6,,pull-down at reset,,rpi-cm4-datasheet
+47,A,GPIO23,,gpio,1.8/3.3 (VIO),bidir,SD0_CMD; SD15; DPI_D19; SD1_CMD; ARM_RTCK; SCL6,,pull-down at reset,,rpi-cm4-datasheet
+48,A,GPIO27,,gpio,1.8/3.3 (VIO),bidir,SD0_DAT3; reserved; DPI_D23; SD1_DAT3; ARM_TMS; SPI6_CE1_N,,pull-down at reset,,rpi-cm4-datasheet
+49,A,GPIO18,,gpio,1.8/3.3 (VIO),bidir,PCM_CLK; SD10; DPI_D14; SPI6_CE0_N; SPI1_CE0_N; PWM0_0,,pull-down at reset,,rpi-cm4-datasheet
+50,A,GPIO17,,gpio,1.8/3.3 (VIO),bidir,reserved; SD9; DPI_D13; RTS0; SPI1_CE1_N; RTS1,,pull-down at reset,,rpi-cm4-datasheet
+51,A,GPIO15,,gpio,1.8/3.3 (VIO),bidir,RXD0; SD7; DPI_D11; SPI5_SCLK; RTS5; RXD1,,pull-down at reset,,rpi-cm4-datasheet
+52,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+53,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+54,A,GPIO4,,gpio,1.8/3.3 (VIO),bidir,GPCLK0; SA1; DPI_D0; SPI4_CE0_N; TXD3; SDA3,,pull-up at reset,,rpi-cm4-datasheet
+55,A,GPIO14,,gpio,1.8/3.3 (VIO),bidir,TXD0; SD6; DPI_D10; SPI5_MOSI; CTS5; TXD1,,pull-down at reset,,rpi-cm4-datasheet
+56,A,GPIO3,,gpio,1.8/3.3 (VIO),bidir,SCL1; SA2; LCD_HSYNC; SPI3_SCLK; RTS2; SCL3,,pull-up at reset,,rpi-cm4-datasheet
+57,A,SD_CLK,,sd,1.8/3.3 (SD),out,,,,,rpi-cm4-datasheet
+58,A,GPIO2,,gpio,1.8/3.3 (VIO),bidir,SDA1; SA3; LCD_VSYNC; SPI3_MOSI; CTS2; SDA3,,pull-up at reset,,rpi-cm4-datasheet
+59,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+60,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+61,A,SD_DAT3,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+62,A,SD_CMD,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+63,A,SD_DAT0,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+64,A,SD_DAT5,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+65,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+66,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+67,A,SD_DAT1,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+68,A,SD_DAT4,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+69,A,SD_DAT2,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+70,A,SD_DAT7,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+71,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+72,A,SD_DAT6,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm4-datasheet
+73,A,SD_VDD_OVERRIDE,,sd_ctrl,1.8/3.3 (VIO),out,,SDIO voltage override: high (3.3 V) forces 1.8 V SD signalling; leave open for 3.3 V SD,not a boot source strap,,rpi-cm4-datasheet
+74,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+75,A,SD_PWR_ON,,sd_ctrl,1.8/3.3 (VIO),out,,,,,rpi-cm4-datasheet
+76,A,Reserved,,nc,-,nc,,reserved: do not connect,reserved,,rpi-cm4-datasheet
+77,A,+5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm4-datasheet
+78,A,GPIO_VREF,,io_ref,1.8/3.3 selectable,in,,GPIO_VREF must be tied to CM4_3.3V (pins 84/86) or CM4_1.8V (pins 88/90); must not float or be grounded,supply reference,,rpi-cm4-datasheet
+79,A,+5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm4-datasheet
+80,A,SCL0,,i2c,1.8/3.3 (VIO),bidir,,,,,rpi-cm4-datasheet
+81,A,+5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm4-datasheet
+82,A,SDA0,,i2c,1.8/3.3 (VIO),bidir,,,,,rpi-cm4-datasheet
+83,A,+5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm4-datasheet
+84,A,CM4_3.3V,,power_out_3v3,3.3,power_out,,,,,rpi-cm4-datasheet
+85,A,+5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm4-datasheet
+86,A,CM4_3.3V,,power_out_3v3,3.3,power_out,,,,,rpi-cm4-datasheet
+87,A,+5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm4-datasheet
+88,A,CM4_1.8V,,power_out_1v8,1.8,power_out,,,,,rpi-cm4-datasheet
+89,A,WL_nDisable,,ctrl,1.8/3.3 (VIO),bidir,,WL_nDisable sampled at reset; float = wireless enabled; low = disable,internally pulled up 1.8 k to 3.3 V,,rpi-cm4-datasheet
+90,A,CM4_1.8V,,power_out_1v8,1.8,power_out,,,,,rpi-cm4-datasheet
+91,A,BT_nDisable,,ctrl,1.8/3.3 (VIO),bidir,,BT_nDisable sampled at reset; float = Bluetooth enabled; low = disable,internally pulled up 1.8 k to 3.3 V,,rpi-cm4-datasheet
+92,A,RUN_PG,,ctrl,1.8/3.3 (VIO),bidir,,RUN_PG output rises after 3.3 V / 1.8 V rails; not a reset input,output; high after power-good,,rpi-cm4-datasheet
+93,A,nRPIBOOT,,ctrl,1.8/3.3 (VIO),bidir,,nRPIBOOT: hold low within 2 ms of 5 V rise for USB boot; float for normal boot,internally pulled up 10 k to 3.3 V,,rpi-cm4-datasheet
+94,A,AnalogIP1,,analog,"analog (1.8/3.3, per bank)",in,,,,,rpi-cm4-datasheet
+95,A,PI_LED_nPWR,,led,1.8/3.3 (VIO),out,,,,,rpi-cm4-datasheet
+96,A,AnalogIP0,,analog,"analog (1.8/3.3, per bank)",in,,,,,rpi-cm4-datasheet
+97,A,Camera_GPIO,,gpio,1.8/3.3 (VIO),bidir,,,,,rpi-cm4-datasheet
+98,A,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+99,A,GLOBAL_EN,,ctrl,1.8/3.3 (VIO),in,,GLOBAL_EN: must rise after +5 V for power-up; drive low for lowest-power shutdown,input; internal RC delay,,rpi-cm4-datasheet
+100,A,nEXTRST,,ctrl,1.8/3.3 (VIO),bidir,,"nEXTRST output: low during reset, high (3.3 V) once CPU boot begins",output; low during reset,,rpi-cm4-datasheet
+101,B,USB_OTG_ID,,usb_ctrl,3.3,in,,,,,rpi-cm4-datasheet
+102,B,PCIe_CLK_nREQ,,pcie_ctrl,3.3,depends,,,,,rpi-cm4-datasheet
+103,B,USB_N,,usb2,diff,bidir,,,,,rpi-cm4-datasheet
+104,B,Reserved,,nc,-,nc,,,,,rpi-cm4-datasheet
+105,B,USB_P,,usb2,diff,bidir,,,,,rpi-cm4-datasheet
+106,B,Reserved,,nc,-,nc,,,,,rpi-cm4-datasheet
+107,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+108,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+109,B,PCIe_nRST,,pcie_ctrl,3.3,depends,,,,,rpi-cm4-datasheet
+110,B,PCIe_CLK_P,,pcie_clk,diff,out,,,,,rpi-cm4-datasheet
+111,B,VDAC_COMP,,analog,"analog (1.8/3.3, per bank)",out,CVBS,,,,rpi-cm4-datasheet
+112,B,PCIe_CLK_N,,pcie_clk,diff,out,,,,,rpi-cm4-datasheet
+113,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+114,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+115,B,CAM1_D0_N,,csi,diff,in,,,,,rpi-cm4-datasheet
+116,B,PCIe_RX_P,,pcie_data,diff,diff,,,,,rpi-cm4-datasheet
+117,B,CAM1_D0_P,,csi,diff,in,,,,,rpi-cm4-datasheet
+118,B,PCIe_RX_N,,pcie_data,diff,diff,,,,,rpi-cm4-datasheet
+119,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+120,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+121,B,CAM1_D1_N,,csi,diff,in,,,,,rpi-cm4-datasheet
+122,B,PCIe_TX_P,,pcie_data,diff,diff,,,,,rpi-cm4-datasheet
+123,B,CAM1_D1_P,,csi,diff,in,,,,,rpi-cm4-datasheet
+124,B,PCIe_TX_N,,pcie_data,diff,diff,,,,,rpi-cm4-datasheet
+125,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+126,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+127,B,CAM1_C_N,,csi,diff,in,,,,,rpi-cm4-datasheet
+128,B,CAM0_D0_N,,csi,diff,in,,,,,rpi-cm4-datasheet
+129,B,CAM1_C_P,,csi,diff,in,,,,,rpi-cm4-datasheet
+130,B,CAM0_D0_P,,csi,diff,in,,,,,rpi-cm4-datasheet
+131,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+132,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+133,B,CAM1_D2_N,,csi,diff,in,,,,,rpi-cm4-datasheet
+134,B,CAM0_D1_N,,csi,diff,in,,,,,rpi-cm4-datasheet
+135,B,CAM1_D2_P,,csi,diff,in,,,,,rpi-cm4-datasheet
+136,B,CAM0_D1_P,,csi,diff,in,,,,,rpi-cm4-datasheet
+137,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+138,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+139,B,CAM1_D3_N,,csi,diff,in,,,,,rpi-cm4-datasheet
+140,B,CAM0_C_N,,csi,diff,in,,,,,rpi-cm4-datasheet
+141,B,CAM1_D3_P,,csi,diff,in,,,,,rpi-cm4-datasheet
+142,B,CAM0_C_P,,csi,diff,in,,,,,rpi-cm4-datasheet
+143,B,HDMI1_HOTPLUG,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,rpi-cm4-datasheet
+144,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+145,B,HDMI1_SDA,,hdmi_ctrl,5.0 (DDC),bidir,,,,,rpi-cm4-datasheet
+146,B,HDMI1_TX2_P,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+147,B,HDMI1_SCL,,hdmi_ctrl,5.0 (DDC),bidir,,,,,rpi-cm4-datasheet
+148,B,HDMI1_TX2_N,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+149,B,HDMI1_CEC,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,rpi-cm4-datasheet
+150,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+151,B,HDMI0_CEC,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,rpi-cm4-datasheet
+152,B,HDMI1_TX1_P,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+153,B,HDMI0_HOTPLUG,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,rpi-cm4-datasheet
+154,B,HDMI1_TX1_N,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+155,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+156,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+157,B,DSI0_D0_N,,dsi,diff,out,,,,,rpi-cm4-datasheet
+158,B,HDMI1_TX0_P,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+159,B,DSI0_D0_P,,dsi,diff,out,,,,,rpi-cm4-datasheet
+160,B,HDMI1_TX0_N,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+161,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+162,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+163,B,DSI0_D1_N,,dsi,diff,out,,,,,rpi-cm4-datasheet
+164,B,HDMI1_CLK_P,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+165,B,DSI0_D1_P,,dsi,diff,out,,,,,rpi-cm4-datasheet
+166,B,HDMI1_CLK_N,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+167,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+168,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+169,B,DSI0_C_N,,dsi,diff,out,,,,,rpi-cm4-datasheet
+170,B,HDMI0_TX2_P,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+171,B,DSI0_C_P,,dsi,diff,out,,,,,rpi-cm4-datasheet
+172,B,HDMI0_TX2_N,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+173,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+174,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+175,B,DSI1_D0_N,,dsi,diff,out,,,,,rpi-cm4-datasheet
+176,B,HDMI0_TX1_P,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+177,B,DSI1_D0_P,,dsi,diff,out,,,,,rpi-cm4-datasheet
+178,B,HDMI0_TX1_N,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+179,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+180,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+181,B,DSI1_D1_N,,dsi,diff,out,,,,,rpi-cm4-datasheet
+182,B,HDMI0_TX0_P,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+183,B,DSI1_D1_P,,dsi,diff,out,,,,,rpi-cm4-datasheet
+184,B,HDMI0_TX0_N,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+185,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+186,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+187,B,DSI1_C_N,,dsi,diff,out,,,,,rpi-cm4-datasheet
+188,B,HDMI0_CLK_P,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+189,B,DSI1_C_P,,dsi,diff,out,,,,,rpi-cm4-datasheet
+190,B,HDMI0_CLK_N,,hdmi_tx,diff,out,,,,,rpi-cm4-datasheet
+191,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+192,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+193,B,DSI1_D2_N,,dsi,diff,out,,,,,rpi-cm4-datasheet
+194,B,DSI1_D3_N,,dsi,diff,out,,,,,rpi-cm4-datasheet
+195,B,DSI1_D2_P,,dsi,diff,out,,,,,rpi-cm4-datasheet
+196,B,DSI1_D3_P,,dsi,diff,out,,,,,rpi-cm4-datasheet
+197,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+198,B,GND,,gnd,0,passive,,,,,rpi-cm4-datasheet
+199,B,HDMI0_SDA,,hdmi_ctrl,5.0 (DDC),bidir,,,,,rpi-cm4-datasheet
+200,B,HDMI0_SCL,,hdmi_ctrl,5.0 (DDC),bidir,,,,,rpi-cm4-datasheet

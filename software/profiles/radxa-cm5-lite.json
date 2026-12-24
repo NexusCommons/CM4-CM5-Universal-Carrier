@@ -1,0 +1,43 @@
+{
+  "schema": "fortney.carrier-capability/v1",
+  "module_id": "radxa-cm5-lite",
+  "module_name": "Radxa CM5 Lite",
+  "carrier_rev": "rev-a",
+  "rail_profile": "4v0",
+  "jumpers": {
+    "vsel": "4V0",
+    "radxa_5v_hdmi": "fitted",
+    "sd_det_vbat": "OPEN",
+    "vref_sel": "3V3",
+    "boot_recovery": "open",
+    "eeprom_wp": "open",
+    "usb2_role": "host",
+    "usb3_cm5": "dnp"
+  },
+  "features": {
+    "eth0": "yes",
+    "hdmi0": "yes",
+    "usb2_host": "yes",
+    "usb2_device": "optional",
+    "usb3_host": "no",
+    "sd": "no",
+    "nvme": "verify",
+    "eth_leds": "optional",
+    "debug_uart": "optional",
+    "aux_i2c": "optional",
+    "boot_recovery": "no",
+    "eeprom_wp": "no",
+    "hdmi1": "no",
+    "dsi": "no",
+    "csi": "no",
+    "edp": "no",
+    "gpio_header": "no",
+    "fan": "no",
+    "usb_pd": "no",
+    "analog_audio": "no"
+  },
+  "notes": [
+    "Same carrier constraints as Radxa CM5: 4.0 V rail, RADXA_5V_HDMI fitted, no microSD detect, no USB 3 on the dual interface.",
+    "Radxa CM5 Lite has no GPU; vendor lists a 5 TOPS NPU."
+  ]
+}

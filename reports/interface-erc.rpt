@@ -1,0 +1,185 @@
+ERC report (2026-12-23T22:22:32-0600, Encoding UTF8)
+
+***** Sheet /
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 151.1300 mm): Global Label 'ETH_MDI_P1_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 158.7500 mm): Global Label 'ETH_MDI_P2_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 143.5100 mm): Global Label 'ETH_MDI_P3_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 146.0500 mm): Global Label 'ETH_MDI_P1_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 148.5900 mm): Global Label 'ETH_MDI_P3_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 163.8300 mm): Global Label 'ETH_MDI_P2_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 166.3700 mm): Global Label 'ETH_MDI_P0_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 161.2900 mm): Global Label 'ETH_MDI_P0_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 173.9900 mm): Global Label 'ETH_LED2'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 179.0700 mm): Global Label 'ETH_LED1'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(86.3600 mm, 186.6900 mm): Global Label 'CM_EEPROM_WP'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 184.1500 mm): Global Label 'SD_DAT2'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 194.3100 mm): Global Label 'NC_OR_SD_VDD_OVERRIDE'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 199.3900 mm): Global Label 'SD_PWR_EN'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 201.9300 mm): Global Label 'SD_DET_VBAT'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 207.0100 mm): Global Label 'CM_VREF'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 212.0900 mm): Global Label 'AUX_I2C_SCL'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 217.1700 mm): Global Label 'AUX_I2C_SDA'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 245.1100 mm): Global Label 'CM_BOOT_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 260.3500 mm): Global Label 'CM_PWR_KEY_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 163.8300 mm): Global Label 'SD_DAT3'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 166.3700 mm): Global Label 'SD_CMD'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 151.1300 mm): Global Label 'DBG_UART_RX_B'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 153.6700 mm): Global Label 'SD_CLK'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 179.0700 mm): Global Label 'SD_DAT1'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 138.4300 mm): Global Label 'DBG_UART_RX_A'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 146.0500 mm): Global Label 'DBG_UART_TX_B'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 148.5900 mm): Global Label 'DBG_UART_TX_A'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(167.6400 mm, 168.9100 mm): Global Label 'SD_DAT0'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 138.4300 mm): Global Label 'USB2_ID'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 140.9700 mm): Global Label 'PCIE_CLKREQ_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 151.1300 mm): Global Label 'RADXA_5V_HDMI'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 158.7500 mm): Global Label 'PCIE_PERST_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 161.2900 mm): Global Label 'PCIE_REFCLK_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 163.8300 mm): Global Label 'USB3_CM5_VBUS_EN'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 166.3700 mm): Global Label 'PCIE_REFCLK_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 143.5100 mm): Global Label 'USB2_DM'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 148.5900 mm): Global Label 'USB2_DP'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 176.5300 mm): Global Label 'PCIE_RX_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 181.6100 mm): Global Label 'PCIE_RX_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 191.7700 mm): Global Label 'PCIE_TX_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 196.8500 mm): Global Label 'PCIE_TX_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 207.0100 mm): Global Label 'USB3_CM5_RX_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 212.0900 mm): Global Label 'USB3_CM5_RX_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 237.4900 mm): Global Label 'USB3_CM5_TX_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 242.5700 mm): Global Label 'USB3_CM5_TX_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 222.2500 mm): Global Label 'USB3_CM5_DP'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(373.3800 mm, 227.3300 mm): Global Label 'USB3_CM5_DM'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 138.4300 mm): Global Label 'HDMI0_CEC'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 143.5100 mm): Global Label 'HDMI0_HPD'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 186.6900 mm): Global Label 'HDMI0_TX2_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 191.7700 mm): Global Label 'HDMI0_TX2_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 201.9300 mm): Global Label 'HDMI0_TX1_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 207.0100 mm): Global Label 'HDMI0_TX1_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 217.1700 mm): Global Label 'HDMI0_TX0_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 222.2500 mm): Global Label 'HDMI0_TX0_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 232.4100 mm): Global Label 'HDMI0_CLK_P'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 237.4900 mm): Global Label 'HDMI0_CLK_N'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 260.3500 mm): Global Label 'HDMI0_SDA'
+[global_label_dangling]: Global label not connected anywhere else in the schematic
+    ; warning
+    @(454.6600 mm, 262.8900 mm): Global Label 'HDMI0_SCL'
+
+ ** ERC messages: 60  Errors 0  Warnings 60

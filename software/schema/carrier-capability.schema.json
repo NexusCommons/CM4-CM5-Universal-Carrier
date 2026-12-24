@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fortneymfg.com/schemas/cm-carrier-capability-v1.json",
+  "title": "FortneyMFG CM4/CM5 Universal Carrier capability profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "module_id",
+    "carrier_rev",
+    "rail_profile",
+    "jumpers",
+    "features"
+  ],
+  "properties": {
+    "schema": {
+      "const": "fortney.carrier-capability/v1"
+    },
+    "module_id": {
+      "enum": [
+        "raspberry-pi-cm4",
+        "raspberry-pi-cm5",
+        "radxa-cm5",
+        "radxa-cm5-lite",
+        "radxa-cm3",
+        "armsom-cm5",
+        "libre-alta",
+        "libre-solitude",
+        "pine64-soquartz"
+      ]
+    },
+    "module_name": {
+      "type": "string"
+    },
+    "carrier_rev": {
+      "const": "rev-a"
+    },
+    "rail_profile": {
+      "enum": [
+        "5v0",
+        "4v0"
+      ]
+    },
+    "jumpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vsel",
+        "radxa_5v_hdmi",
+        "sd_det_vbat",
+        "vref_sel",
+        "usb2_role"
+      ],
+      "properties": {
+        "vsel": {
+          "enum": [
+            "OFF",
+            "5V0",
+            "4V0"
+          ]
+        },
+        "radxa_5v_hdmi": {
+          "enum": [
+            "open",
+            "fitted"
+          ]
+        },
+        "sd_det_vbat": {
+          "enum": [
+            "SD_DET",
+            "VBAT",
+            "OPEN"
+          ]
+        },
+        "vref_sel": {
+          "enum": [
+            "3V3",
+            "1V8"
+          ]
+        },
+        "boot_recovery": {
+          "enum": [
+            "open",
+            "fitted"
+          ]
+        },
+        "eeprom_wp": {
+          "enum": [
+            "open",
+            "fitted"
+          ]
+        },
+        "usb2_role": {
+          "enum": [
+            "host",
+            "device"
+          ]
+        },
+        "usb3_cm5": {
+          "enum": [
+            "dnp",
+            "fitted"
+          ]
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eth0",
+        "hdmi0",
+        "usb2_host",
+        "usb2_device",
+        "usb3_host",
+        "sd",
+        "nvme",
+        "eth_leds",
+        "debug_uart",
+        "aux_i2c",
+        "boot_recovery",
+        "eeprom_wp",
+        "hdmi1",
+        "dsi",
+        "csi",
+        "edp",
+        "gpio_header",
+        "fan",
+        "usb_pd",
+        "analog_audio"
+      ],
+      "properties": {
+        "eth0": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "hdmi0": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "usb2_host": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "usb2_device": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "usb3_host": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "sd": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "nvme": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "eth_leds": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "debug_uart": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "aux_i2c": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "boot_recovery": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "eeprom_wp": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "hdmi1": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "dsi": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "csi": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "edp": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "gpio_header": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "fan": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "usb_pd": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "analog_audio": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

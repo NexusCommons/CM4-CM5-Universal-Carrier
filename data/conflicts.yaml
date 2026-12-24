@@ -1,0 +1,317 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+schema: fortney.cm-carrier.conflicts/v1
+revision: rev-a-seed
+notes: >-
+  Curated electrical and functional hazards found while building the 200-pin matrix.
+  "critical" means a plausible path to module damage or an unbootable board; "high" means a
+  function can fail or a strap can be disturbed; "medium" means a profile/configuration trap;
+  "low" is a documentation or usability mismatch. Automatic kind-difference detection in
+  tools/build_matrix.py augments this list for pins that are not explicitly curated.
+
+conflicts:
+  - id: C-001
+    severity: critical
+    title: Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 feed 5 V into GPIO
+    pins: [94, 96, 98]
+    connector: "third connector J1 (not part of the 200-pin dual interface)"
+    modules: [radxa-cm3, radxa-cm5, radxa-cm5-lite]
+    summary: >-
+      Radxa CM3 exposes USB_5V_IN on third-connector pins 94/96/98. On Radxa CM5 the same
+      pins are GPIO. Radxa explicitly warns that putting a Radxa CM5 on a Radxa CM3 IO board
+      (or a baseboard that feeds 5 V there) will damage the CM5.
+    hazard: "5 V forced into Radxa CM5 GPIO pins -> module damage."
+    carrier_rule: >-
+      The universal carrier never fits a third socket and never generates or routes 5 V to any
+      third-connector pin. Mechanical keepout only under J1. Do not reuse Radxa CM3 IO board
+      power wiring.
+    sources: [radxa-cm5-faq, radxa-cm5-hardware-interface, radxa-cm3-datasheet, radxa-cm3-pinout]
+    status: mitigated-by-design
+
+  - id: C-002
+    severity: critical
+    title: Pin 167 is GND on seven modules but GPIOX_9 on Libre Alta/Solitude
+    pins: [167]
+    modules: [libre-alta, libre-solitude]
+    summary: >-
+      Raspberry Pi CM4/CM5, Radxa CM3/CM5, ArmSoM CM5 and SOQuartz all tie pin 167 to GND.
+      Libre Computer's official pinout data assigns pin 167 to GPIOX_9 (PCM_IN / SPI_A_MISO
+      alternate functions). A carrier that bonds pin 167 to its ground plane shorts a Libre
+      GPIO to ground.
+    hazard: "Libre GPIO shorted to ground on a standard CM4/CM5-style carrier."
+    carrier_rule: >-
+      Pin 167 is NOT in the carrier ground group. Leave pin 167 unconnected on the carrier;
+      enough other ground pins (50) remain. Verify with Libre before fabricating.
+    sources: [libre-hardware-gpio, libre-pinout-alta, libre-pinout-solitude, rpi-cm5-datasheet]
+    status: mitigated-by-design
+
+  - id: C-003
+    severity: critical
+    title: Pin 76 is Pi CM5 RTC battery VBAT, not SD card detect
+    pins: [76]
+    modules: [raspberry-pi-cm5, radxa-cm3, armsom-cm5, libre-alta, libre-solitude]
+    summary: >-
+      On Raspberry Pi CM5 pin 76 is VBAT, a 2.5-3.5 V RTC backup battery input with constant
+      microamp load. On Radxa CM3, ArmSoM CM5 and Libre Alta/Solitude pin 76 is the microSD
+      card-detect input. On Pi CM4, Radxa CM5/CM5 Lite and SOQuartz pin 76 is reserved/NC.
+    hazard: "Grounded card-detect switch shorts the RTC battery; coin cell on a detect pin can back-feed VIO and breaks card detect."
+    carrier_rule: >-
+      3-pin selector SD_DET_VBAT: VBAT = CR2032 coin cell for Pi CM5 only; SD_DET = socket
+      switch with pull-up for Radxa CM3 / ArmSoM / Libre; OPEN for Pi CM4, Radxa CM5/Lite and
+      SOQuartz. Never fit both.
+    sources: [rpi-cm5-datasheet, radxa-cm3-pinout, armsom-cm5-pinlist, libre-cm4-io-compat]
+    status: mitigated-by-design
+
+  - id: C-004
+    severity: high
+    title: Pin 78 is GPIO_VREF on eight modules but NC on ArmSoM CM5
+    pins: [78]
+    modules: [armsom-cm5, raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm3, radxa-cm5, radxa-cm5-lite, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 78 is the I/O reference input GPIO_VREF (or VCCIO6 / GPIOA_VIO) on every module
+      except ArmSoM CM5, whose updated vendor pin list marks pin 78 as NC (the older
+      2024-04-22 sheet listed it as VRTC on the even-pin column). Pi requires pin 78 tied to
+      the module's 3.3 V or 1.8 V output before boot.
+    hazard: "Wrong reference voltage damages I/O or prevents boot; using pin 78 as a carrier 3.3 V source overloads the module."
+    carrier_rule: >-
+      Tie pin 78 only to CM_3V3 (pins 84/86) through VREF_SEL, default 3.3 V; optional CM_1V8.
+      Never tie to carrier 3V3_SYS or ground. Verify the ArmSoM module truly has pin 78 NC
+      with a continuity check before relying on the NC claim.
+    sources: [rpi-cm5-datasheet, radxa-cm3-datasheet, armsom-cm5-pinlist, libre-hardware-gpio, pine-soquartz-pinout]
+    status: verify-hardware
+
+  - id: C-005
+    severity: critical
+    title: Pin 106 is Radxa 5V_HDMI but PCIe power enable / USB3 lane on other modules
+    pins: [106]
+    modules: [radxa-cm5, radxa-cm5-lite, raspberry-pi-cm5, armsom-cm5, libre-alta, libre-solitude]
+    summary: >-
+      Radxa CM5 pin 106 is 5V_HDMI: it needs a 5 V feed when VCC_SYSIN is below 5 V (for
+      example in the recommended 4.0 V profile) and may be NC when VCC_SYSIN is 5 V. On Pi CM5
+      and Libre pin 106 is PCIE_PWR_EN (3.3 V / VIO), on ArmSoM it is USB3_OTG0_SSTX2N/D3N.
+    hazard: "5 V on a 3.3 V control output or a high-speed USB3 lane -> damage or link failure."
+    carrier_rule: >-
+      RADXA_5V_HDMI is a 2-pin jumper, open by default, fitted only for Radxa CM5/CM5 Lite on
+      the 4.0 V profile. Open for every other module. Never connect pin 106 to the M.2 socket.
+    sources: [radxa-cm5-design-note, radxa-cm5-pinout, rpi-cm5-datasheet, armsom-cm5-pinlist, libre-hardware-gpio]
+    status: mitigated-by-design
+
+  - id: C-006
+    severity: high
+    title: Pin 92 mixes RUN_PG output, power button, resets, sleep and GPIO
+    pins: [92]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm3, radxa-cm5, radxa-cm5-lite, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 92 is RUN_PG (power-good output) on CM4, PWR_Button (input, pulled up to 5 V) on
+      CM5, RESET_L on Radxa CM5/Lite, ArmSoM and RESETn on SOQuartz, PMIC_SLEEP_H on Radxa
+      CM3, and GPIOX_7 on Libre. A shared reset button or pull-down would fight the RUN_PG
+      output on CM4 or hold Radxa CM3 in sleep.
+    hazard: "Output shorted to ground, unintended reset or power-off, sleep-mode disturbance."
+    carrier_rule: "Leave pin 92 unconnected. No carrier reset button or supervisor on pin 92 in Rev A."
+    sources: [rpi-cm4-datasheet, rpi-cm5-datasheet, radxa-cm5-pinout, radxa-cm3-datasheet, libre-hardware-gpio, pine-soquartz-pinout]
+    status: mitigated-by-design
+
+  - id: C-007
+    severity: high
+    title: Pin 100 has six different reset / control meanings
+    pins: [100]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm5, radxa-cm5-lite, armsom-cm5, radxa-cm3, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 100 is CM4 nEXTRST (output), CM5 CAM_GPIO1 (pulled up, driven low during boot to
+      emulate nRESET, optional camera GPIO), Radxa CM5 SPI0_MISO_M1, Radxa CM3
+      PMIC_RESET_KEY, ArmSoM PCIE1_PWR_EN, Libre NEXTRST/GPIOX_17, SOQuartz nEXTRST (raise
+      at least 1 s after RUN_PG).
+    hazard: "Contention with a boot-time output, lost SPI MISO, unintended camera/reset action."
+    carrier_rule: "Leave pin 100 unconnected. No shared reset circuit."
+    sources: [rpi-cm4-datasheet, rpi-cm5-datasheet, radxa-cm5-pinout, radxa-cm3-pinout, armsom-cm5-pinlist, libre-hardware-gpio, pine-soquartz-pinout]
+    status: mitigated-by-design
+
+  - id: C-008
+    severity: medium
+    title: Pin 99 power key has different names and pull-up voltage domains
+    pins: [99]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm3, radxa-cm5, radxa-cm5-lite, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 99 is GLOBAL_EN (CM4, Libre), PMIC_Enable (CM5, pulled up 100 k to 5 V), PWRON_L /
+      PWRON_KEY / PMIC_PWRON (Radxa CM5, Radxa CM3, ArmSoM, SOQuartz). All are inputs with
+      internal pull-ups, but the voltage domains and on/off timing differ.
+    hazard: "External pull-up to the wrong rail or a push-pull driver can prevent power-up."
+    carrier_rule: >-
+      Open-drain NFET or momentary pushbutton to GND only; no external pull-up, ESD and gate
+      clamp at 3.3 V. Hold low only for power key events, never as a logic signal.
+    sources: [rpi-cm4-datasheet, rpi-cm5-datasheet, radxa-cm3-datasheet, armsom-cm5-pinlist]
+    status: mitigated-by-design
+
+  - id: C-009
+    severity: high
+    title: Pin 93 is nRPIBOOT on Pi but an ADC boot key or boot strap elsewhere
+    pins: [93]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm3, radxa-cm5, radxa-cm5-lite, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 93 is nRPIBOOT on Pi (hold low within 2 ms of 5 V rise for USB boot), SARADC boot /
+      recovery key on Radxa CM5/Lite, ArmSoM and Radxa CM3 V1.32, BOOT_5/BOOT_SEL strap on
+      Libre, and eMMC_CLKOUT / nRPIBOOT strap on SOQuartz. Radxa CM3 V1.3 had pin 93 NC.
+    hazard: "A fitted recovery jumper changes boot source or loads an ADC key / eMMC clock on non-Pi modules."
+    carrier_rule: "BOOT_RECOVERY pushbutton DNP/open by default; fit only for Pi CM4/CM5. Leave open for all other modules."
+    sources: [rpi-cm4-datasheet, rpi-cm5-datasheet, radxa-cm5-pinout, radxa-cm3-pinout, armsom-cm5-pinlist, libre-hardware-gpio, pine-soquartz-pinout]
+    status: mitigated-by-design
+
+  - id: C-010
+    severity: high
+    title: Pins 94/96 are analog video DAC, USB-C CC or SARADC depending on module
+    pins: [94, 96]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm5, radxa-cm5-lite, radxa-cm3, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      CM4 pins 94/96 are analog inputs to the PMIC (AnalogIP1/0, video DAC / CC use). CM5 uses
+      them as USB-C CC1/CC2 for 5 V/5 A PD negotiation. Radxa CM5: 94 NC, 96 SARADC_VIN4.
+      ArmSoM: ADC_VIN4/5_3V3. Libre/SOQuartz: SARADC channels. Radxa CM3: both NC.
+    hazard: "Pulling CC1/CC2 or applying 3.3 V/5 V to 1.8 V SARADC inputs causes misdetection or damage."
+    carrier_rule: "Leave pins 94/96 unconnected in the baseline; no USB-C PD, no ADC divider network. Optional unpopulated test pads only with a series 0R DNP."
+    sources: [rpi-cm4-datasheet, rpi-cm5-datasheet, radxa-cm5-pinout, armsom-cm5-pinlist, libre-hardware-gpio, pine-soquartz-pinout]
+    status: mitigated-by-design
+
+  - id: C-011
+    severity: high
+    title: Pin 73 is SD voltage override, flash I/O power output or NC
+    pins: [73]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm5, radxa-cm5-lite, radxa-cm3, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 73 is SD_VDD_OVERRIDE on Pi CM4/CM5 and Libre (tying it to 3.3 V forces 1.8 V SD
+      signalling), VCCIO_FLASH output on Radxa CM5/Lite, VCC3V3_SD 3.3 V output on SOQuartz,
+      and NC on Radxa CM3/ArmSoM.
+    hazard: "Shorting two module power outputs or forcing the wrong SD voltage."
+    carrier_rule: "Leave pin 73 open in the baseline; optional 0R to CM_3V3 only for Pi 1.8 V SD experiments. Never tie to 3V3_SYS."
+    sources: [rpi-cm5-datasheet, radxa-cm5-pinout, pine-soquartz-pinout, libre-cm4-io-compat]
+    status: mitigated-by-design
+
+  - id: C-012
+    severity: high
+    title: Pins 128-142 are CM5 USB3 port 0 but CSI / analog audio on other modules
+    pins: [128, 130, 134, 136, 140, 142]
+    modules: [raspberry-pi-cm5, raspberry-pi-cm4, radxa-cm5, radxa-cm5-lite, radxa-cm3, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      On CM5 these pins are USB3 port 0 (RX pair 128/130, USB2 D+/D- 134/136, TX pair
+      140/142). Every other module uses them for camera CSI lanes (Radxa, ArmSoM, SOQuartz,
+      Pi CM4), analog audio channels (Libre Alta/Solitude on 128/130/134/136) or NC.
+    hazard: "Optional USB3 connector/ESD loading breaks camera or analog audio; DNP parts must not load the nets."
+    carrier_rule: "USB3_CM5 is a DNP block populated only for Raspberry Pi CM5. Default build leaves all pads unpopulated and 0R links open."
+    sources: [rpi-cm5-datasheet, libre-hardware-gpio, radxa-cm5-pinout, armsom-cm5-pinlist, pine-soquartz-pinout]
+    status: profile-option
+
+  - id: C-013
+    severity: high
+    title: Pins 143-166 are HDMI1/DSI/USB3/USB-C/eDP/SDIO across modules
+    pins: [143, 145, 146, 147, 148, 149, 152, 154, 157, 158, 159, 160, 163, 164, 165, 166, 169, 171]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm5, radxa-cm5-lite, radxa-cm3, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pi CM4/CM5 place HDMI1 and DSI0 here; CM5 also places USB3 port 1 here. Radxa CM5/Lite
+      put MIPI DSI0 on 157-171 and HDMI0 sideband on 145/147. Radxa CM3 puts DSI0/LVDS
+      here. ArmSoM puts USB3, Type-C AUX, PCIe1 and HDMI sideband here. Libre puts SDIO,
+      PCM, USB2 host and HDMI1 here. SOQuartz puts eDP here.
+    hazard: "Any shared second-display or DSI connector will conflict with at least four modules."
+    carrier_rule: "No second HDMI, no DSI, no eDP in Rev A. All of these pins stay unconnected."
+    sources: [rpi-cm5-datasheet, libre-cm4-io-compat, radxa-cm5-pinout, pine-soquartz-pinout, armsom-cm5-pinlist]
+    status: mitigated-by-design
+
+  - id: C-014
+    severity: high
+    title: Pin 111 is video DAC, USB VBUS enable, PCIe wake or GPIO
+    pins: [111]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm5, radxa-cm5-lite, radxa-cm3, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 111 is VDAC_COMP (video DAC output) on CM4, VBUS_EN (3.3 V output from RP1 GPIO42)
+      on CM5, PCIE0_WAKEn_M0 on ArmSoM, GPIOX_19/CVBS on Libre, and NC on Radxa CM3/CM5 and
+      SOQuartz.
+    hazard: "Loading VDAC_COMP or driving VBUS_EN from the wrong module."
+    carrier_rule: "Only used inside the DNP USB3_CM5 block (CM5 VBUS_EN for the optional USB3 port). Unconnected in baseline."
+    sources: [rpi-cm4-datasheet, rpi-cm5-datasheet, armsom-cm5-pinlist, libre-hardware-gpio]
+    status: profile-option
+
+  - id: C-015
+    severity: medium
+    title: Pin 20 is boot EEPROM write protect, headphone interrupt or flash write protect
+    pins: [20]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm5, radxa-cm5-lite, radxa-cm3, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 20 is EEPROM_nWP on Pi CM4/CM5, Radxa CM3 and ArmSoM; HP_INT on Radxa CM5/Lite;
+      BOOT_7 / SPI_WPN boot strap on Libre; FLASH_WPn on SOQuartz.
+    hazard: "Grounding pin 20 on Radxa CM5 holds headphone interrupt low; on Libre/SOQuartz it changes boot strap/flash WP."
+    carrier_rule: "EEPROM_WP jumper to GND, open by default; fit only for Pi CM4/CM5 or Radxa CM3 when EEPROM write protection is wanted."
+    sources: [rpi-cm5-datasheet, radxa-cm5-pinout, libre-hardware-gpio, pine-soquartz-pinout]
+    status: mitigated-by-design
+
+  - id: C-016
+    severity: medium
+    title: Pin 16/18 are Ethernet sync / fan tacho / UART / USB2 host depending on module
+    pins: [16, 18]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, armsom-cm5, libre-alta, libre-solitude, radxa-cm5, radxa-cm5-lite, radxa-cm3, pine64-soquartz]
+    summary: >-
+      CM4: Ethernet_SYNC_IN / SYNC_OUT. CM5: Fan_Tacho on 16, SYNC_OUT on 18. Radxa CM5/Lite
+      and SOQuartz: NC. ArmSoM: USB2_HOST1_DP/DM. Libre: LINUX_RX/LINUX_TX debug UART (via
+      240 ohm). Radxa CM3: NC.
+    hazard: "Wiring an Ethernet SYNC or UART header here would connect to an ArmSoM USB2 data pair."
+    carrier_rule: "Leave pins 16/18 unconnected. Optional debug UART uses 51/55 or 54/56 instead."
+    sources: [rpi-cm5-datasheet, armsom-cm5-pinlist, libre-hardware-gpio]
+    status: mitigated-by-design
+
+  - id: C-017
+    severity: medium
+    title: Pin 19 is Ethernet LED, fan PWM, PHY LED or GPIO
+    pins: [19]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm5, radxa-cm5-lite, radxa-cm3, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 19 is Ethernet nLED1 (CM4), Fan_PWM (CM5), PHY LED0 (Radxa CM3/CM5, SOQuartz),
+      PWM / GPIO (ArmSoM, Libre), or NC/LED on others.
+    hazard: "A shared LED or fan circuit on pin 19 fights PWM/strap functions."
+    carrier_rule: "Pin 19 is not used; no fan header. Ethernet LEDs only optionally on pins 15/17."
+    sources: [rpi-cm5-datasheet, radxa-cm5-pinout, armsom-cm5-pinlist, pine-soquartz-pinout]
+    status: mitigated-by-design
+
+  - id: C-018
+    severity: medium
+    title: Pin 21 activity LED / PWM / UART / I2C / LED enable differs
+    pins: [21]
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm5, radxa-cm5-lite, radxa-cm3, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+    summary: >-
+      Pin 21 is activity LED on Pi CM4 and Radxa CM3, activity LED on CM5, PWM15_M1 on Radxa
+      CM5/Lite, LED_GREEN_EN/UART4_TX/I2C6_SCL on ArmSoM (v1.2 pin defect, fixed v1.3),
+      VDDEE_LED_GREEN on Libre, DIY_LED transistor collector on SOQuartz.
+    hazard: "Loading pin 21 as a simple LED disturbs PWM/UART/I2C functions; ArmSoM v1.2 pin defect."
+    carrier_rule: "Leave pin 21 unconnected in Rev A."
+    sources: [rpi-cm5-datasheet, radxa-cm5-pinout, armsom-cm5-docs, libre-hardware-gpio, pine-soquartz-pinout]
+    status: mitigated-by-design
+
+  - id: C-019
+    severity: medium
+    title: PCIe control signals (pins 102/109) may be 1.8 V on some modules
+    pins: [102, 109]
+    modules: [radxa-cm5, radxa-cm5-lite, libre-alta, libre-solitude, radxa-cm3, armsom-cm5, raspberry-pi-cm4, raspberry-pi-cm5, pine64-soquartz]
+    summary: >-
+      M.2 PCIe CLKREQ# and PERST# are 3.3 V signals. Pi CM4/CM5 and SOQuartz explicitly
+      specify 3.3 V. Radxa CM5 has mixed 1.8 V/3.3 V GPIO banks and Libre's controls are
+      in selectable VIO banks; their actual level on pins 102/109 must be confirmed. Pin 109
+      is also a boot strap on Libre (BOOT_15, driven through Q8).
+    hazard: "1.8 V PERST#/CLKREQ# may not meet M.2 VIH; 5 V tolerance is not guaranteed."
+    carrier_rule: >
+      Route through 33 ohm series resistors with DNP level-shifter footprints. Verify module
+      pin voltage on the bench and fit level shifters or 0R bypass per module before claiming
+      NVMe support.
+    sources: [radxa-cm5-design-note, libre-hardware-gpio, libre-cm4-io-compat, pine-soquartz-pinout]
+    status: verify-hardware
+
+  - id: C-020
+    severity: medium
+    title: ArmSoM CM5 vendor pin list differs between 2024-04-22 XLSX and 2024-12-12 image
+    pins: [76, 78, 94, 96, 100]
+    modules: [armsom-cm5]
+    summary: >-
+      The ArmSoM Google Sheet (updated 2024-04-22) and the ArmSoM docs pin-list image (updated
+      2024-12-12) disagree on a number of pins; the matrix follows the newer docs image. These
+      five pins directly affect the carrier contract or safety: pin 76 is SDMMC0_DET_L in the
+      image but NC in the old sheet; pin 78 is NC in the image; pin 100 is PCIE1_PWR_EN in the
+      image; pins 94/96 are ADC_VIN4/5_3V3. Other changed pins (for example pin 1: old sheet NC,
+      image GND) do not change carrier treatment because a no-connect module pin is safe to
+      ground or leave open.
+    hazard: "Using the old sheet can cause missing grounds, wrong SD detect and wrong 5 V/GPIO decisions."
+    carrier_rule: "Use the 2024-12-12 image values; confirm pin 1, 76, 78 and 100 continuity on a physical ArmSoM CM5."
+    sources: [armsom-cm5-docs, armsom-cm5-pinlist]
+    status: verify-hardware

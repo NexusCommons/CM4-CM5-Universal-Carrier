@@ -1,0 +1,201 @@
+pin,connector,signal,soc_signal,kind,voltage_v,direction,alt_functions,boot_function,reset_state,notes,source
+1,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+2,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+3,A,Ethernet_Pair3_P,,eth,diff,diff,,,,,rpi-cm5-datasheet
+4,A,Ethernet_Pair1_P,,eth,diff,diff,,,,,rpi-cm5-datasheet
+5,A,Ethernet_Pair3_N,,eth,diff,diff,,,,,rpi-cm5-datasheet
+6,A,Ethernet_Pair1_N,,eth,diff,diff,,,,,rpi-cm5-datasheet
+7,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+8,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+9,A,Ethernet_Pair2_N,,eth,diff,diff,,,,,rpi-cm5-datasheet
+10,A,Ethernet_Pair0_N,,eth,diff,diff,,,,,rpi-cm5-datasheet
+11,A,Ethernet_Pair2_P,,eth,diff,diff,,,,,rpi-cm5-datasheet
+12,A,Ethernet_Pair0_P,,eth,diff,diff,,,,,rpi-cm5-datasheet
+13,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+14,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+15,A,Ethernet_nLED3,,eth_led,3.3,out,,,,,rpi-cm5-datasheet
+16,A,Fan_Tacho,,ctrl,1.8/3.3 (VIO),bidir,I2C4_SCL; VBUS_OC; SYS_RIO1[1]; PROC_RIO1[1],,,,rpi-cm5-datasheet
+17,A,Ethernet_nLED2,,eth_led,3.3,out,,,,,rpi-cm5-datasheet
+18,A,Ethernet_SYNC_OUT,,eth,diff,diff,,,,,rpi-cm5-datasheet
+19,A,Fan_PWM,,ctrl,1.8/3.3 (VIO),bidir,,,,,rpi-cm5-datasheet
+20,A,EEPROM_nWP,,ctrl,1.8/3.3 (VIO),bidir,,EEPROM write-protect strap: pull low before power-up to write-protect boot EEPROM,internally pulled up to 3.3 V via 100 k,,rpi-cm5-datasheet
+21,A,LED_nACT,,led,1.8/3.3 (VIO),out,,LED_nACT output after boot (activity / error flash codes),output; no boot strap,,rpi-cm5-datasheet
+22,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+23,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+24,A,GPIO26,,gpio,1.8/3.3 (VIO),bidir,SDIO0_DAT[2]; DPI_D[22]; I2S0_SDI[3]; AUDIO_IN_DAT0; I2S1_SDI[3]; SYS_RIO[26]; PROC_RIO[26]; PIO[26]; SPI5_CSn[1],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+25,A,GPIO21,,gpio,1.8/3.3 (VIO),bidir,SPI1_SCLK; DPI_D[17]; I2S0_SDO[0]; GPCLK[1]; I2S1_SDO[0]; SYS_RIO[21]; PROC_RIO[21]; PIO[21],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+26,A,GPIO19,,gpio,1.8/3.3 (VIO),bidir,SPI1_SIO[1]; DPI_D[15]; I2S0_WS; PWM0[3]; I2S1_WS; SYS_RIO[19]; PROC_RIO[19]; PIO[19],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+27,A,GPIO20,,gpio,1.8/3.3 (VIO),bidir,SPI1_SIO[0]; DPI_D[16]; I2S0_SDI[0]; GPCLK[0]; I2S1_SDI[0]; SYS_RIO[20]; PROC_RIO[20]; PIO[20],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+28,A,GPIO13,,gpio,1.8/3.3 (VIO),bidir,PWM0[1]; DPI_D[9]; UART4_RX; I2C2_SCL; AUDIO_OUT_R; SYS_RIO[13]; PROC_RIO[13]; PIO[13]; SPI5_SIO[1],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+29,A,GPIO16,,gpio,1.8/3.3 (VIO),bidir,SPI1_CSn[2]; DPI_D[12]; UART0_CTS; SYS_RIO[16]; PROC_RIO[16]; PIO[16],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+30,A,GPIO6,,gpio,1.8/3.3 (VIO),bidir,GPCLK[2]; DPI_D[2]; UART2_CTS; I2C3_SDA; UART0_DCD; SYS_RIO[6]; PROC_RIO[6]; PIO[6]; SPI3_SIO[0],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+31,A,GPIO12,,gpio,1.8/3.3 (VIO),bidir,PWM0[0]; DPI_D[8]; UART4_TX; I2C2_SDA; AUDIO_OUT_L; SYS_RIO[12]; PROC_RIO[12]; PIO[12]; SPI5_CSn[0],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+32,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+33,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+34,A,GPIO5,,gpio,1.8/3.3 (VIO),bidir,GPCLK[1]; DPI_D[1]; UART2_RX; I2C2_SCL; UART0_DTR; SYS_RIO[5]; PROC_RIO[5]; PIO[5]; SPI3_SIO[1],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+35,A,ID_SC,,i2c,1.8/3.3 (VIO),bidir,SPI0_SIO[2]; DPI_DE; UART1_RX; I2C0_SCL; SYS_RIO[1]; PROC_RIO[1]; PIO[1]; SPI2_SIO[1],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+36,A,ID_SD,,i2c,1.8/3.3 (VIO),bidir,SPI0_SIO[3]; DPI_PCLK; UART1_TX; I2C0_SDA; SYS_RIO[0]; PROC_RIO[0]; PIO[0]; SPI2_CSn[0],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+37,A,GPIO7,,gpio,1.8/3.3 (VIO),bidir,SPI0_CSn[1]; DPI_D[3]; UART2_RTS; I2C3_SCL; UART0_DSR; SYS_RIO[7]; PROC_RIO[7]; PIO[7]; SPI3_SCLK,,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+38,A,GPIO11,,gpio,1.8/3.3 (VIO),bidir,SPI0_SCLK; DPI_D[7]; UART3_RTS; I2C1_SCL; SYS_RIO[11]; PROC_RIO[11]; PIO[11]; SPI4_SCLK,,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+39,A,GPIO8,,gpio,1.8/3.3 (VIO),bidir,SPI0_CSn[0]; DPI_D[4]; UART3_TX; I2C0_SDA; SYS_RIO[8]; PROC_RIO[8]; PIO[8]; SPI4_CSn[0],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+40,A,GPIO9,,gpio,1.8/3.3 (VIO),bidir,SPI0_SIO[1]; DPI_D[5]; UART3_RX; I2C0_SCL; SYS_RIO[9]; PROC_RIO[9]; PIO[9]; SPI4_MISO,,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+41,A,GPIO25,,gpio,1.8/3.3 (VIO),bidir,SDIO0_DAT[1]; DPI_D[21]; I2S0_SDO[2]; AUDIO_IN_CLK; I2S1_SDO[2]; SYS_RIO[25]; PROC_RIO[25]; PIO[25]; SPI3_CSn[1],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+42,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+43,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+44,A,GPIO10,,gpio,1.8/3.3 (VIO),bidir,SPI0_SIO[0]; DPI_D[6]; UART3_CTS; I2C1_SDA; SYS_RIO[10]; PROC_RIO[10]; PIO[10]; SPI4_MOSI,,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+45,A,GPIO24,,gpio,1.8/3.3 (VIO),bidir,SDIO0_DAT[0]; DPI_D[20]; I2S0_SDI[2]; I2S1_SDI[2]; SYS_RIO[24]; PROC_RIO[24]; PIO[24]; SPI2_CSn[1],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+46,A,GPIO22,,gpio,1.8/3.3 (VIO),bidir,SDIO0_CLK; DPI_D[18]; I2S0_SDI[1]; I2C3_SDA; I2S1_SDI[1]; SYS_RIO[22]; PROC_RIO[22]; PIO[22],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+47,A,GPIO23,,gpio,1.8/3.3 (VIO),bidir,SDIO0_CMD; DPI_D[19]; I2S0_SDO[1]; I2C3_SCL; I2S1_SDO[1]; SYS_RIO[23]; PROC_RIO[23]; PIO[23],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+48,A,GPIO27,,gpio,1.8/3.3 (VIO),bidir,SDIO0_DAT[3]; DPI_D[23]; I2S0_SDO[3]; AUDIO_IN_DAT1; I2S1_SDO[3]; SYS_RIO[27]; PROC_RIO[27]; PIO[27]; SPI1_CSn[1],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+49,A,GPIO18,,gpio,1.8/3.3 (VIO),bidir,SPI1_CSn[0]; DPI_D[14]; I2S0_SCLK; PWM0[2]; I2S1_SCLK; SYS_RIO[18]; PROC_RIO[18]; PIO[18]; GPCLK[1],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+50,A,GPIO17,,gpio,1.8/3.3 (VIO),bidir,SPI1_CSn[1]; DPI_D[13]; UART0_RTS; SYS_RIO[17]; PROC_RIO[17]; PIO[17],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+51,A,GPIO15,,gpio,1.8/3.3 (VIO),bidir,PWM0[3]; DPI_D[11]; UART4_RTS; I2C3_SCL; UART0_RX; SYS_RIO[15]; PROC_RIO[15]; PIO[15]; SPI5_SCLK,,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+52,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+53,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+54,A,GPIO4,,gpio,1.8/3.3 (VIO),bidir,GPCLK[0]; DPI_D[0]; UART2_TX; I2C2_SDA; UART0_RI; SYS_RIO[4]; PROC_RIO[4]; PIO[4]; SPI3_CSn[0],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+55,A,GPIO14,,gpio,1.8/3.3 (VIO),bidir,PWM0[2]; DPI_D[10]; UART4_CTS; I2C3_SDA; UART0_TX; SYS_RIO[14]; PROC_RIO[14]; PIO[14]; SPI5_SIO[0],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+56,A,GPIO3,,gpio,1.8/3.3 (VIO),bidir,SPI0_CSn[2]; DPI_HSYNC; UART1_RTS; I2C1_SCL; UART0_IR_TX; SYS_RIO[3]; PROC_RIO[3]; PIO[3]; SPI2_SCLK,,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+57,A,SD_CLK,,sd,1.8/3.3 (SD),out,,,,,rpi-cm5-datasheet
+58,A,GPIO2,,gpio,1.8/3.3 (VIO),bidir,SPI0_CSn[3]; DPI_VSYNC; UART1_CTS; I2C1_SDA; UART0_IR_RX; SYS_RIO[2]; PROC_RIO[2]; PIO[2]; SPI2_SIO[0],,not tabulated in CM5 datasheet,,rpi-cm5-datasheet
+59,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+60,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+61,A,SD_DAT3,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+62,A,SD_CMD,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+63,A,SD_DAT0,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+64,A,SD_DAT5,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+65,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+66,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+67,A,SD_DAT1,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+68,A,SD_DAT4,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+69,A,SD_DAT2,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+70,A,SD_DAT7,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+71,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+72,A,SD_DAT6,,sd,1.8/3.3 (SD),bidir,,,,,rpi-cm5-datasheet
+73,A,SD_VDD_OVERRIDE,,sd_ctrl,1.8/3.3 (VIO),out,,SD_VDD_OVERRIDE: connect to CM5_3.3V only to force 1.8 V SD/eMMC signalling; otherwise leave open,not a boot source strap,,rpi-cm5-datasheet
+74,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+75,A,SD_PWR_ON,,sd_ctrl,1.8/3.3 (VIO),out,,,,,rpi-cm5-datasheet
+76,A,VBAT,,rtc_bat,2.5-3.5,in,,VBAT: RTC backup battery 2.5-3.5 V (typ. 3.0 V); constant uA load; do not ground,"RTC domain, not a boot strap",,rpi-cm5-datasheet
+77,A,5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm5-datasheet
+78,A,GPIO_VREF,,io_ref,1.8/3.3 selectable,in,,GPIO_VREF must be tied to CM5_3.3V (pins 84/86) or CM5_1.8V (pins 88/90); must not float or be grounded,supply reference,,rpi-cm5-datasheet
+79,A,5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm5-datasheet
+80,A,SCL0,,i2c,1.8/3.3 (VIO),bidir,,,,,rpi-cm5-datasheet
+81,A,5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm5-datasheet
+82,A,SDA0,,i2c,1.8/3.3 (VIO),bidir,,,,,rpi-cm5-datasheet
+83,A,5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm5-datasheet
+84,A,CM5_3.3V,,power_out_3v3,3.3,power_out,,,,,rpi-cm5-datasheet
+85,A,5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm5-datasheet
+86,A,CM5_3.3V,,power_out_3v3,3.3,power_out,,,,,rpi-cm5-datasheet
+87,A,5V,,power_in,4.75-5.25,power_in,,,,,rpi-cm5-datasheet
+88,A,CM5_1.8V,,power_out_1v8,1.8,power_out,,,,,rpi-cm5-datasheet
+89,A,WL_nDisable,,ctrl,1.8/3.3 (VIO),bidir,,WL_nDisable: float = wireless enabled; low = disable Wi-Fi,internally pulled up 1.8 k to 3.3 V,,rpi-cm5-datasheet
+90,A,CM5_1.8V,,power_out_1v8,1.8,power_out,,,,,rpi-cm5-datasheet
+91,A,BT_nDisable,,ctrl,1.8/3.3 (VIO),bidir,,BT_nDisable: float = Bluetooth enabled; low = disable Bluetooth,internally pulled up 1.8 k to 3.3 V,,rpi-cm5-datasheet
+92,A,PWR_Button,,ctrl,1.8/3.3 (VIO),bidir,,PWR_Button: short press toggles power on/off; hold >5 s forces shutdown,pulled up to 5 V via 10 k,,rpi-cm5-datasheet
+93,A,nRPIBOOT,,ctrl,1.8/3.3 (VIO),bidir,,nRPIBOOT: hold low within 2 ms of 5 V rise for USB boot; float for normal boot,internally pulled up 10 k to 3.3 V,,rpi-cm5-datasheet
+94,A,CC1,,usb_cc,analog (CC),analog,,CC1: USB-C PD configuration channel (5 A at 5 V negotiation); not a boot strap,analog / CC,,rpi-cm5-datasheet
+95,A,LED_nPWR,,led,1.8/3.3 (VIO),out,,,,,rpi-cm5-datasheet
+96,A,CC2,,usb_cc,analog (CC),analog,,CC2: USB-C PD configuration channel (5 A at 5 V negotiation); not a boot strap,analog / CC,,rpi-cm5-datasheet
+97,A,CAM_GPIO0,,gpio,1.8/3.3 (VIO),bidir,PWM1[2]; GPCLK[3]; VBUS_EN; I2C4_SDA; AUDIO_IN_CLK; SYS_RIO2[0]; PROC_RIO2[0],,,,rpi-cm5-datasheet
+98,A,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+99,A,PMIC_Enable,,ctrl,1.8/3.3 (VIO),in,,PMIC_Enable: must rise after 5 V rail; drive low for lowest-power shutdown,input; internally pulled up 100 k to 5 V,,rpi-cm5-datasheet
+100,A,CAM_GPIO1,,gpio,1.8/3.3 (VIO),bidir,PWM1[0]; VBUS_OC; I2C4_SCL; AUDIO_IN_DAT0; SYS_RIO2[1]; PROC_RIO2[1],"CAM_GPIO1: pulled up, driven low during boot to emulate nRESET; optional camera power control",pulled up; low pulse during boot,,rpi-cm5-datasheet
+101,B,USB_OTG_ID,,usb_ctrl,3.3,in,,,,,rpi-cm5-datasheet
+102,B,PCIe_CLK_nREQ,,pcie_ctrl,3.3,depends,,,,,rpi-cm5-datasheet
+103,B,USB_N,,usb2,diff,bidir,,,,,rpi-cm5-datasheet
+104,B,PCIE_nWAKE,,pcie_ctrl,3.3,depends,,PCIE_nWAKE: 3.3 V; pull up to CM5_3.3V with 8.2 k (or leave NC if wake unused),pulled up; can be left unconnected,,rpi-cm5-datasheet
+105,B,USB_P,,usb2,diff,bidir,,,,,rpi-cm5-datasheet
+106,B,PCIE_PWR_EN,,pcie_ctrl,3.3,depends,,PCIE_PWR_EN: active-high output indicating PCIe device may be powered,output; no boot strap,,rpi-cm5-datasheet
+107,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+108,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+109,B,PCIe_nRST,,pcie_ctrl,3.3,depends,,,,,rpi-cm5-datasheet
+110,B,PCIe_CLK_P,,pcie_clk,diff,out,,,,,rpi-cm5-datasheet
+111,B,VBUS_EN,,usb_ctrl,3.3,out,,,,,rpi-cm5-datasheet
+112,B,PCIe_CLK_N,,pcie_clk,diff,out,,,,,rpi-cm5-datasheet
+113,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+114,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+115,B,MIPI0_D0_N,,csi,diff,in,,,,,rpi-cm5-datasheet
+116,B,PCIe_RX_P,,pcie_data,diff,diff,,,,,rpi-cm5-datasheet
+117,B,MIPI0_D0_P,,csi,diff,in,,,,,rpi-cm5-datasheet
+118,B,PCIe_RX_N,,pcie_data,diff,diff,,,,,rpi-cm5-datasheet
+119,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+120,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+121,B,MIPI0_D1_N,,csi,diff,in,,,,,rpi-cm5-datasheet
+122,B,PCIe_TX_P,,pcie_data,diff,diff,,,,,rpi-cm5-datasheet
+123,B,MIPI0_D1_P,,csi,diff,in,,,,,rpi-cm5-datasheet
+124,B,PCIe_TX_N,,pcie_data,diff,diff,,,,,rpi-cm5-datasheet
+125,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+126,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+127,B,MIPI0_C_N,,csi,diff,in,,,,,rpi-cm5-datasheet
+128,B,USB3-0-RX_N,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+129,B,MIPI0_C_P,,csi,diff,in,,,,,rpi-cm5-datasheet
+130,B,USB3-0-RX_P,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+131,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+132,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+133,B,MIPI0_D2_N,,csi,diff,in,,,,,rpi-cm5-datasheet
+134,B,USB3-0-DP,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+135,B,MIPI0_D2_P,,csi,diff,in,,,,,rpi-cm5-datasheet
+136,B,USB3-0-DM,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+137,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+138,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+139,B,MIPI0_D3_N,,csi,diff,in,,,,,rpi-cm5-datasheet
+140,B,USB3-0-TX_N,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+141,B,MIPI0_D3_P,,csi,diff,in,,,,,rpi-cm5-datasheet
+142,B,USB3-0-TX_P,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+143,B,HDMI1_HOTPLUG,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,rpi-cm5-datasheet
+144,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+145,B,HDMI1_SDA,,hdmi_ctrl,5.0 (DDC),bidir,,,,,rpi-cm5-datasheet
+146,B,HDMI1_TX2_P,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+147,B,HDMI1_SCL,,hdmi_ctrl,5.0 (DDC),bidir,,,,,rpi-cm5-datasheet
+148,B,HDMI1_TX2_N,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+149,B,HDMI1_CEC,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,rpi-cm5-datasheet
+150,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+151,B,HDMI0_CEC,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,rpi-cm5-datasheet
+152,B,HDMI1_TX1_P,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+153,B,HDMI0_HOTPLUG,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,rpi-cm5-datasheet
+154,B,HDMI1_TX1_N,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+155,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+156,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+157,B,USB3-1-RX_N,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+158,B,HDMI1_TX0_P,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+159,B,USB3-1-RX_P,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+160,B,HDMI1_TX0_N,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+161,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+162,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+163,B,USB3-1-DP,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+164,B,HDMI1_CLK_P,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+165,B,USB3-1-DM,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+166,B,HDMI1_CLK_N,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+167,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+168,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+169,B,USB3-1-TX_N,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+170,B,HDMI0_TX2_P,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+171,B,USB3-1-TX_P,,usb3,diff,diff,,,,,rpi-cm5-datasheet
+172,B,HDMI0_TX2_N,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+173,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+174,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+175,B,MIPI1_D0_N,,dsi,diff,out,,,,,rpi-cm5-datasheet
+176,B,HDMI0_TX1_P,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+177,B,MIPI1_D0_P,,dsi,diff,out,,,,,rpi-cm5-datasheet
+178,B,HDMI0_TX1_N,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+179,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+180,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+181,B,MIPI1_D1_N,,dsi,diff,out,,,,,rpi-cm5-datasheet
+182,B,HDMI0_TX0_P,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+183,B,MIPI1_D1_P,,dsi,diff,out,,,,,rpi-cm5-datasheet
+184,B,HDMI0_TX0_N,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+185,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+186,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+187,B,MIPI1_C_N,,dsi,diff,out,,,,,rpi-cm5-datasheet
+188,B,HDMI0_CLK_P,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+189,B,MIPI1_C_P,,dsi,diff,out,,,,,rpi-cm5-datasheet
+190,B,HDMI0_CLK_N,,hdmi_tx,diff,out,,,,,rpi-cm5-datasheet
+191,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+192,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+193,B,MIPI1_D2_N,,dsi,diff,out,,,,,rpi-cm5-datasheet
+194,B,MIPI1_D3_N,,dsi,diff,out,,,,,rpi-cm5-datasheet
+195,B,MIPI1_D2_P,,dsi,diff,out,,,,,rpi-cm5-datasheet
+196,B,MIPI1_D3_P,,dsi,diff,out,,,,,rpi-cm5-datasheet
+197,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+198,B,GND,,gnd,0,passive,,,,,rpi-cm5-datasheet
+199,B,HDMI0_SDA,,hdmi_ctrl,5.0 (DDC),bidir,,,,,rpi-cm5-datasheet
+200,B,HDMI0_SCL,,hdmi_ctrl,5.0 (DDC),bidir,,,,,rpi-cm5-datasheet

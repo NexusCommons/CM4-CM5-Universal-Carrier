@@ -1,0 +1,478 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+schema: fortney.cm-carrier.contract/v1
+revision: rev-a-seed
+title: CM4 / CM5 Universal Carrier - Rev A carrier contract
+status: >-
+  Matrix-derived architecture baseline for schematic capture. No PCB layout or fabrication
+  data exists yet. Every carrier net and every deliberately unconnected pin is defined here
+  or derived as DNC by tools/build_matrix.py.
+source_of_truth:
+  pinouts: data/pinout/*.csv
+  modules: data/modules.yaml
+  conflicts: data/conflicts.yaml
+  carrier_schematic: hardware/CM4-CM5-Universal-Carrier/CM4-CM5-Universal-Carrier.kicad_sch
+
+module_site:
+  sockets: 2
+  socket_part_candidates:
+    - Amphenol 10164227-1004A1RLF (4.0 mm stack, 2.5 mm under-module clearance) - selected for Rev A
+    - Amphenol 10164227-1001A1RLF (1.5 mm stack, no under-module clearance)
+  socket_note: >-
+    Verify land pattern against the final vendor drawing before layout. CM5 forward guidance
+    names the Amphenol 10164227 series as the tested mating connector and states it is
+    compatible with the existing connector footprint.
+  module_side: top
+  nominal_module_mm: [55, 40]
+  mounting_holes: "4x M2.5, inset 3.5 mm from the module edge, 55 x 40 mm hole pattern where the module provides it"
+  third_connector_keepout: >-
+    Radxa CM3 (J1) and Radxa CM5 / CM5 Lite (J1) carry a third 100-pin connector. The carrier
+    must not fit a third socket, must not route 5 V to any third-connector pin, and must keep
+    the projected third-connector area free of tall parts, exposed conductors and test points.
+    Exact projected outline must be taken from the Radxa 2D/3D files during mechanical design.
+
+profiles:
+  - id: 5v0
+    name: 5.0 V universal profile
+    module_rail_v: 5.0
+    modules: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm3, libre-alta, libre-solitude, pine64-soquartz]
+    selector: "VSEL = 5V0"
+    required_jumpers: []
+    note: "Radxa CM5 / CM5 Lite may also run at 5.0 V if RADXA_5V_HDMI is open; this is not the default Radxa profile."
+  - id: 4v0
+    name: 4.0 V Radxa / ArmSoM profile
+    module_rail_v: 4.0
+    modules: [radxa-cm5, radxa-cm5-lite, armsom-cm5]
+    selector: "VSEL = 4V0"
+    required_jumpers:
+      radxa-cm5: ["RADXA_5V_HDMI fitted (feeds 5 V to pin 106)"]
+      radxa-cm5-lite: ["RADXA_5V_HDMI fitted (feeds 5 V to pin 106)"]
+      armsom-cm5: ["RADXA_5V_HDMI open (pin 106 is USB3 SSTX2N, never 5 V)"]
+
+power:
+  input:
+    connector: "J_PWR 2.1 x 5.5 mm barrel, centre positive"
+    nominal_v: 12.0
+    range_v: [9.0, 24.0]
+    adapter_recommendation: "12 V / 4 A (48 W) minimum; 12 V / 5 A preferred"
+    protection: ["reverse-polarity MOSFET", "resettable eFuse or fuse", "TVS / transient clamp", "input bulk capacitance"]
+  module_rail:
+    net: VSYS_CM
+    source: "dedicated buck converter from VIN, 5.0 V or 4.0 V selected before power-up"
+    selector: "3-position break-before-make switch: OFF / 5V0 / 4V0; change only with input power removed and module unplugged"
+    voltage_v: [4.0, 5.0]
+    continuous_a: 4.0
+    peak_a: 6.0
+    rationale: >-
+      Vendor peak module currents are 2 A test load (Pi CM4, Pi CM5), 3 A recommended supply
+      (Radxa CM5 and CM3), and 3 A peak (ArmSoM). 4 A continuous / 6 A peak covers every
+      module with margin for transients and capacitor charging.
+    decoupling: "22 uF + 100 nF at each of pins 77, 79, 81, 83, 85, 87; 2x 470 uF polymer bulk near the module connector"
+  rails:
+    - name: 5V_SYS
+      voltage_v: 5.0
+      source: "buck converter from VIN"
+      continuous_a: 3.0
+      loads: ["USB2 host VBUS (1.5 A current limit)", "optional USB3 CM5 VBUS (1.5 A current limit)", "HDMI +5 V (500 mA fuse/switch)", "debug/aux headers"]
+    - name: 3V3_SYS
+      voltage_v: 3.3
+      source: "buck converter from VIN"
+      continuous_a: 4.0
+      loads: ["M.2 NVMe 3.3 V through 3 A load switch", "carrier ESD arrays, level shifters, pull-ups, LEDs"]
+      note: "Do not use module 3V3 output pins 84/86 to power the carrier or the M.2 socket."
+    - name: CM_3V3
+      source: "module output pins 84 and 86"
+      use: "I/O reference source (pin 78) and zero-current power-good sense only; no carrier load"
+      max_load_note: "Pi limits 600 mA total; Radxa CM3 limits 200 mA; use as reference/sense only"
+    - name: CM_1V8
+      source: "module output pins 88 and 90"
+      use: "optional 1.8 V I/O reference only; no carrier load"
+    - name: M2_3V3
+      voltage_v: 3.3
+      source: "3V3_SYS through 3 A current-limited load switch"
+      enable: "carrier power-good AND CM_3V3 present (comparator/AND); no dependency on pin 106"
+      bulk: "100 uF + 10 uF near M.2 socket"
+  sequencing:
+    - "VIN good -> 5V_SYS, 3V3_SYS and VSYS_CM soft-start; VSYS_CM must be last to rise."
+    - "No carrier I/O rail or pull-up may be driven into the module before VSYS_CM is valid."
+    - "Module releases CM_3V3 (pins 84/86); carrier uses CM_3V3 as a sense input to enable M.2 3.3 V, SD card power (in series with pin 75), USB VBUS load switches and HDMI DDC pull-ups."
+    - "Pin 78 (GPIO_VREF) is tied to CM_3V3 through the VREF_SEL 0R link (3.3 V default); optional CM_1V8 link for 1.8 V I/O experiments only."
+    - "Power-down: reverse order, carrier load switches off first; do not hot-plug a module."
+  backfeed_guards:
+    - "No carrier-side pull-up to 3V3_SYS on module signal nets that can be high before VSYS_CM (I2C, SD detect, PCIe controls, HDMI DDC/CEC/HPD)."
+    - "USB VBUS and SD power are switched off until CM_3V3 sense is valid."
+    - "M.2 3.3 V is switched off until CM_3V3 sense is valid."
+    - "Pins 94/96 (analog/CC) and pin 111 (VDAC/VBUS_EN) are not connected to any carrier pull-up or voltage source in the baseline."
+
+profile_controls:
+  - id: VSEL
+    type: "3-position switch"
+    positions: ["OFF", "5V0", "4V0"]
+    default: "OFF"
+    controls: "VSYS_CM module rail"
+  - id: RADXA_5V_HDMI
+    type: "2-pin jumper, 2.54 mm"
+    default: "open"
+    pins: [106]
+    fit_for: [radxa-cm5, radxa-cm5-lite]
+    note: "Fit only with a Radxa CM5 / CM5 Lite on the 4.0 V profile. Feeds 5V_SYS to pin 106 through a 0.5 A fuse/load switch. MUST be open for every other module, including ArmSoM where pin 106 is a USB3 lane."
+  - id: VREF_SEL
+    type: "3-pin selector, 2.54 mm"
+    default: "3V3 (pins 84/86)"
+    options: ["3V3 (pins 84/86)", "1V8 (pins 88/90)"]
+    pins: [78]
+    note: "Connect pin 78 only to the selected module output through 0R. Never connect it to carrier 3V3_SYS or ground. ArmSoM pin 78 is NC."
+  - id: SD_DET_VBAT
+    type: "3-pin selector, 2.54 mm"
+    default: "SD_DET"
+    options: ["SD_DET", "VBAT", "OPEN"]
+    pins: [76]
+    fit_for:
+      SD_DET: [radxa-cm3, armsom-cm5, libre-alta, libre-solitude]
+      VBAT: [raspberry-pi-cm5]
+      OPEN: [raspberry-pi-cm4, radxa-cm5, radxa-cm5-lite, pine64-soquartz]
+    note: "SD_DET connects the microSD socket switch to pin 76 with a 100 k pull-up to CM_3V3 (gated). VBAT connects a CR2032 coin cell (2.5-3.5 V) to pin 76. Never fit SD_DET and VBAT together."
+  - id: BOOT_RECOVERY
+    type: "momentary pushbutton to GND, DNP/open by default"
+    pins: [93]
+    fit_for: [raspberry-pi-cm4, raspberry-pi-cm5]
+    note: "Pi profile only. Hold low during 5 V rise for USB boot. Pin 93 is a SARADC boot key on Radxa/ArmSoM and a boot strap/eMMC clock on Libre/SOQuartz; leave open on those modules."
+  - id: EEPROM_WP
+    type: "2-pin jumper to GND, open by default"
+    pins: [20]
+    fit_for: [raspberry-pi-cm4, raspberry-pi-cm5, radxa-cm3]
+    note: "Optional Pi / Radxa CM3 boot EEPROM write protect. Pin 20 is HP_INT on Radxa CM5 and a boot strap on Libre/SOQuartz; leave open there."
+  - id: USB2_ROLE
+    type: "0R / DNP population option (one port, mutually exclusive)"
+    pins: [101, 103, 105]
+    default: "host (R_ID fitted to GND, USB-A receptacle)"
+    options: ["host: USB-A, ID grounded, VBUS from 5V_SYS switch", "device/DNP: USB-C UFP, ID open, VBUS not connected to carrier"]
+    note: "Only one of the USB-A host or USB-C device footprints is populated. The OTG port cannot be a host and device at once."
+  - id: USB3_CM5
+    type: "DNP assembly option (Pi CM5 only)"
+    pins: [111, 128, 130, 134, 136, 140, 142]
+    default: "DNP (all pads unpopulated, 0R links open)"
+    note: "Populate only with a Raspberry Pi CM5. Do not populate with any other module: pins 128-142 are CSI, analog audio or other functions on those modules."
+
+net_map:
+  "3": ETH_MDI_P3_P
+  "4": ETH_MDI_P1_P
+  "5": ETH_MDI_P3_N
+  "6": ETH_MDI_P1_N
+  "9": ETH_MDI_P2_N
+  "10": ETH_MDI_P0_N
+  "11": ETH_MDI_P2_P
+  "12": ETH_MDI_P0_P
+  "15": ETH_LED2
+  "17": ETH_LED1
+  "151": HDMI0_CEC
+  "153": HDMI0_HPD
+  "199": HDMI0_SDA
+  "200": HDMI0_SCL
+  "170": HDMI0_TX2_P
+  "172": HDMI0_TX2_N
+  "176": HDMI0_TX1_P
+  "178": HDMI0_TX1_N
+  "182": HDMI0_TX0_P
+  "184": HDMI0_TX0_N
+  "188": HDMI0_CLK_P
+  "190": HDMI0_CLK_N
+  "101": USB2_ID
+  "103": USB2_DM
+  "105": USB2_DP
+  "57": SD_CLK
+  "61": SD_DAT3
+  "62": SD_CMD
+  "63": SD_DAT0
+  "67": SD_DAT1
+  "69": SD_DAT2
+  "75": SD_PWR_EN
+  "76": SD_DET_VBAT
+  "110": PCIE_REFCLK_P
+  "112": PCIE_REFCLK_N
+  "116": PCIE_RX_P
+  "118": PCIE_RX_N
+  "122": PCIE_TX_P
+  "124": PCIE_TX_N
+  "102": PCIE_CLKREQ_N
+  "109": PCIE_PERST_N
+  "78": CM_VREF
+  "99": CM_PWR_KEY_N
+  "106": RADXA_5V_HDMI
+  "111": USB3_CM5_VBUS_EN
+  "128": USB3_CM5_RX_N
+  "130": USB3_CM5_RX_P
+  "134": USB3_CM5_DP
+  "136": USB3_CM5_DM
+  "140": USB3_CM5_TX_N
+  "142": USB3_CM5_TX_P
+  "93": CM_BOOT_N
+  "20": CM_EEPROM_WP
+  "73": NC_OR_SD_VDD_OVERRIDE
+  "51": DBG_UART_RX_A
+  "55": DBG_UART_TX_A
+  "54": DBG_UART_TX_B
+  "56": DBG_UART_RX_B
+  "80": AUX_I2C_SCL
+  "82": AUX_I2C_SDA
+
+features:
+  - id: ETH0
+    name: Gigabit Ethernet
+    status: baseline
+    pins: [3, 4, 5, 6, 9, 10, 11, 12]
+    summary: "Universal on-module PHY MDI pairs -> one RJ45 MagJack with integrated magnetics (or discrete magnetics), Bob Smith termination, ESD."
+    optional_pins: [15, 17]
+    optional_note: "Ethernet LEDs are DNP by default; polarity and strap behavior differ between modules. Fit per-module 0R options after validation."
+  - id: HDMI0
+    name: HDMI 0 (HDMI 2.0/2.1 sink dependent)
+    status: baseline
+    pins: [151, 153, 170, 172, 176, 178, 182, 184, 188, 190, 199, 200]
+    summary: "Universal HDMI0 TMDS lanes, CEC, HPD and DDC -> one HDMI Type-A receptacle with ESD, DDC level shift and HPD conditioning."
+  - id: USB2
+    name: USB 2.0 OTG (host baseline)
+    status: baseline
+    pins: [101, 103, 105]
+    summary: "Universal USB2 OTG port -> USB-A host with current-limited VBUS; DNP USB-C device option for service/flashing."
+  - id: SD
+    name: microSD (4-bit SDMMC0)
+    status: baseline
+    pins: [57, 61, 62, 63, 67, 69, 75, 76]
+    summary: "Universal SDMMC0 4-bit bus -> microSD socket with ESD, pull-ups, load-switch power controlled by pin 75 and profile-selectable detect/RTC on pin 76."
+  - id: NVME
+    name: M.2 M-key PCIe x1 NVMe
+    status: baseline
+    pins: [102, 109, 110, 112, 116, 118, 122, 124]
+    summary: "Universal PCIe lane and controls -> M.2 M-key socket (2242/2280), 3.3 V from carrier rail through 3 A load switch, 100 MHz refclk AC-coupled, PERST#/CLKREQ# with 0R/level-shift option."
+    caveats:
+      - "Pin 104 (WAKE) and pin 106 (PWR_EN / 5V_HDMI / USB3) are not connected to the M.2 socket in the baseline."
+      - "Verify PCIe control signal voltage on Radxa CM5 and level-shift to 3.3 V if required."
+      - "Libre Alta/Solitude mux PCIe with USB 3; device tree must select PCIe."
+  - id: USB3_CM5
+    name: USB 3.0 host (optional, Pi CM5 only)
+    status: optional
+    pins: [111, 128, 130, 134, 136, 140, 142]
+    summary: "DNP USB-A USB3 port on CM5 port 0; VBUS load switch enabled by pin 111 (VBUS_EN, CM5 only)."
+    caveats: ["Only for Raspberry Pi CM5; conflicts with CSI/audio pins on other modules.", "Not USB-C DisplayPort alt mode; data only."]
+  - id: DEBUG_UART
+    name: Debug UART test pads (optional)
+    status: optional
+    pins: [51, 54, 55, 56]
+    summary: "DNP 0R links to a 4-pin 3.3 V UART header: 51/55 for Pi, Radxa CM5/CM3, Libre, SOQuartz; 54/56 for ArmSoM. No USB-UART bridge fitted."
+  - id: I2C_AUX
+    name: Auxiliary I2C header (optional)
+    status: optional
+    pins: [80, 82]
+    summary: "DNP 4-pin header with DNP pull-ups; bus numbering and attached devices are module-specific (Radxa CM3 I2C0 is PMIC-attached). Not used in baseline."
+  - id: CSI_2LANE
+    name: 2-lane MIPI CSI (deferred)
+    status: deferred
+    pins: [115, 117, 121, 123, 127, 129]
+    summary: "Matrix shows a common 2-lane CSI lane/clock mapping on these pins, but camera power/control/I2C are not common. Deferred to Rev B; left unconnected."
+  - id: HDMI1
+    name: Second HDMI / DSI (excluded)
+    status: excluded
+    pins: [143, 145, 146, 147, 148, 149, 152, 154, 157, 158, 159, 160, 163, 164, 165, 166, 169, 171, 175, 177, 181, 183, 187, 189, 193, 194, 195, 196]
+    summary: "Not portable: Pi uses these for HDMI1/DSI0, Radxa CM5 for DSI, SOQuartz for eDP, ArmSoM for USB3/PCIe1, Libre for SDIO/PCM/USB. Left unconnected."
+  - id: RAW_GPIO
+    name: Raw 40-pin GPIO header / HAT EEPROM (excluded)
+    status: excluded
+    pins: [21, 24, 25, 26, 27, 28, 29, 30, 31, 34, 35, 36, 37, 38, 39, 40, 41, 44, 45, 46, 47, 48, 49, 50, 58, 89, 91, 92, 95, 97, 100]
+    summary: "GPIO functions, voltage domains and reset states are module-specific. No raw GPIO header or HAT ID EEPROM in Rev A; pins stay unconnected except pin 99 power key."
+  - id: FAN
+    name: Fan tachometer/PWM (excluded)
+    status: excluded
+    summary: "Pin 16 is Fan_Tacho only on CM5, SYNC_IN on CM4, UART on Libre and USB2 D+ on ArmSoM. No universal fan control."
+  - id: USB_PD
+    name: USB-C 5 V / 5 A PD input (excluded)
+    status: excluded
+    pins: [94, 96]
+    summary: "Only Pi CM5 exposes CC1/CC2 on pins 94/96; other modules use them for analog/ADC/NC. Carrier input is 12 V DC."
+  - id: AUDIO
+    name: Analog / I2S audio (excluded)
+    status: excluded
+    summary: "No analog audio jack in Rev A; pins are not common across modules."
+
+blocks:
+  - id: PWR_GND
+    name: Ground
+    status: baseline
+    pins: [1, 2, 7, 8, 13, 14, 22, 23, 32, 33, 42, 43, 52, 53, 59, 60, 65, 66, 71, 74, 98, 107, 108, 113, 114, 119, 120, 125, 126, 131, 132, 137, 138, 144, 150, 155, 156, 161, 162, 168, 173, 174, 179, 180, 185, 186, 191, 192, 197, 198]
+    net: GND
+    treatment: "Bond every listed pin to the carrier ground plane at the connector with multiple vias."
+    note: "Pin 167 is excluded on purpose: it is GND on seven modules but GPIOX_9 on Libre Alta/Solitude."
+
+  - id: MODULE_PWR
+    name: Module main power input
+    status: baseline
+    pins: [77, 79, 81, 83, 85, 87]
+    net: VSYS_CM
+    treatment: "Connect all six pins to VSYS_CM (4.0 V or 5.0 V per profile). Local 22 uF + 100 nF per pin, 2x 470 uF polymer bulk near connector."
+    note: "Universal 5 V input pin group across all nine modules; only the voltage differs (5.0 V vs 4.0 V profile)."
+
+  - id: MODULE_3V3
+    name: Module 3.3 V output / reference
+    status: baseline
+    pins: [84, 86]
+    net: CM_3V3
+    treatment: "Tie pins 84 and 86 together at the connector. Use only as pin 78 reference source and as a high-impedance power-good sense input. No carrier load."
+    note: "Never short to carrier 3V3_SYS; module output current limits vary (Pi 600 mA total, Radxa CM3 200 mA)."
+
+  - id: MODULE_1V8
+    name: Module 1.8 V output / reference
+    status: baseline
+    pins: [88, 90]
+    net: CM_1V8
+    treatment: "Tie pins 88 and 90 together. No carrier load; optional 1.8 V VREF_SEL source only."
+    note: "Module output; do not back-feed from carrier 1.8 V."
+
+  - id: MODULE_VREF
+    name: Module I/O reference voltage
+    status: baseline
+    pins: [78]
+    net: CM_VREF
+    treatment: "Connect to CM_3V3 through VREF_SEL 0R (default 3.3 V); optional CM_1V8. Do not connect to carrier 3V3_SYS or ground."
+    note: "ArmSoM CM5 pin 78 is NC; all other modules use it as GPIO_VREF / VCCIO6 reference. Pi requires this pin to be powered before boot."
+
+  - id: ETH_MDI
+    name: Gigabit Ethernet MDI pairs
+    status: baseline
+    pins: [3, 4, 5, 6, 9, 10, 11, 12]
+    net_prefix: ETH_MDI
+    treatment: "Route as 4x 100 ohm differential pairs to MagJack with integrated magnetics; Bob Smith termination at connector; ESD/EMC per MagJack reference."
+    note: "Pair order: (3,5)=pair3, (4,6)=pair1, (9,11)=pair2, (10,12)=pair0."
+
+  - id: ETH_LED
+    name: Ethernet LED outputs (optional, DNP)
+    status: optional
+    pins: [15, 17]
+    net: ETH_LED2 / ETH_LED1
+    treatment: "DNP LED and series resistor footprints from each pin to 3.3 V with polarity options; validate per module before populating."
+    note: "Pin 15 is PHY LED2/strap and pin 17 is PHY LED1/strap. Do not load with LEDs at reset unless supported by the module PHY."
+
+  - id: HDMI0_TMDS
+    name: HDMI0 TMDS lanes
+    status: baseline
+    pins: [170, 172, 176, 178, 182, 184, 188, 190]
+    net_prefix: HDMI0_TMDS
+    treatment: "Route as 4x 100 ohm differential pairs to HDMI Type-A receptacle with low-capacitance ESD array. No AC-coupling capacitors on TMDS lanes unless the connector/ESD reference requires them."
+    note: "Lane mapping is identical on all modules, although ArmSoM names lanes D0-D3 in reverse order."
+
+  - id: HDMI0_CTRL
+    name: HDMI0 CEC / HPD / DDC
+    status: baseline
+    pins: [151, 153, 199, 200]
+    net: HDMI0_CEC / HDMI0_HPD / HDMI0_SDA / HDMI0_SCL
+    treatment: "ESD protection; bidirectional DDC level shifter between 5 V connector side and 3.3 V module side; CEC 3.3 V pull-up; HPD input divider/5 V tolerance conditioning. Connector 5 V through 500 mA fuse/switch from 5V_SYS."
+    note: "All modules expose HDMI0 CEC/HPD/DDC on these pins; DDC is 5 V at the connector."
+
+  - id: USB2_OTG
+    name: USB 2.0 OTG host baseline
+    status: baseline
+    pins: [101, 103, 105]
+    net: USB2_ID / USB2_DM / USB2_DP
+    treatment: "101 -> 0R to GND for host mode; 103/105 -> 90 ohm differential pair to USB-A host (or DNP USB-C device option) with ESD. VBUS from 5V_SYS through 1.5 A current-limited switch enabled only after CM_3V3 is valid."
+    note: "Host baseline. Device mode requires the mutually-exclusive DNP USB-C population and R_ID removal. No USB-C PD."
+
+  - id: SD_BUS
+    name: microSD 4-bit SDMMC0 bus
+    status: baseline
+    pins: [57, 61, 62, 63, 67, 69]
+    net_prefix: SD_
+    treatment: "Route 57 CLK, 62 CMD, 63 D0, 67 D1, 69 D2, 61 D3 to microSD socket with ESD, 22-33 ohm series options on CLK/CMD, 10-47 k pull-ups on CMD/DAT0-3 to SD VDD."
+    note: "Pi CM4/CM5 eMMC variants do not expose SD on these pins; microSD is for Lite and non-Pi modules."
+
+  - id: SD_PWR
+    name: microSD power enable
+    status: baseline
+    pins: [75]
+    net: SD_PWR_EN
+    treatment: "Drive active-high enable of a 3.3 V / 0.5 A load switch from 3V3_SYS to microSD VDD; 100 k pull-down on enable. 100 uF + 10 uF at socket."
+    note: "Output on all modules (Libre via Q14). Module drives pin 75 high to power the card."
+
+  - id: SD_DET_VBAT
+    name: microSD detect or RTC battery (profile selector)
+    status: profile
+    pins: [76]
+    net: SD_DET_VBAT
+    treatment: "3-pin selector: SD_DET (socket switch to GND, 100 k pull-up to gated CM_3V3), VBAT (CR2032 coin cell 2.5-3.5 V), or OPEN."
+    note: "CRITICAL: Pi CM5 pin 76 is VBAT, not SD detect. Fit VBAT for Pi CM5, SD_DET for Radxa CM3 / ArmSoM / Libre, OPEN for Pi CM4 / Radxa CM5 / SOQuartz."
+
+  - id: PCIE_LANES
+    name: PCIe x1 lanes and reference clock
+    status: baseline
+    pins: [110, 112, 116, 118, 122, 124]
+    net_prefix: PCIE_
+    treatment: "100 ohm differential pairs, 85 ohm for refclk; 0.1 uF AC coupling on refclk and TX pairs per M.2 PCIe x1 reference; route to M.2 M-key socket."
+    note: "Universal PCIe0 lane mapping across all modules. M.2 socket supports 2242 and 2280 cards; 3.3 V from carrier rail through 3 A load switch gated by CM_3V3 sense."
+
+  - id: PCIE_CTRL
+    name: PCIe CLKREQ# and PERST#
+    status: baseline
+    pins: [102, 109]
+    net: PCIE_CLKREQ_N / PCIE_PERST_N
+    treatment: "Connect 102 to M.2 CLKREQ# and 109 to M.2 PERST# through 33 ohm series resistors with 3.3 V pull-ups (PERST#) as required; optional unpopulated level-shifter footprints if a module controls at 1.8 V."
+    note: "Pin 109 is also a boot strap on Libre (BOOT_15, via Q8); verify reset behavior. Pin 102 is 3.3 V on Pi/SOQuartz; Radxa CM5 bank voltage to verify."
+
+  - id: PWR_KEY
+    name: Power key / enable
+    status: baseline
+    pins: [99]
+    net: CM_PWR_KEY_N
+    treatment: "Open-drain N-channel MOSFET or momentary pushbutton to GND only; no external pull-up, no push-pull driver. ESD and 3.3 V gate clamp. Label PWR KEY."
+    note: "Input on all modules (GLOBAL_EN / PMIC_Enable / PWRON_L/key / PMIC_PWRON) with internal pull-up. Hold low for off/on; do not use for reset."
+
+  - id: RADXA_5V_HDMI
+    name: Radxa 5V_HDMI feed
+    status: profile
+    pins: [106]
+    net: RADXA_5V_HDMI
+    treatment: "2-pin jumper from 5V_SYS through 0.5 A fuse/load switch to pin 106. DNP/open by default."
+    note: "Fit only for Radxa CM5 / CM5 Lite when VSYS_CM is 4.0 V. MUST stay open for all other modules (Pi CM5 PCIE_PWR_EN, ArmSoM USB3 SSTX2N, Libre PCIE_PWR_EN, others NC)."
+
+  - id: USB3_CM5
+    name: Optional CM5 USB3-A port
+    status: optional
+    pins: [111, 128, 130, 134, 136, 140, 142]
+    net_prefix: USB3_CM5
+    treatment: "DNP block: USB3-A receptacle, ESD, 0.1 uF AC coupling on TX pairs, 90 ohm differential routing. 111 enables 5V_SYS load switch for VBUS (3.3 V VBUS_EN from CM5)."
+    note: "Populate only with Raspberry Pi CM5. Pins 128/130/134/136/140/142 are CSI, audio or NC on other modules."
+
+  - id: BOOT_RECOVERY
+    name: Pi USB boot / recovery button
+    status: optional
+    pins: [93]
+    net: CM_BOOT_N
+    treatment: "DNP momentary pushbutton to GND through 0R; 10 k pull-up DNP. Default open."
+    note: "Pi profile only; hold low during 5 V rise. Do not fit for Radxa/ArmSoM/Libre/SOQuartz."
+
+  - id: EEPROM_WP
+    name: Boot EEPROM write protect jumper
+    status: optional
+    pins: [20]
+    net: CM_EEPROM_WP
+    treatment: "2-pin jumper to GND, open by default; 10 k pull-up DNP."
+    note: "Fit only for Pi CM4/CM5 or Radxa CM3 if EEPROM write protection is desired. Pin 20 is HP_INT on Radxa CM5 and a boot strap on Libre/SOQuartz."
+
+  - id: SD_VDD_OVERRIDE
+    name: SD voltage override (not fitted)
+    status: optional
+    pins: [73]
+    net: NC_OR_SD_VDD_OVERRIDE
+    treatment: "Leave pin 73 open; optional 0R to CM_3V3 for Pi 1.8 V SD experiments only (not baseline)."
+    note: "Pin 73 is VCCIO_FLASH output on Radxa CM5, VCC3V3_SD output on SOQuartz, NC on Radxa CM3/ArmSoM, SD_VDD_OVERRIDE on Pi/Libre. Never tie to 3V3_SYS."
+
+  - id: DEBUG_UART
+    name: Optional debug UART links
+    status: optional
+    pins: [51, 54, 55, 56]
+    net_prefix: DBG_UART
+    treatment: "DNP 0R links to 4-pin 2.54 mm 3.3 V UART header: 51 RX / 55 TX (Pi, Radxa, Libre, SOQuartz) and 54 TX / 56 RX (ArmSoM). No bridge fitted."
+    note: "Test/debug only; not part of the baseline build."
+
+  - id: I2C_AUX
+    name: Optional auxiliary I2C header
+    status: optional
+    pins: [80, 82]
+    net_prefix: AUX_I2C
+    treatment: "DNP 4-pin header with DNP 2.2 k pull-ups to gated CM_3V3. Direct connection only; no bus isolation."
+    note: "Bus numbering and devices differ by module; Radxa CM3 I2C0 is PMIC-attached. Do not fit pull-ups unless the selected module's bus is known to tolerate them."

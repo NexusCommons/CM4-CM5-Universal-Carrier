@@ -1,0 +1,44 @@
+{
+  "schema": "fortney.carrier-capability/v1",
+  "module_id": "raspberry-pi-cm4",
+  "module_name": "Raspberry Pi Compute Module 4",
+  "carrier_rev": "rev-a",
+  "rail_profile": "5v0",
+  "jumpers": {
+    "vsel": "5V0",
+    "radxa_5v_hdmi": "open",
+    "sd_det_vbat": "OPEN",
+    "vref_sel": "3V3",
+    "boot_recovery": "open",
+    "eeprom_wp": "open",
+    "usb2_role": "host",
+    "usb3_cm5": "dnp"
+  },
+  "features": {
+    "eth0": "yes",
+    "hdmi0": "yes",
+    "usb2_host": "yes",
+    "usb2_device": "optional",
+    "usb3_host": "no",
+    "sd": "lite_only",
+    "nvme": "yes",
+    "eth_leds": "optional",
+    "debug_uart": "optional",
+    "aux_i2c": "optional",
+    "boot_recovery": "optional",
+    "eeprom_wp": "optional",
+    "hdmi1": "no",
+    "dsi": "no",
+    "csi": "no",
+    "edp": "no",
+    "gpio_header": "no",
+    "fan": "no",
+    "usb_pd": "no",
+    "analog_audio": "no"
+  },
+  "notes": [
+    "microSD is available only on CM4 Lite; non-Lite modules boot from eMMC.",
+    "Pin 76 is reserved on CM4: keep SD_DET_VBAT = OPEN.",
+    "USB 3.0 is optional and CM5-only; CM4 has no USB 3."
+  ]
+}

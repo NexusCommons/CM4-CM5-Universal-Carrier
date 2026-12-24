@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "CM4-CM5-Universal-Carrier")(type "KiCad")(uri "${KIPRJMOD}/CM4-CM5-Universal-Carrier.kicad_sym")(options "")(descr "Matrix-derived interface symbols (first-party)"))
+)

@@ -1,0 +1,201 @@
+pin,connector,signal,soc_signal,kind,voltage_v,direction,alt_functions,boot_function,reset_state,notes,source
+1,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+2,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+3,A,PHY0_MDI_3+,,eth,diff,diff,,,,,pine-soquartz-pinout
+4,A,PHY0_MDI_1+,,eth,diff,diff,,,,,pine-soquartz-pinout
+5,A,PHY0_MDI_3-,,eth,diff,diff,,,,,pine-soquartz-pinout
+6,A,PHY0_MDI_1-,,eth,diff,diff,,,,,pine-soquartz-pinout
+7,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+8,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+9,A,PHY0_MDI_2-,,eth,diff,diff,,,,,pine-soquartz-pinout
+10,A,PHY0_MDI_0-,,eth,diff,diff,,,,,pine-soquartz-pinout
+11,A,PHY0_MDI_2+,,eth,diff,diff,,,,,pine-soquartz-pinout
+12,A,PHY0_MDI_0+,,eth,diff,diff,,,,,pine-soquartz-pinout
+13,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+14,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+15,A,PHY0_LED2/CFG_LDO1,,led,1.8/3.3 (VIO),out,,,,,pine-soquartz-pinout
+16,A,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+17,A,PHY0_LED1/CFG_LDO0,,led,1.8/3.3 (VIO),out,,,,,pine-soquartz-pinout
+18,A,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+19,A,PHY0_LED0/CFG_EXT,,led,1.8/3.3 (VIO),out,,,,,pine-soquartz-pinout
+20,A,FLASH_WPn,,spi,1.8/3.3 (VIO),bidir,,FLASH_WPn: SPI flash write protect,verify,,pine-soquartz-pinout
+21,A,DIY_LED,,led,1.8/3.3 (VIO),out,transistor collector pin,DIY_LED (transistor collector pin),output; no boot strap,raw: DIY_LED (transistor collector pin),pine-soquartz-pinout
+22,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+23,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+24,A,GPIO3_D3,,gpio,1.8/3.3 (VIO),bidir,,,,P2-37,pine-soquartz-pinout
+25,A,GPIO3_D1,,gpio,1.8/3.3 (VIO),bidir,I2S1_SDO_M1,,,P2-40; raw: GPIO3_D1 (I2S1_SDO_M1),pine-soquartz-pinout
+26,A,GPIO3_D0,,gpio,1.8/3.3 (VIO),bidir,I2S1_LRCK_M1,,,P2-35; raw: GPIO3_D0 (I2S1_LRCK_M1),pine-soquartz-pinout
+27,A,GPIO3_D2,,gpio,1.8/3.3 (VIO),bidir,I2S1_SDI_M1,,,P2-38; raw: GPIO3_D2 (I2S1_SDI_M1),pine-soquartz-pinout
+28,A,GPIO3_D7,,gpio,1.8/3.3 (VIO),bidir,,,,P2-33,pine-soquartz-pinout
+29,A,GPIO3_D5,,gpio,1.8/3.3 (VIO),bidir,,,,P2-36,pine-soquartz-pinout
+30,A,GPIO3_D4,,gpio,1.8/3.3 (VIO),bidir,,,,P2-31,pine-soquartz-pinout
+31,A,GPIO3_D6,,gpio,1.8/3.3 (VIO),bidir,,,,P2-32,pine-soquartz-pinout
+32,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+33,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+34,A,GPIO4_A5,,gpio,1.8/3.3 (VIO),bidir,,,,P2-29,pine-soquartz-pinout
+35,A,GPIO1_A1 (I2C3_SCL_M0) 3.3LV,,i2c,1.8/3.3 (VIO),bidir,,,,P2-28 (ID_SC),pine-soquartz-pinout
+36,A,GPIO1_A0 (I2C3_SDA_M0) 3.3LV,,i2c,1.8/3.3 (VIO),bidir,,,,P2-27 (ID_SD),pine-soquartz-pinout
+37,A,GPIO4_A7,,gpio,1.8/3.3 (VIO),bidir,SPI3_CS1_M0,,,P2-26 (SPI_CE1); raw: GPIO4_A7 (SPI3_CS1_M0),pine-soquartz-pinout
+38,A,GPIO4_B3,,gpio,1.8/3.3 (VIO),bidir,SPI3_CLK_M0,,,P2-23 (SPI_SCLK); raw: GPIO4_B3 (SPI3_CLK_M0),pine-soquartz-pinout
+39,A,GPIO4_A6,,gpio,1.8/3.3 (VIO),bidir,SPI3_CS0_M0,,,P2-24 (SPI_CE0); raw: GPIO4_A6 (SPI3_CS0_M0),pine-soquartz-pinout
+40,A,GPIO4_B0,,gpio,1.8/3.3 (VIO),bidir,SPI3_MISO_M0,,,P2-21 (SPI_MISO); raw: GPIO4_B0 (SPI3_MISO_M0),pine-soquartz-pinout
+41,A,GPIO4_B1,,gpio,1.8/3.3 (VIO),bidir,,,,P2-22,pine-soquartz-pinout
+42,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+43,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+44,A,GPIO4_B2,,gpio,1.8/3.3 (VIO),bidir,SPI3_MOSI_M0,,,P2-19 (SPI_MOSI); raw: GPIO4_B2 (SPI3_MOSI_M0),pine-soquartz-pinout
+45,A,GPIO4_A1,,gpio,1.8/3.3 (VIO),bidir,,,,P2-18,pine-soquartz-pinout
+46,A,GPIO4_A2,,gpio,1.8/3.3 (VIO),bidir,,,,P2-15,pine-soquartz-pinout
+47,A,GPIO4_A3,,gpio,1.8/3.3 (VIO),bidir,,,,P2-16,pine-soquartz-pinout
+48,A,GPIO4_A0,,gpio,1.8/3.3 (VIO),bidir,,,,P2-13,pine-soquartz-pinout
+49,A,GPIO3_C7,,gpio,1.8/3.3 (VIO),bidir,I2S1_SCLK_M1,,,P2-12; raw: GPIO3_C7 (I2S1_SCLK_M1),pine-soquartz-pinout
+50,A,GPIO3_C6,,gpio,1.8/3.3 (VIO),bidir,I2S1_MCLK_M1,,,P2-11; raw: GPIO3_C6 (I2S1_MCLK_M1),pine-soquartz-pinout
+51,A,GPIO0_D0,,gpio,1.8/3.3 (VIO),bidir,UART2_RX_M0,,,P2-10 (UART_RxD); raw: GPIO0_D0 (UART2_RX_M0),pine-soquartz-pinout
+52,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+53,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+54,A,GPIO4_A4,,gpio,1.8/3.3 (VIO),bidir,,,,P2-7 (GPCLK0),pine-soquartz-pinout
+55,A,GPIO0_D1,,gpio,1.8/3.3 (VIO),bidir,UART2_TX_M0,,,P2-8 (UART_TxD); raw: GPIO0_D1 (UART2_TX_M0),pine-soquartz-pinout
+56,A,GPIO4_B5,,gpio,1.8/3.3 (VIO),bidir,I2C2_SCL_M1,,,P2-5 (I2C1_SCL); raw: GPIO4_B5 (I2C2_SCL_M1),pine-soquartz-pinout
+57,A,SDMMC0_CLK,,sd,1.8/3.3 (SD),out,,,,,pine-soquartz-pinout
+58,A,GPIO4_B4,,gpio,1.8/3.3 (VIO),bidir,I2C2_SDA_M1,,,P2-3 (I2C1_SDA); raw: GPIO4_B4 (I2C2_SDA_M1),pine-soquartz-pinout
+59,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+60,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+61,A,SDMMC0_D3,,sd,1.8/3.3 (SD),bidir,,,,,pine-soquartz-pinout
+62,A,SDMMC0_CMD,,sd,1.8/3.3 (SD),bidir,,,,,pine-soquartz-pinout
+63,A,SDMMC0_D0,,sd,1.8/3.3 (SD),bidir,,,,,pine-soquartz-pinout
+64,A,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+65,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+66,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+67,A,SDMMC0_D1,,sd,1.8/3.3 (SD),bidir,,,,,pine-soquartz-pinout
+68,A,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+69,A,SDMMC0_D2,,sd,1.8/3.3 (SD),bidir,,,,,pine-soquartz-pinout
+70,A,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+71,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+72,A,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+73,A,VCC3V3_SD,,power_out_3v3,3.3,power_out,,,,,pine-soquartz-pinout
+74,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+75,A,SDMMC_PWR,,sd_ctrl,1.8/3.3 (VIO),out,,SDMMC_PWR: microSD power enable,verify,,pine-soquartz-pinout
+76,A,RESERVED,,nc,-,nc,,RESERVED on SOQuartz,reserved,,pine-soquartz-pinout
+77,A,VBUS,,power_in,5.0,power_in,,,,,pine-soquartz-pinout
+78,A,"VCCIO6_1,VCCIO6_2",,io_ref,1.8/3.3 selectable,in,,VCCIO6_1/VCCIO6_2: I/O bank 6 supply reference (3.3 V default / 1.8 V option),supply reference,,pine-soquartz-pinout
+79,A,VBUS,,power_in,5.0,power_in,,,,,pine-soquartz-pinout
+80,A,I2C1_SCL_M0,,i2c,1.8/3.3 (VIO),bidir,,,,,pine-soquartz-pinout
+81,A,VBUS,,power_in,5.0,power_in,,,,,pine-soquartz-pinout
+82,A,I2C1_SDA_M0,,i2c,1.8/3.3 (VIO),bidir,,,,,pine-soquartz-pinout
+83,A,VBUS,,power_in,5.0,power_in,,,,,pine-soquartz-pinout
+84,A,VCC_3V3,,power_out_3v3,3.3,power_out,,,,,pine-soquartz-pinout
+85,A,VBUS,,power_in,5.0,power_in,,,,,pine-soquartz-pinout
+86,A,VCC_3V3,,power_out_3v3,3.3,power_out,,,,,pine-soquartz-pinout
+87,A,VBUS,,power_in,5.0,power_in,,,,,pine-soquartz-pinout
+88,A,VCC_1V8,,power_out_1v8,1.8,power_out,,,,,pine-soquartz-pinout
+89,A,WIFI_REG_ON_H_GPIO2_C2,,ctrl,1.8/3.3 (VIO),bidir,,,,,pine-soquartz-pinout
+90,A,VCC_1V8,,power_out_1v8,1.8,power_out,,,,,pine-soquartz-pinout
+91,A,BT_REG_ON_H_GPIO2_B7,,gpio,1.8/3.3 (VIO),bidir,,,,,pine-soquartz-pinout
+92,A,RESETn,,ctrl,1.8/3.3 (VIO),bidir,,"RESETn: module reset, active low",verify,,pine-soquartz-pinout
+93,A,eMMC_CLKOUT,,boot,1.8/3.3 (VIO),in,,eMMC_CLKOUT / nRPIBOOT strap,verify,,pine-soquartz-pinout
+94,A,SARADC_VIN3,,analog,"analog (1.8/3.3, per bank)",in,,,,,pine-soquartz-pinout
+95,A,WORK_LED,,led,1.8/3.3 (VIO),out,transistor collector pin,,,raw: WORK_LED (transistor collector pin),pine-soquartz-pinout
+96,A,SARADC_VIN2,,analog,"analog (1.8/3.3, per bank)",in,,,,,pine-soquartz-pinout
+97,A,CAMERA_PDN_L,,csi,diff,in,,,,,pine-soquartz-pinout
+98,A,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+99,A,PMIC_PWRON,,ctrl,1.8/3.3 (VIO),in,,PMIC_PWRON: PMIC power-on key input,verify,,pine-soquartz-pinout
+100,A,GPIO-raise at leats 1 second after RUN_PG,,ctrl,1.8/3.3 (VIO),bidir,,nEXTRST: raise at least 1 s after RUN_PG,verify,,pine-soquartz-pinout
+101,B,USB_OTG0_ID,,usb_ctrl,VIO (verify),in,,,,,pine-soquartz-pinout
+102,B,PCIE20_CLKREQn_3V3_L,,pcie_ctrl,3.3,depends,,,,,pine-soquartz-pinout
+103,B,USB_OTG0_DM,,usb2,diff,bidir,,,,,pine-soquartz-pinout
+104,B,RESERVED,,nc,-,nc,,,,,pine-soquartz-pinout
+105,B,USB_OTG0_DP,,usb2,diff,bidir,,,,,pine-soquartz-pinout
+106,B,RESERVED,,nc,-,nc,,,,,pine-soquartz-pinout
+107,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+108,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+109,B,PCIE20_PERSTn_3V3_L,,pcie_ctrl,3.3,depends,,,,,pine-soquartz-pinout
+110,B,PCIE20_REFCLKP_P,,pcie_clk,diff,out,,,,,pine-soquartz-pinout
+111,B,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+112,B,PCIE20_REFCLKP_N,,pcie_clk,diff,out,,,,,pine-soquartz-pinout
+113,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+114,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+115,B,MIPI_CSI_RX_D2N,,csi,diff,in,,,,,pine-soquartz-pinout
+116,B,PCIE20_RXP,,pcie_data,diff,diff,,,,,pine-soquartz-pinout
+117,B,MIPI_CSI_RX_D2P,,csi,diff,in,,,,,pine-soquartz-pinout
+118,B,PCIE20_RXN,,pcie_data,diff,diff,,,,,pine-soquartz-pinout
+119,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+120,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+121,B,MIPI_CSI_RX_D3N,,csi,diff,in,,,,,pine-soquartz-pinout
+122,B,PCIE20_TXP,,pcie_data,diff,diff,,,,,pine-soquartz-pinout
+123,B,MIPI_CSI_RX_D3P,,csi,diff,in,,,,,pine-soquartz-pinout
+124,B,PCIE20_TXN,,pcie_data,diff,diff,,,,,pine-soquartz-pinout
+125,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+126,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+127,B,MIPI_CSI_RX_CLK1N,,csi,diff,in,,,,,pine-soquartz-pinout
+128,B,MIPI_CSI_RX_D0N,,csi,diff,in,,,,,pine-soquartz-pinout
+129,B,MIPI_CSI_RX_CLK1P,,csi,diff,in,,,,,pine-soquartz-pinout
+130,B,MIPI_CSI_RX_D0P,,csi,diff,in,,,,,pine-soquartz-pinout
+131,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+132,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+133,B,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+134,B,MIPI_CSI_RX_D1N,,csi,diff,in,,,,,pine-soquartz-pinout
+135,B,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+136,B,MIPI_CSI_RX_D1P,,csi,diff,in,,,,,pine-soquartz-pinout
+137,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+138,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+139,B,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+140,B,MIPI_CSI_RX_CLK0N,,csi,diff,in,,,,,pine-soquartz-pinout
+141,B,NC,,nc,-,nc,,,,,pine-soquartz-pinout
+142,B,MIPI_CSI_RX_CLK0P,,csi,diff,in,,,,,pine-soquartz-pinout
+143,B,EDP_TX_D3P,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+144,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+145,B,EDP_SDA,,edp_audio,diff,out,I2C4_SDA_M1,,,raw: EDP_SDA (I2C4_SDA_M1),pine-soquartz-pinout
+146,B,EDP_TX_D2P,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+147,B,EDP_SCL,,edp_audio,diff,out,I2C4_SCL_M1,,,raw: EDP_SCL (I2C4_SCL_M1),pine-soquartz-pinout
+148,B,EDP_TX_D2N,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+149,B,EDP_TX_D3N,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+150,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+151,B,HDMI_CEC_PORT,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,pine-soquartz-pinout
+152,B,EDP_TX_D1P,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+153,B,HDMI_TX_HPD_PORT,,hdmi_ctrl,3.3 (5V tolerant),bidir,,,,,pine-soquartz-pinout
+154,B,EDP_TX_D1N,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+155,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+156,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+157,B,MIPI_DSI_TX0_D0N,,dsi,diff,out,,,,,pine-soquartz-pinout
+158,B,EDP_TX_D0P,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+159,B,MIPI_DSI_TX0_D0P,,dsi,diff,out,,,,,pine-soquartz-pinout
+160,B,EDP_TX_D0N,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+161,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+162,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+163,B,MIPI_DSI_TX0_D1N,,dsi,diff,out,,,,,pine-soquartz-pinout
+164,B,EDP_TX_AUXP,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+165,B,MIPI_DSI_TX0_D1P,,dsi,diff,out,,,,,pine-soquartz-pinout
+166,B,EDP_TX_AUXN,,edp_audio,diff,out,,,,,pine-soquartz-pinout
+167,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+168,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+169,B,MIPI_DSI_TX0_CLKN,,dsi,diff,out,,,,,pine-soquartz-pinout
+170,B,HDMI_TX2P_PORT,,hdmi_tx,diff,out,,,,,pine-soquartz-pinout
+171,B,MIPI_DSI_TX0_CLKP,,dsi,diff,out,,,,,pine-soquartz-pinout
+172,B,HDMI_TX2N_PORT,,hdmi_tx,diff,out,,,,,pine-soquartz-pinout
+173,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+174,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+175,B,MIPI_DSI_TX1_D0N,,dsi,diff,out,,,,,pine-soquartz-pinout
+176,B,HDMI_TX1P_PORT,,hdmi_tx,diff,out,,,,,pine-soquartz-pinout
+177,B,MIPI_DSI_TX1_D0P,,dsi,diff,out,,,,,pine-soquartz-pinout
+178,B,HDMI_TX1N_PORT,,hdmi_tx,diff,out,,,,,pine-soquartz-pinout
+179,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+180,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+181,B,MIPI_DSI_TX1_D1N,,dsi,diff,out,,,,,pine-soquartz-pinout
+182,B,HDMI_TX0P_PORT,,hdmi_tx,diff,out,,,,,pine-soquartz-pinout
+183,B,MIPI_DSI_TX1_D1P,,dsi,diff,out,,,,,pine-soquartz-pinout
+184,B,HDMI_TX0N_PORT,,hdmi_tx,diff,out,,,,,pine-soquartz-pinout
+185,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+186,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+187,B,MIPI_DSI_TX1_CLKN,,dsi,diff,out,,,,,pine-soquartz-pinout
+188,B,HDMI_TXCLKP_PORT,,hdmi_tx,diff,out,,,,,pine-soquartz-pinout
+189,B,MIPI_DSI_TX1_CLKP,,dsi,diff,out,,,,,pine-soquartz-pinout
+190,B,HDMI_TXCLKN_PORT,,hdmi_tx,diff,out,,,,,pine-soquartz-pinout
+191,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+192,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+193,B,MIPI_DSI_TX1_D2N,,dsi,diff,out,,,,,pine-soquartz-pinout
+194,B,MIPI_DSI_TX1_D3N,,dsi,diff,out,,,,,pine-soquartz-pinout
+195,B,MIPI_DSI_TX1_D2P,,dsi,diff,out,,,,,pine-soquartz-pinout
+196,B,MIPI_DSI_TX1_D3P,,dsi,diff,out,,,,,pine-soquartz-pinout
+197,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+198,B,GND,,gnd,0,passive,,,,,pine-soquartz-pinout
+199,B,HDMI_TXDDC_SDA_PORT,,hdmi_ctrl,5.0 (DDC),bidir,,,,,pine-soquartz-pinout
+200,B,HDMI_TXDDC_SCL_PORT,,hdmi_ctrl,5.0 (DDC),bidir,,,,,pine-soquartz-pinout
