@@ -261,6 +261,68 @@ def generate(model) -> dict[str, str]:
            "`eeprom_wp`, `csi`, `edp`, `fan`, `usb_pd`, `analog_audio`) is in [`support-matrix.csv`](support-matrix.csv).", ""]
     out["matrix/support-matrix.md"] = "\n".join(SM)
 
+    # ---- optional third connector (Radxa J1 -> carrier J3) ----------------
+    cm3_j1 = {int(r["pin"]): r for r in cc.load_csv(cc.DATA / "third-connector" / "radxa-cm3-j1.csv")}
+    cm5_j1 = {int(r["pin"]): r for r in cc.load_csv(cc.DATA / "third-connector" / "radxa-cm5-j1.csv")}
+    gnd_pins = set(contract["third_connector"]["common_ground_pins"])
+    usb_net = {int(k): v for k, v in contract["third_connector"]["usb_port"]["pins"].items()}
+    never_5v = set(contract["third_connector"]["never_5v_pins"])
+    third_rows = []
+    for pin in range(1, 101):
+        a, b = cm3_j1[pin], cm5_j1[pin]
+        if pin in gnd_pins:
+            cls, rule = "shared_gnd", "J3 GND"
+        elif pin in usb_net:
+            cls, rule = "shared_usb_host", f"J3 optional USB3-A: {usb_net[pin]}"
+        elif pin in never_5v:
+            cls, rule = "never_5v", "J3 NC - NEVER 5V (USB_5V_IN on CM3, GPIO on CM5)"
+        elif a["kind"] == "nc" and b["kind"] == "nc":
+            cls, rule = "both_nc", "NC"
+        elif a["signal"] == b["signal"]:
+            cls, rule = "same", "NC in Rev A"
+        else:
+            cls, rule = "divergent", "NC in Rev A"
+        third_rows.append({"pin": pin, "cm3_signal": a["signal"], "cm3_kind": a["kind"],
+                           "cm5_signal": b["signal"], "cm5_kind": b["kind"],
+                           "classification": cls, "j3_net_or_rule": rule})
+    out["matrix/third-connector-compatibility.csv"] = csv_text(
+        ["pin", "cm3_signal", "cm3_kind", "cm5_signal", "cm5_kind", "classification", "j3_net_or_rule"], third_rows)
+    tc_counts = Counter(r["classification"] for r in third_rows)
+    T = ["# Optional Third Connector (Radxa J1 → Carrier J3)", "",
+         "Generated from `data/third-connector/radxa-cm3-j1.csv` and `radxa-cm5-j1.csv` and the "
+         "`third_connector` section of `data/carrier-contract.yaml`.", "",
+         "**J3 is optional and DNP by default.** Populate it only with a Radxa CM3 / CM5 / CM5 Lite "
+         "module that has the mating J1 connector. On modules without J1, J3 must remain unpopulated. "
+         "Only common GND pins and the common USB host pins are used; pins 94/96/98 are left "
+         "unconnected and must never see 5 V.", "",
+         "| Class | Pins | Meaning |", "|---|---|---|",
+         f"| shared GND | {tc_counts['shared_gnd']} | Bonded to carrier GND; same on both modules |",
+         f"| shared USB host | {tc_counts['shared_usb_host']} | Optional J3 USB 3.0/USB 2.0 host port |",
+         f"| never 5 V | {tc_counts['never_5v']} | CM3 USB_5V_IN, CM5 GPIO; J3 leaves unconnected |",
+         f"| both NC | {tc_counts['both_nc']} | Unconnected |",
+         f"| divergent / other | {tc_counts['divergent'] + tc_counts['same']} | Unconnected |", "",
+         "| Pin | CM3 J1 signal | CM5 J1 signal | Class | J3 net / rule |", "---:|---|---|---|---|"]
+    for r in third_rows:
+        T.append(f"| {r['pin']} | `{md_escape(r['cm3_signal'])}` | `{md_escape(r['cm5_signal'])}` | "
+                 f"{r['classification']} | {md_escape(r['j3_net_or_rule'])} |")
+    T += ["", "J3 USB port pins: 45 D+, 47 D−, 51/53 SuperSpeed TX P/N, 57/59 SuperSpeed RX P/N. "
+          "VBUS comes from `5V_SYS` through a 1.5 A current-limited switch with a manual enable jumper. "
+          "100 nF AC coupling on TX pairs, 90 Ω differential routing, ESD at the USB-A connector.", ""]
+    out["matrix/third-connector-compatibility.md"] = "\n".join(T)
+    j3_net_rows = []
+    for pin in range(1, 101):
+        if pin in gnd_pins:
+            net, status = "GND", "J3 GND (if J3 fitted)"
+        elif pin in usb_net:
+            net, status = usb_net[pin], "optional J3 USB3-A port (J3 + USB port fitted)"
+        elif pin in never_5v:
+            net, status = "NC_NEVER_5V", "never connect; no 5 V"
+        else:
+            net, status = "NC", "not connected"
+        j3_net_rows.append({"pin": pin, "carrier_net": net, "status": status})
+    out["hardware/netlist/third-connector-netlist.csv"] = csv_text(
+        ["pin", "carrier_net", "status"], j3_net_rows)
+
     # ---- interface netlist (schematic source of truth) --------------------
     net_rows = [{"pin": p["pin"], "connector": p["connector"], "carrier_net": p["carrier_net"],
                  "carrier_block": p["block"], "population": p["population"]} for p in pins]
@@ -407,8 +469,10 @@ def generate(model) -> dict[str, str]:
           "- `matrix/pin-compatibility-long.csv` — one row per pin-module (best for filtering/pivoting).",
           "- `matrix/pin-compatibility.json` — full data incl. alternate functions, boot notes and contract metadata.",
           "- `matrix/conflicts.csv` and `matrix/modules.csv` — conflict register and module catalog as flat tables.",
+          "- `matrix/third-connector-compatibility.md` / `.csv` — optional Radxa J1 → carrier J3 comparison (100 pins).",
           "- `data/pinout/<module>.csv` — editable source of truth for each module (do not edit generated matrix files).",
           "- `hardware/netlist/interface-netlist.csv` — derived carrier pin → net list for schematic capture.",
+          "- `hardware/netlist/third-connector-netlist.csv` — J3 pin → net list (GND, optional USB host, never-5-V, NC).",
           "", "> Blank `boot_function` / `reset_state` means no boot-strap behavior was documented in the reviewed "
           "vendor source for that pin; it is not proof that no strap exists. Electrical `voltage_v` and `direction` "
           "are transcribed where the vendor states them and otherwise derived from the pin's interface class; "
@@ -436,7 +500,7 @@ def generate(model) -> dict[str, str]:
 
     # ---- browser explorer -------------------------------------------------
     import build_explorer
-    out["docs/index.html"] = build_explorer.generate(model)
+    out["docs/matrix.html"] = build_explorer.generate(model)
     import render_block_diagram
     out["docs/images/carrier-block-diagram.svg"] = render_block_diagram.generate()
     import generate_interface_schematic

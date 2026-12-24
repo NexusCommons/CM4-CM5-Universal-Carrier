@@ -1,10 +1,10 @@
-module_id,module,soc,npu,rail_profile,eth0,hdmi0,usb2_host,usb2_device,usb3_host,sd,nvme,eth_leds,debug_uart,aux_i2c,boot_recovery,eeprom_wp,hdmi1,dsi,csi,edp,gpio_header,fan,usb_pd,analog_audio
-raspberry-pi-cm4,Pi CM4,BCM2711,—,5v0,yes,yes,yes,optional,no,lite_only,yes,optional,optional,optional,optional,optional,no,no,no,no,no,no,no,no
-raspberry-pi-cm5,Pi CM5,BCM2712,—,5v0,yes,yes,yes,optional,optional,lite_only,yes,optional,optional,optional,optional,optional,no,no,no,no,no,no,no,no
-radxa-cm5,Radxa CM5,RK3588S2,6 TOPS (INT8),4v0,yes,yes,yes,optional,no,no,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no
-radxa-cm5-lite,Radxa CM5 Lite,RK3582,5 TOPS (INT8),4v0,yes,yes,yes,optional,no,no,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no
-radxa-cm3,Radxa CM3,RK3566,0.8 TOPS (vendor also lists 1 TOPS for some variants),5v0,yes,yes,yes,optional,no,yes,verify,optional,optional,optional,no,optional,no,no,no,no,no,no,no,no
-armsom-cm5,ArmSoM CM5,RK3576,6 TOPS (INT8),4v0,yes,yes,yes,optional,no,yes,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no
-libre-alta,Libre Alta,Amlogic A311D,5 TOPS,5v0,yes,yes,yes,optional,no,yes,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no
-libre-solitude,Libre Solitude,Amlogic S905D3,1.2 TOPS,5v0,yes,yes,yes,optional,no,yes,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no
-pine64-soquartz,SOQuartz,RK3566,0.8 TOPS,5v0,yes,yes,yes,optional,no,yes,yes,optional,optional,optional,no,no,no,no,no,no,no,no,no,no
+module_id,module,soc,npu,rail_profile,eth0,hdmi0,usb2_host,usb2_device,usb3_host,sd,nvme,eth_leds,debug_uart,aux_i2c,boot_recovery,eeprom_wp,hdmi1,dsi,csi,edp,gpio_header,fan,usb_pd,analog_audio,j3_usb3_host
+raspberry-pi-cm4,Pi CM4,BCM2711,—,5v0,yes,yes,yes,optional,no,lite_only,yes,optional,optional,optional,optional,optional,no,no,no,no,no,no,no,no,no
+raspberry-pi-cm5,Pi CM5,BCM2712,—,5v0,yes,yes,yes,optional,optional,lite_only,yes,optional,optional,optional,optional,optional,no,no,no,no,no,no,no,no,no
+radxa-cm5,Radxa CM5,RK3588S2,6 TOPS (INT8),4v0,yes,yes,yes,optional,optional,no,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no,optional
+radxa-cm5-lite,Radxa CM5 Lite,RK3582,5 TOPS (INT8),4v0,yes,yes,yes,optional,optional,no,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no,optional
+radxa-cm3,Radxa CM3,RK3566,0.8 TOPS (vendor also lists 1 TOPS for some variants),5v0,yes,yes,yes,optional,optional,yes,verify,optional,optional,optional,no,optional,no,no,no,no,no,no,no,no,optional
+armsom-cm5,ArmSoM CM5,RK3576,6 TOPS (INT8),4v0,yes,yes,yes,optional,no,yes,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no,no
+libre-alta,Libre Alta,Amlogic A311D,5 TOPS,5v0,yes,yes,yes,optional,no,yes,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no,no
+libre-solitude,Libre Solitude,Amlogic S905D3,1.2 TOPS,5v0,yes,yes,yes,optional,no,yes,verify,optional,optional,optional,no,no,no,no,no,no,no,no,no,no,no
+pine64-soquartz,SOQuartz,RK3566,0.8 TOPS,5v0,yes,yes,yes,optional,no,yes,yes,optional,optional,optional,no,no,no,no,no,no,no,no,no,no,no

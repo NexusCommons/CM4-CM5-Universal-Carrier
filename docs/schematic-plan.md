@@ -25,7 +25,7 @@ The generator guarantees that the carrier socket nets cannot silently drift from
 - Power pins 77/79/81/83/85/87 → `VSYS_CM`, with 22 µF + 100 nF per pin at the socket.
 - Pins 84/86 → `CM_3V3`; 88/90 → `CM_1V8`; pin 78 → `CM_VREF` from the `VREF_SEL` pads.
 - Pin 99 → `CM_PWR_KEY_N` with open-drain NFET to GND and an ESD/gate clamp.
-- Third-connector keepout is **not** a schematic symbol; it is a mechanical rule and a PCB keepout.
+- Optional third socket J3 is **not** part of the 200-pin interface sheet; it is specified on Sheet 10. Its footprint/keepout is also a mechanical rule.
 - Add test points for `VSYS_CM`, `CM_3V3`, `CM_1V8`, `GND`, `CM_PWR_KEY_N` and `SYS_PG`.
 
 **ERC note:** a custom module-socket symbol should mark power pins as power-input/power-output appropriately, but the only power source on `VSYS_CM` is the carrier buck. `CM_3V3` and `CM_1V8` are power outputs from the module and power inputs to the sense/reference network; use PWR_FLAG where needed, or mark them passive with a note, rather than fighting ERC.
@@ -113,12 +113,21 @@ Silkscreen must include a compact module table and a warning triangle on `JP1` a
 - VBUS: `5V_SYS` → 1.5 A switch → USB3-A VBUS; enable = `USB3_CM5_VBUS_EN` from pin 111 AND `CM_3V3_VALID`. 120 µF bulk.
 - All 0 Ω links to module pins DNP by default. On other modules those pins are CSI/audio, so unpopulated pads must not leave long stubs; place the 0 Ω links right at the socket pins.
 
+### Sheet 10 — Optional J3 third socket + USB 3.0 host (DNP, Radxa only)
+
+- 100-pin receptacle symbol `J3` (DNP by default), mapped from `hardware/netlist/third-connector-netlist.csv` and the `third_connector` section of `data/carrier-contract.yaml`. Fit only with a Radxa CM3 / CM5 / CM5 Lite that has the mating J1.
+- 25 common GND pins → `GND`. Optional USB 3.0 Type-A port on J1 pins 45/47 (USB 2.0 D+/D−), 51/53 (SuperSpeed TX P/N), 57/59 (SuperSpeed RX P/N). ESD array, 90 Ω differential pairs, 0.1 µF AC coupling on TX pairs, 120 µF VBUS bulk.
+- J3 pins 94/96/98: explicit no-connect with a “NEVER 5 V” note. They are `USB_5V_IN` on Radxa CM3 and GPIO on Radxa CM5. No carrier net, pull-up or test point may touch them.
+- All other J3 pins are NC, including battery pins 78/80/82/84/86/88, pin 92 (`VCC_3V3_S3`) and second USB2 host pins 63/65. J1 pin 74 (SD detect) is not routed, so microSD boot remains unsupported on Radxa CM5.
+- VBUS: `5V_SYS` → 1.5 A current-limited switch → USB3-A VBUS; enable = manual `J3_USB_VBUS` jumper AND `CM_3V3_VALID`. Add a note that the port exists only when J3 and the USB3-A connector are fitted.
+- Keep all J3 0 Ω links and the USB3-A connector DNP by default. On non-Radxa modules J3 must stay unpopulated; the footprint is a mechanical keepout instead.
+
 ## 3. BOM and part selection direction (not a final BOM)
 
 - Use jellybean, multi-source parts for the power tree and passives; exact inductor/capacitor/switch part numbers to be chosen after current and thermal verification.
 - Connector: candidate Amphenol `10164227-1004A1RLF` (4.0 mm stack) from CM5 forward guidance; verify land pattern and mating height with the vendor drawing. Module-side connectors on Radxa/ArmSoM/SOQuartz are to be verified against the same footprint.
 - ESD arrays: low-capacitance parts for HDMI/USB3; standard USB2/SD/Ethernet parts elsewhere. Every external connector gets ESD.
-- Do not place tall components under the module; maximum 2.0 mm under the 2.5 mm clearance (keep 0.5 mm margin), nothing under the third-connector keepout.
+- Do not place tall components under the module; maximum 2.0 mm under the 2.5 mm clearance (keep 0.5 mm margin). The optional J3 socket is the only tall part at its site, fitted only with a Radxa module that has J1; otherwise the site stays a keepout.
 
 ## 4. ERC / review checklist
 
@@ -130,11 +139,13 @@ Silkscreen must include a compact module table and a warning triangle on `JP1` a
 - [ ] Pin 76 selector has no path that connects VBAT and SD_DET simultaneously.
 - [ ] USB2 host and device footprints are mutually exclusive; VBUS switch cannot be enabled before `CM_3V3_VALID`.
 - [ ] DNP USB3 block’s 0 Ω links open; no long stubs.
+- [ ] J3 is DNP by default; its 25 GND and six USB host pins are the only connected J3 pins; J3 94/96/98 are no-connect with no 5 V.
+- [ ] J3 USB3-A VBUS switch is gated by `CM_3V3_VALID` and a manual enable; connector and 0 Ω links DNP by default.
 - [ ] M.2 power switch enable does not depend on pin 106; pin 104/106 not connected to M.2.
 - [ ] Every external connector has ESD and, where needed, a fuse/current-limited switch.
 - [ ] ERC 0 errors; warnings reviewed and accepted in writing.
-- [ ] Cross-reference: every baseline feature in contract has a sheet; every block in contract has a net on the interface sheet.
+- [ ] Cross-reference: every baseline feature in contract has a sheet; every block in contract (including optional J3) has a net on the interface or J3 netlist.
 
 ## 5. Not yet done
 
-No feature sheets, footprints, BOM, stackup, layout, or ERC report exist yet. The interface sheet seed is the only KiCad artefact. The next engineering step after bench verification gates G0/G1 is schematic capture of sheets 02–09.
+No feature sheets, footprints, BOM, stackup or layout exist yet. The interface sheet seed is the only KiCad artefact. The next engineering step after bench verification gates G0/G1 is schematic capture of sheets 02–10, including the optional J3 third-socket sheet.

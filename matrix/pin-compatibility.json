@@ -193,7 +193,7 @@
    "connector_designators": {
     "A": "U13-A pins 1-100",
     "B": "U13-B pins 101-200",
-    "extra": "J1 pins 1-100 (not populated on carrier)"
+    "extra": "J1 pins 1-100 (optional carrier J3, DNP)"
    },
    "third_connector": true,
    "power": {
@@ -236,15 +236,15 @@
    "storage": "On-module eMMC; microSD via SDMMC0 on pins 57/61-63/67/69 (power enable pin 75). SDMMC_DET_L is on the third connector J1 pin 74, not on the dual 200-pin interface. Optional NVMe via PCIe 2.0 x1.",
    "display": "HDMI0 on pins 151/153/170-190/199/200; MIPI DSI on the dual interface; MIPI DSI/UFC and other I/O on third connector.",
    "ethernet": "On-module GbE PHY with PHY1_MDI pairs on pins 3-12.",
-   "usb": "USB 2.0 OTG (pins 101, 103, 105); USB 3 / Type-C and DisplayPort alternate mode are on third connector J1, not on the dual interface.",
+   "usb": "USB 2.0 OTG (pins 101, 103, 105); USB 3 / Type-C and DisplayPort alternate mode are on J1; one USB 3.0 Type-A host port is available through the optional J3 socket on J1 pins 45/47/51/53/57/59.",
    "pcie": "PCIe 2.0 x1 on pins 102, 109, 110, 112, 116, 118, 122, 124.",
-   "config_note": "Third connector J1 carries extra I/O. It is not populated on the carrier and needs a mechanical keepout. Never put 5 V on J1 pins 94/96/98.",
+   "config_note": "Third connector J1 maps to optional carrier J3 (DNP by default, Radxa only). J3 uses only common GND and USB host pins 45/47/51/53/57/59; pins 94/96/98 stay unconnected and must never see 5 V; all other J3 pins are NC. J1-74 SD detect is not routed.",
    "caveats": [
-    "CRITICAL: Radxa CM3 IO/older designs feed 5 V to third-connector pins 94/96/98; those pins are GPIO on Radxa CM5 and Radxa states the module will be damaged.",
+    "CRITICAL: Radxa CM3 IO/older designs feed 5 V to J1 pins 94/96/98; those pins are GPIO on Radxa CM5 and Radxa states the module will be damaged. Optional J3 leaves them unconnected.",
     "Pin 20 is HP_INT, not EEPROM_nWP.",
     "Pin 73 is VCCIO_FLASH, not SD_VDD_OVERRIDE.",
     "Pin 106 is 5V_HDMI when VCC_SYSIN is below 5 V.",
-    "SDMMC_DET_L requires a pull-down by default for microSD boot (third connector J1 pin 74); third connector J1 pin 90 (RTC_32K_SOC) is already in use."
+    "SDMMC_DET_L (J1 pin 74) is not routed on J3, so microSD boot is not supported in Rev A; J1 pin 90 (RTC_32K_SOC) is already in use."
    ],
    "sources": [
     "radxa-cm5-pinout",
@@ -274,7 +274,7 @@
    "connector_designators": {
     "A": "U13-A pins 1-100",
     "B": "U13-B pins 101-200",
-    "extra": "J1 pins 1-100 (not populated on carrier)"
+    "extra": "J1 pins 1-100 (optional carrier J3, DNP)"
    },
    "third_connector": true,
    "power": {
@@ -317,12 +317,12 @@
    "storage": "Same as Radxa CM5: onboard eMMC SKUs, microSD via dual-interface SDMMC0, optional NVMe via PCIe 2.0 x1.",
    "display": "Same as Radxa CM5.",
    "ethernet": "On-module GbE PHY; same MDI pins.",
-   "usb": "Same as Radxa CM5 (USB 2.0 OTG on dual interface; USB 3 on third connector J1).",
+   "usb": "Same as Radxa CM5: USB 2.0 OTG on pins 101/103/105; one optional USB 3.0 host port through J3 on J1 pins 45/47/51/53/57/59.",
    "pcie": "Same as Radxa CM5.",
-   "config_note": "The user-supplied comparison table listed no NPU for CM5 Lite; Radxa's product brief and launch material state RK3582 with a 5 TOPS NPU and no GPU. Pinout is taken as identical to Radxa CM5; verify against the physical Lite SKU.",
+   "config_note": "RK3582 with a 5 TOPS NPU and no GPU. Pinout is taken as identical to Radxa CM5 V2.21; verify against the physical Lite SKU. Optional J3 and pin 106 rules are the same as Radxa CM5.",
    "caveats": [
     "Shares every Radxa CM5 pinout conflict; see radxa-cm5.",
-    "No GPU; NPU rating differs from the user-supplied table (vendor states 5 TOPS)."
+    "No GPU; vendor lists a 5 TOPS NPU."
    ],
    "sources": [
     "radxa-cm5-product-brief",
@@ -350,7 +350,7 @@
    "connector_designators": {
     "A": "J69 pins 1-100",
     "B": "J68 pins 101-200",
-    "extra": "J1 pins 1-100 (not populated on carrier)"
+    "extra": "J1 pins 1-100 (optional carrier J3, DNP)"
    },
    "third_connector": true,
    "power": {
@@ -392,13 +392,13 @@
    "storage": "On-module eMMC; microSD via SDMMC0 pins 57/61-63/67/69; SDMMC0_DET_L on pin 76; optional NVMe via PCIe 2.0 x1.",
    "display": "HDMI0 on pins 151/153/170-190/199/200; DSI on dual interface.",
    "ethernet": "On-module GbE PHY with PHY1_MDI pairs on pins 3-12.",
-   "usb": "USB 2.0 OTG (pins 101, 103, 105); USB 3 and extra I/O on third connector J1.",
+   "usb": "USB 2.0 OTG (pins 101, 103, 105); one optional USB 3.0 host port through J3 on J1 pins 45/47/51/53/57/59; other J1 I/O not routed.",
    "pcie": "PCIe 2.0 x1 on pins 102, 109, 110, 112, 116, 118, 122, 124 (shared with SATA on third connector).",
-   "config_note": "V1.32 pinout pinned; V1.3 differs at pins 37 and 93 (ADC/boot-key functions moved to J1). Third connector J1 carries USB_5V_IN on pins 94/96/98; it is not populated on the universal carrier.",
+   "config_note": "V1.32 pinout pinned; V1.3 differs at pins 37 and 93 (ADC/boot-key functions moved to J1). Optional carrier J3 (DNP default) uses GND and USB host pins only; J1 pins 94/96/98 are USB_5V_IN on CM3 and stay unconnected on the carrier.",
    "caveats": [
     "V1.32 swaps functions between J69 pin 37/93 and J1 pin 14/26; older V1.3 modules differ.",
     "SD card detect is pin 76 on Radxa CM3 but third connector J1 pin 74 on Radxa CM5.",
-    "J1 pins 94/96/98 are USB_5V_IN; never feed 5 V to those pins on a Radxa CM5.",
+    "J1 pins 94/96/98 are USB_5V_IN; never feed 5 V to those pins on a Radxa CM5. J3 leaves them unconnected.",
     "Datasheet states +5V_INPUT range 3.8-5.2 V; use the 5.0 V profile."
    ],
    "sources": [
@@ -732,6 +732,7 @@
   },
   "module_site": {
    "sockets": 2,
+   "optional_sockets": 1,
    "socket_part_candidates": [
     "Amphenol 10164227-1004A1RLF (4.0 mm stack, 2.5 mm under-module clearance) - selected for Rev A",
     "Amphenol 10164227-1001A1RLF (1.5 mm stack, no under-module clearance)"
@@ -743,7 +744,84 @@
     40
    ],
    "mounting_holes": "4x M2.5, inset 3.5 mm from the module edge, 55 x 40 mm hole pattern where the module provides it",
-   "third_connector_keepout": "Radxa CM3 (J1) and Radxa CM5 / CM5 Lite (J1) carry a third 100-pin connector. The carrier must not fit a third socket, must not route 5 V to any third-connector pin, and must keep the projected third-connector area free of tall parts, exposed conductors and test points. Exact projected outline must be taken from the Radxa 2D/3D files during mechanical design."
+   "third_connector_keepout": "Radxa CM3 (J1) and Radxa CM5 / CM5 Lite (J1) carry a third 100-pin connector. The carrier provides an optional third socket footprint J3 under that location. Populate J3 only with a Radxa module that has J1; on all other modules J3 stays DNP and the projected footprint remains free of tall parts, exposed conductors and test points. Never route 5 V to J3 pins 94/96/98. Exact projected outline must be confirmed from the Radxa 2D/3D files."
+  },
+  "third_connector": {
+   "designator": "J3",
+   "description": "Optional third 100-pin board-to-board socket for Radxa CM3 / CM5 / CM5 Lite J1 expansion.",
+   "population": "DNP (do not populate by default)",
+   "fit_for": [
+    "radxa-cm3",
+    "radxa-cm5",
+    "radxa-cm5-lite"
+   ],
+   "must_not_fit_for": [
+    "raspberry-pi-cm4",
+    "raspberry-pi-cm5",
+    "armsom-cm5",
+    "libre-alta",
+    "libre-solitude",
+    "pine64-soquartz"
+   ],
+   "mechanical_rule": "J3 is the same 4.0 mm stack height as the two main sockets. Populate it only when the installed Radxa module has the mating third connector J1. On modules without J1 the optional socket must stay DNP and the area stays a no-tall-parts keepout. Exact position and orientation come from the Radxa CM5 V2.21 / CM3 V1.32 2D/3D files; the concept model places it under the module short edge.",
+   "common_ground_pins": [
+    1,
+    2,
+    7,
+    13,
+    19,
+    22,
+    25,
+    31,
+    32,
+    37,
+    42,
+    43,
+    48,
+    49,
+    55,
+    56,
+    61,
+    62,
+    67,
+    68,
+    72,
+    73,
+    76,
+    99,
+    100
+   ],
+   "usb_port": {
+    "name": "J3 optional USB 3.0 / USB 2.0 host",
+    "connector": "USB 3.0 Type-A",
+    "pins": {
+     "45": "J3_USB_DP",
+     "47": "J3_USB_DM",
+     "51": "J3_USB3_SSTX_P",
+     "53": "J3_USB3_SSTX_N",
+     "57": "J3_USB3_SSRX_P",
+     "59": "J3_USB3_SSRX_N"
+    },
+    "vbus": "5V_SYS through a 1.5 A current-limited switch; manual J3_USB_VBUS enable jumper, gated by CM_3V3_VALID",
+    "note": "Pins 45/47 and 51/53/57/59 are USB host data on both Radxa CM3 J1 and Radxa CM5 J1. Populate the USB3-A port only together with J3. 100 nF AC coupling on SuperSpeed TX pairs, 90 ohm differential routing, ESD at the connector."
+   },
+   "never_5v_pins": [
+    94,
+    96,
+    98
+   ],
+   "never_5v_rule": "J3 pins 94/96/98 are USB_5V_IN on Radxa CM3 and GPIO on Radxa CM5. J3 must leave them unconnected; no 5 V, pull-up or carrier net may reach them. This is the Radxa CM3 vs CM5 damage path listed as C-001.",
+   "nc_pins": "all other J3 pins, including battery pins 78/80/82/84/86/88, power output 92 and second USB2 host pins 63/65",
+   "data_files": {
+    "cm3": "data/third-connector/radxa-cm3-j1.csv",
+    "cm5": "data/third-connector/radxa-cm5-j1.csv"
+   },
+   "source_evidence": [
+    "radxa-cm5-pinout",
+    "radxa-cm3-pinout",
+    "radxa-cm5-faq",
+    "radxa-cm5-hardware-interface"
+   ]
   },
   "profiles": [
    {
@@ -1165,6 +1243,17 @@
     "caveats": [
      "Only for Raspberry Pi CM5; conflicts with CSI/audio pins on other modules.",
      "Not USB-C DisplayPort alt mode; data only."
+    ]
+   },
+   {
+    "id": "J3_USB3",
+    "name": "Optional third-socket USB 3.0 / USB 2.0 host",
+    "status": "optional",
+    "pins": [],
+    "summary": "DNP J3 third 100-pin socket plus one USB 3.0 Type-A port on common Radxa CM3/CM5 J1 pins 45/47/51/53/57/59. Populate only with a Radxa module that has J1; never put 5 V on J3 pins 94/96/98.",
+    "caveats": [
+     "Mechanical: J3 is 4.0 mm stack and must remain DNP on modules without J1.",
+     "Pins 94/96/98 are USB_5V_IN on Radxa CM3 and GPIO on Radxa CM5: leave unconnected."
     ]
    },
    {
@@ -1658,27 +1747,28 @@
   {
    "id": "C-001",
    "severity": "critical",
-   "title": "Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 feed 5 V into GPIO",
+   "title": "Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 are 5 V vs GPIO",
    "pins": [],
    "third_connector_pins": [
     94,
     96,
     98
    ],
-   "connector": "third connector J1 (not part of the 200-pin dual interface)",
+   "connector": "third connector J1 / optional carrier J3 (not part of the 200-pin dual interface)",
    "modules": [
     "radxa-cm3",
     "radxa-cm5",
     "radxa-cm5-lite"
    ],
-   "summary": "Radxa CM3 exposes USB_5V_IN on third-connector pins 94/96/98. On Radxa CM5 the same pins are GPIO. Radxa explicitly warns that putting a Radxa CM5 on a Radxa CM3 IO board (or a baseboard that feeds 5 V there) will damage the CM5.",
+   "summary": "Radxa CM3 exposes USB_5V_IN on third-connector pins 94/96/98. On Radxa CM5 the same pins are GPIO. Radxa warns that feeding 5 V to those pins on a Radxa CM5 will damage it. The carrier includes an optional third socket J3 for Radxa J1 expansion, so this rule applies whenever J3 is populated or its pads are connected.",
    "hazard": "5 V forced into Radxa CM5 GPIO pins -> module damage.",
-   "carrier_rule": "The universal carrier never fits a third socket and never generates or routes 5 V to any third-connector pin. Mechanical keepout only under J1. Do not reuse Radxa CM3 IO board power wiring.",
+   "carrier_rule": "J3 is optional and DNP by default. Populate it only with a Radxa CM3/CM5/Lite module that has J1; on all other modules J3 stays DNP and the area remains a keepout. On J3 connect only common GND pins and the common USB 2.0/USB 3.0 host pins 45/47/51/53/57/59. Leave J3 pins 94/96/98 unconnected: never route 5 V, a pull-up or any carrier net to them.",
    "sources": [
     "radxa-cm5-faq",
     "radxa-cm5-hardware-interface",
     "radxa-cm3-datasheet",
-    "radxa-cm3-pinout"
+    "radxa-cm3-pinout",
+    "radxa-cm5-pinout"
    ],
    "status": "mitigated-by-design"
   },

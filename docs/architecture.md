@@ -19,16 +19,16 @@ This document explains the Rev A carrier definition in [`data/carrier-contract.y
 |---|---|---|---|---|---|
 | Connector A | 1–100 | Top connector, pins 1–100 | U13-A | J69 | First 100-pin connector |
 | Connector B | 101–200 | Bottom connector, pins 101–200 | U13-B | J68 | Second 100-pin connector |
-| Extra | — | — | J1 (not fitted) | J1 (not fitted) | — |
+| Extra third | J1 1-100 on module → carrier J3 | — | J1 (optional J3, DNP) | J1 (optional J3, DNP) | — |
 
-The matrix always uses pin numbers **1–200** so the same `pin` key is comparable across modules. Radxa's third connector reuses pin numbers 1–100; it is **not** part of the 200-pin matrix and is never populated. See conflict C-001.
+The main matrix always uses pin numbers **1–200** so the same `pin` key is comparable across modules. Radxa's third connector reuses pin numbers 1–100; it is tracked separately in [`data/third-connector/`](../data/third-connector/) and [`matrix/third-connector-compatibility.md`](../matrix/third-connector-compatibility.md), and maps to an **optional carrier socket J3**. J3 is DNP by default and is populated only for a Radxa CM3/CM5/Lite that has J1. See conflict C-001.
 
 ## 3. Module socket
 
 - Two 100-pin board-to-board sockets on the carrier top, at the standard CM4/CM5 positions.
 - **4.0 mm stack** (candidate Amphenol `10164227-1004A1RLF`, 2.5 mm under-module clearance) rather than the 1.5 mm option. This leaves room for low-profile decoupling and improves air flow under the module. Land pattern is not yet frozen; verify against the final vendor drawing.
 - Module-side orientation keyed by the module PCB and connector asymmetry; silkscreen must show pin 1 and a "module top" outline.
-- Third-connector keepout: no socket, no 5 V, no tall components, no exposed copper/test points under the Radxa J1 footprint. Exact outline comes from Radxa 2D/3D files during mechanical design.
+- Optional third socket J3: 100-pin footprint under the Radxa J1, **DNP by default**, 4.0 mm stack like the main sockets. Fit it only when the installed Radxa module has J1. Used pins are the 25 common GND pins and the common USB host pins 45/47/51/53/57/59 (one optional USB 3.0 Type-A port). J3 pins 94/96/98 are never connected and must never see 5 V. All other J3 pins are NC. On non-Radxa modules J3 stays DNP and the site remains a keepout with no tall parts or exposed copper. Exact outline comes from Radxa 2D/3D files during mechanical design.
 
 ## 4. Rev A functional baseline
 
@@ -42,6 +42,7 @@ The matrix always uses pin numbers **1–200** so the same `pin` key is comparab
 | Module power | Dedicated 4 A / 6 A peak buck, 4.0 V or 5.0 V selectable | 77, 79, 81, 83, 85, 87 | 50 GND pins |
 | Module reference outputs | Reference / sense only | 78, 84, 86, 88, 90 | No carrier load on CM_3V3 / CM_1V8 |
 | Power key | Open-drain NFET / pushbutton to GND | 99 | No external pull-up |
+| Optional J3 third socket | DNP 100-pin socket + USB 3.0 Type-A port | J1 45/47/51/53/57/59 + common GND | Radxa CM3/CM5/Lite only; 94/96/98 never 5 V |
 
 Pins 84/86 (`CM_3V3`) and 88/90 (`CM_1V8`) are module outputs. Their current limits are 600 mA total on Pi, 200 mA on Radxa CM3 and unspecified in the reviewed pinouts for some others. The carrier therefore treats `CM_3V3` as a **sense/reference** signal: a high-impedance comparator/AND checks it before enabling M.2 3.3 V, microSD VDD, USB VBUS and DDC pull-ups. It is never used to power the carrier.
 
@@ -70,15 +71,15 @@ Pins 84/86 (`CM_3V3`) and 88/90 (`CM_1V8`) are module outputs. Their current lim
 | USB-C PD / 5 V 5 A | Only Pi CM5 exposes CC1/CC2; pins 94/96 are analog/ADC/NC elsewhere | Dedicated CM5-only input path, not a universal one |
 | Analog / I2S audio | Pin functions vary; no common analog ground reference | Profile-specific codec/header, or USB audio |
 | Fan tachometer / PWM | Pin 16/19 functions vary; only CM5 has a tachometer | Carrier-controlled fan with temperature sensor or profile-specific driver |
-| SATA / third-connector I/O | Not on the dual 200-pin interface | Separate Radxa-only carrier or optional mezzanine |
-| USB 3.0 baseline | No common pin group; Pi CM5 uses 128–142, ArmSoM uses 104/106/146–160, Radxa has USB 3 on J1 | Optional CM5-only DNP assembly in Rev A; future module-specific blocks |
+| SATA / other third-connector I/O | Not on the dual 200-pin interface; J3 only carries GND and one USB host port | Module-specific mezzanine or future J3 options |
+| USB 3.0 baseline | No common pin group: Pi CM5 uses 128–142, ArmSoM uses 104/106/146–160, Radxa uses J3 pins 51/53/57/59 | Optional CM5-only DNP assembly and optional J3 USB 3.0 host for Radxa CM3/CM5/Lite |
 | MIPI CSI baseline | Lanes 115–129 are a common 2-lane mapping, but camera power/control/I2C are not | Rev B candidate with standardized 3.3 V camera power and software model |
 
 ## 7. Matrix → schematic → layout flow
 
 1. **Source data** (`data/pinout/*.csv`) is validated (200 rows, sources, kinds).
 2. **Contract** (`data/carrier-contract.yaml`) assigns every pin to a block or leaves it DNC; `net_map` names each net.
-3. **`tools/build_matrix.py`** emits the matrix artefacts, the 200-pin interface netlist, the browser explorer and this repo's validation report.
+3. **`tools/build_matrix.py`** emits the matrix artefacts, the optional third-connector comparison, the 200-pin interface netlist, the J3 netlist, the browser explorer, the concept schematic seed and the validation report.
 4. **KiCad interface sheet** (`hardware/CM4-CM5-Universal-Carrier/`) is generated from the same contract; feature sheets are captured from `docs/schematic-plan.md`.
 5. **ERC/DRC and peer review** gate layout. No layout starts until the verification-plan power checks (G0/G1) close for the modules claimed as supported.
 6. **Bring-up** records pass/fail per module in the verification plan; the matrix status moves from `candidate` to `supported` only after bench evidence.

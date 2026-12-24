@@ -1,0 +1,417 @@
+{
+  "schema": "fortney.hardware-viewer/v1",
+  "page": {
+    "title": "CM4 / CM5 Universal Carrier · 3D Concept | FortneyMFG",
+    "eyebrow": [
+      "Open hardware",
+      "Rev A mechanical concept",
+      "CERN-OHL-S-2.0"
+    ],
+    "kicker": "CM4 / CM5 CARRIER",
+    "heading_html": "Universal <span>Carrier</span>",
+    "lead_html": "Mechanical concept of the Rev A carrier: a <strong>110 &times; 90 mm</strong> board with two 100-pin module sockets, an optional third 100-pin socket <strong>J3</strong>, and overlays for all nine compute modules. Toggle a module or use <strong>Solo</strong>; drag the lift slider to separate the module from the carrier.",
+    "specs": [
+      {
+        "label": "Module site",
+        "value": "55 &times; 40 mm"
+      },
+      {
+        "label": "Stack",
+        "value": "4.0 mm"
+      },
+      {
+        "label": "Third socket",
+        "value": "J3 optional DNP"
+      }
+    ],
+    "hints": [
+      "Drag to orbit",
+      "Scroll to zoom",
+      "Solo a module",
+      "Lift slider"
+    ],
+    "mark_html": "FortneyMFG <span class=\"sep\">/</span> Open hardware",
+    "note_html": "Mechanical concept only: the PCB is not routed and connector positions for J3/antenna keepout are planning estimates to be confirmed from vendor 2D/3D files. Cyan = 55 &times; 40 mm module outline; amber = candidate antenna keepout; red = optional J3 third-connector site. <strong>J3 is DNP by default</strong>: fit it only with a Radxa CM3 / CM5 / CM5 Lite that has J1. Never route 5 V to J3 pins 94/96/98 (USB_5V_IN on CM3, GPIO on CM5). The optional J3 USB 3.0 port uses J1 pins 45/47/51/53/57/59.",
+    "count_noun": "layers visible",
+    "stage_badge": "Rev A mechanical concept"
+  },
+  "groups": [
+    {
+      "id": "carrier",
+      "title": "Carrier",
+      "kind": "carrier",
+      "items": [
+        {
+          "id": "carrier",
+          "label": "Rev A carrier — mechanical concept",
+          "tag": "concept PCB",
+          "tag_style": "navy",
+          "meta": [
+            "110 &times; 90 mm planning envelope &middot; 1.6 mm PCB &middot; 4&times; M3 corner holes &middot; 55 &times; 40 mm module site",
+            "HDMI 0, Gigabit Ethernet MagJack, USB 2.0 host, 12 V input, microSD, M.2 2280 NVMe, power tree, CR2032 holder, VSEL switch and profile headers"
+          ],
+          "glb": "models/carrier.glb",
+          "default": true,
+          "solo_anchor": true
+        }
+      ]
+    },
+    {
+      "id": "keepouts",
+      "title": "Keepouts and outlines",
+      "badge": "planning",
+      "items": [
+        {
+          "id": "keepout_module_outline",
+          "label": "Module outline 55 × 40 mm",
+          "tag": "outline",
+          "tag_style": "silver",
+          "meta": [
+            "Cyan frame on the carrier top &middot; 4&times; M2.5 mounting-hole marks",
+            "Soft outline: the actual module PCB sits 4.0 mm above the carrier top"
+          ],
+          "glb": "models/keepout-module-outline.glb",
+          "default": true
+        },
+        {
+          "id": "keepout_antenna",
+          "label": "Antenna keepout (candidate)",
+          "tag": "keepout",
+          "tag_style": "silver",
+          "meta": [
+            "Amber hatch at the module left short end &middot; 12 &times; 40 mm candidate zone",
+            "Module antenna locations differ; confirm the union keepout from vendor 3D files before layout"
+          ],
+          "glb": "models/keepout-antenna.glb",
+          "default": true
+        },
+        {
+          "id": "keepout_j3_site",
+          "label": "J3 third-connector site",
+          "tag": "keepout",
+          "tag_style": "silver",
+          "meta": [
+            "Red marker under the Radxa J1 location at the module right short end",
+            "DNP for non-Radxa modules: no tall parts or exposed copper in this footprint"
+          ],
+          "glb": "models/keepout-j3-site.glb",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "title": "Optional third connector",
+      "badge": "DNP",
+      "items": [
+        {
+          "id": "j3_optional",
+          "label": "J3 third 100-pin socket + USB 3.0 port",
+          "tag": "optional DNP",
+          "tag_style": "silver",
+          "meta": [
+            "Radxa CM3 / CM5 / CM5 Lite only &middot; 4.0 mm stack &middot; leave unpopulated for all other modules",
+            "USB 3.0 Type-A on common J1 USB host pins 45/47/51/53/57/59 &middot; J3 pins 94/96/98 stay unconnected and must never see 5 V"
+          ],
+          "glb": "models/j3-optional.glb",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "title": "Module overlays",
+      "badge": "solo one",
+      "items": [
+        {
+          "id": "pi_cm4",
+          "label": "Raspberry Pi CM4",
+          "tag": "BCM2711",
+          "tag_style": "navy",
+          "meta": [
+            "55 &times; 40 mm &middot; 2&times; 100-pin &middot; 5.0 V rail profile &middot; no third connector",
+            "No USB 3 / NPU &middot; HDMI 1 and both DSI ports are not wired on Rev A"
+          ],
+          "glb": "models/module-raspberry-pi-cm4.glb",
+          "default": false,
+          "explode": 1
+        },
+        {
+          "id": "pi_cm5",
+          "label": "Raspberry Pi CM5",
+          "tag": "BCM2712",
+          "tag_style": "navy",
+          "meta": [
+            "55 &times; 40 mm &middot; 2&times; 100-pin &middot; 5.0 V rail profile &middot; no third connector",
+            "Optional DNP USB 3.0 port on pins 128–142 &middot; pin 76 is VBAT (SD_DET_VBAT = VBAT)"
+          ],
+          "glb": "models/module-raspberry-pi-cm5.glb",
+          "default": false,
+          "explode": 1
+        },
+        {
+          "id": "radxa_cm5",
+          "label": "Radxa CM5",
+          "tag": "RK3588S2",
+          "tag_style": "navy",
+          "meta": [
+            "55 &times; 40 mm &middot; 3&times; 100-pin (J1 shown) &middot; 4.0 V rail profile &middot; 6 TOPS NPU",
+            "RADXA_5V_HDMI fitted &middot; J3 + USB 3.0 port optional &middot; no microSD boot without J1-74 detect"
+          ],
+          "glb": "models/module-radxa-cm5.glb",
+          "default": false,
+          "explode": 1
+        },
+        {
+          "id": "radxa_cm5_lite",
+          "label": "Radxa CM5 Lite",
+          "tag": "RK3582",
+          "tag_style": "silver",
+          "meta": [
+            "55 &times; 40 mm &middot; 3&times; 100-pin (J1 shown) &middot; 4.0 V rail profile &middot; 5 TOPS NPU, no GPU",
+            "Shares Radxa CM5 V2.21 pin map &middot; same J3 / pin 106 rules"
+          ],
+          "glb": "models/module-radxa-cm5-lite.glb",
+          "default": false,
+          "explode": 1
+        },
+        {
+          "id": "radxa_cm3",
+          "label": "Radxa CM3",
+          "tag": "RK3566",
+          "tag_style": "silver",
+          "meta": [
+            "55 &times; 40 mm &middot; 3&times; 100-pin (J1 shown) &middot; 5.0 V rail profile &middot; 0.8 TOPS NPU",
+            "J3 optional &middot; J3 pins 94/96/98 are USB_5V_IN on CM3 but stay unconnected on the carrier"
+          ],
+          "glb": "models/module-radxa-cm3.glb",
+          "default": false,
+          "explode": 1
+        },
+        {
+          "id": "armsom_cm5",
+          "label": "ArmSoM CM5",
+          "tag": "RK3576",
+          "tag_style": "silver",
+          "meta": [
+            "55 &times; 40 mm &middot; 2&times; 100-pin &middot; 4.0 V rail profile &middot; 6 TOPS NPU",
+            "RADXA_5V_HDMI must stay open &middot; pin 78 is NC &middot; pin 76 is SD detect"
+          ],
+          "glb": "models/module-armsom-cm5.glb",
+          "default": false,
+          "explode": 1
+        },
+        {
+          "id": "libre_alta",
+          "label": "Libre Computer Alta",
+          "tag": "A311D",
+          "tag_style": "silver",
+          "meta": [
+            "CM4 form factor &middot; 2&times; 100-pin &middot; 5.0 V rail profile &middot; 5 TOPS NPU",
+            "Pin 167 is GPIOX_9, not GND &middot; no wireless &middot; second HDMI not supported"
+          ],
+          "glb": "models/module-libre-alta.glb",
+          "default": false,
+          "explode": 1
+        },
+        {
+          "id": "libre_solitude",
+          "label": "Libre Computer Solitude",
+          "tag": "S905D3",
+          "tag_style": "silver",
+          "meta": [
+            "CM4 form factor &middot; 2&times; 100-pin &middot; 5.0 V rail profile &middot; 1.2 TOPS NPU",
+            "Pin 167 is GPIOX_9, not GND &middot; no wireless &middot; 2-lane CSI"
+          ],
+          "glb": "models/module-libre-solitude.glb",
+          "default": false,
+          "explode": 1
+        },
+        {
+          "id": "soquartz",
+          "label": "Pine64 SOQuartz",
+          "tag": "RK3566",
+          "tag_style": "silver",
+          "meta": [
+            "CM4 form factor &middot; 2&times; 100-pin &middot; 5.0 V rail profile &middot; 0.8 TOPS NPU",
+            "Single HDMI; pins 143–166 carry eDP and are not wired &middot; no third connector"
+          ],
+          "glb": "models/module-pine64-soquartz.glb",
+          "default": false,
+          "explode": 1
+        }
+      ]
+    }
+  ],
+  "explode": {
+    "enabled": true,
+    "max_mm": 24,
+    "label": "Lift module"
+  },
+  "camera": {
+    "fov": 30,
+    "default_view": "iso"
+  },
+  "inspector": {
+    "carrier": {
+      "title": "Rev A carrier concept",
+      "subtitle": "110 × 90 mm planning envelope · not routed",
+      "badge": "concept",
+      "description": "Planning floorplan for the Rev A universal carrier. The actual PCB outline, stackup and positions are not frozen; J3 and antenna keepouts are planning estimates.",
+      "link": {
+        "label": "Open pin matrix explorer",
+        "url": "matrix.html"
+      }
+    },
+    "carrier_pcb": {
+      "title": "Carrier PCB",
+      "subtitle": "110 × 90 mm · 1.6 mm · top side module",
+      "badge": "concept",
+      "description": "Top-side component concept board. Dark navy solder mask, gold mounting pads, 4× M3 corner holes."
+    },
+    "module_sockets": {
+      "title": "Main module sockets",
+      "subtitle": "2× 100-pin · 4.0 mm stack · pins 1–100 / 101–200",
+      "badge": "baseline",
+      "description": "Two 100-pin mezzanine receptacles. Power is VSYS_CM on pins 77/79/81/83/85/87; pin 167 is not ground."
+    },
+    "power_input_and_regulators": {
+      "title": "Power input and regulators",
+      "subtitle": "12 V DC in · VSYS_CM 4 A/6 A · 5V_SYS 3 A · 3V3_SYS 4 A",
+      "badge": "baseline",
+      "description": "12 V barrel jack, three buck channels and bulk capacitors. VSEL selects OFF / 5V0 / 4V0 for VSYS_CM; carrier loads are switched and gated by CM_3V3."
+    },
+    "ethernet_magjack": {
+      "title": "Gigabit Ethernet",
+      "subtitle": "Pins 3–12 · RJ45 MagJack · on-module PHY",
+      "badge": "baseline",
+      "description": "Four MDI pairs go directly to a MagJack with integrated magnetics. Ethernet LEDs on pins 15/17 are DNP by default."
+    },
+    "hdmi0": {
+      "title": "HDMI 0",
+      "subtitle": "Pins 151/153/170–190/199/200 · Type-A",
+      "badge": "baseline",
+      "description": "Universal HDMI 0 with ESD, DDC level shifting and HPD conditioning. No second HDMI, DSI or eDP on Rev A."
+    },
+    "usb2_host": {
+      "title": "USB 2.0 OTG host",
+      "subtitle": "Pins 101/103/105 · USB-A · 1.5 A VBUS",
+      "badge": "baseline",
+      "description": "Host baseline with ID grounded. A DNP USB-C device footprint is mutually exclusive with this port."
+    },
+    "microsd": {
+      "title": "microSD slot",
+      "subtitle": "Pins 57/61–63/67/69/75 · 4-bit SDMMC0",
+      "badge": "baseline",
+      "description": "microSD with ESD, pull-ups and load-switch power. Pin 76 routes to SD_DET_VBAT: VBAT only for Pi CM5."
+    },
+    "m2_nvme": {
+      "title": "M.2 M-key NVMe",
+      "subtitle": "PCIe x1 · 2242/2280 · 3.3 V 3 A switch",
+      "badge": "verify PCIe controls",
+      "description": "Single-lane PCIe socket shown with a 2280 card concept. CLKREQ#/PERST# on pins 102/109 may need level shifting for Radxa CM5 and Libre."
+    },
+    "profile_headers": {
+      "title": "Profile controls",
+      "subtitle": "VSEL · jumpers · CR2032 holder · debug header",
+      "badge": "install-time",
+      "description": "VSEL 3-position switch, open jumpers JP1–JP3 (RADXA_5V_HDMI, SD_DET_VBAT, VREF_SEL), CR2032 VBAT holder, 4-pin debug header and Pi-only boot button."
+    },
+    "mounting_hardware": {
+      "title": "Carrier mounting",
+      "subtitle": "4× M3 corner holes",
+      "badge": "planning",
+      "description": "Provisional M3 carrier mounting holes; positions are not frozen."
+    },
+    "keepout_module_outline": {
+      "title": "Module outline",
+      "subtitle": "55 × 40 mm × 4.0 mm stack",
+      "badge": "soft outline",
+      "description": "Cyan frame around the module site with the four M2.5 mounting-hole positions. Module bottom is at 4.0 mm above the carrier top."
+    },
+    "keepout_antenna": {
+      "title": "Candidate antenna keepout",
+      "subtitle": "12 × 40 mm at module left end",
+      "badge": "verify per module",
+      "description": "Amber keepout for onboard antennas. Antenna locations differ; confirm a union keepout from vendor 3D files before layout."
+    },
+    "keepout_j3_site": {
+      "title": "J3 third-connector site",
+      "subtitle": "Under Radxa J1 · optional DNP socket",
+      "badge": "never 5 V on 94/96/98",
+      "description": "Red marker for the optional third 100-pin socket. Fit only with Radxa CM3/CM5/Lite; on other modules J3 stays DNP."
+    },
+    "j3_socket": {
+      "title": "Optional J3 socket",
+      "subtitle": "100-pin · DNP default · Radxa J1",
+      "badge": "optional",
+      "description": "Third 100-pin socket under Radxa J1. Only common GND pins and USB host pins 45/47/51/53/57/59 are used. Pins 94/96/98 stay unconnected and must never see 5 V."
+    },
+    "j3_usb3_port": {
+      "title": "Optional J3 USB 3.0 port",
+      "subtitle": "J1 pins 45/47/51/53/57/59 · USB-A",
+      "badge": "optional",
+      "description": "USB 3.0 / USB 2.0 host port available when J3 is fitted on Radxa CM3/CM5/Lite. VBUS uses a 1.5 A switch from 5V_SYS with a manual enable jumper."
+    },
+    "module_raspberry-pi-cm4": {
+      "title": "Raspberry Pi CM4",
+      "subtitle": "BCM2711 · 4× A72 · no NPU",
+      "badge": "5.0 V profile",
+      "description": "2× 100-pin, no third connector. microSD only on CM4 Lite; pins 94/96 are analog DAC; pin 76 reserved."
+    },
+    "module_raspberry-pi-cm5": {
+      "title": "Raspberry Pi CM5",
+      "subtitle": "BCM2712 · 4× A76 · no NPU",
+      "badge": "5.0 V profile",
+      "description": "2× 100-pin, no third connector. Pin 76 is RTC VBAT; pins 94/96 are USB-C CC1/CC2; USB3 port 0 on 128–142 is an optional DNP block."
+    },
+    "module_radxa-cm5": {
+      "title": "Radxa CM5",
+      "subtitle": "RK3588S2 · 4× A76 + 4× A55 · 6 TOPS",
+      "badge": "4.0 V profile",
+      "description": "Three 100-pin connectors (J1 shown on the right short edge). RADXA_5V_HDMI fitted; J3 optional; never put 5 V on J3 94/96/98."
+    },
+    "module_radxa-cm5-lite": {
+      "title": "Radxa CM5 Lite",
+      "subtitle": "RK3582 · 2× A76 + 4× A55 · 5 TOPS, no GPU",
+      "badge": "4.0 V profile",
+      "description": "Shares the Radxa CM5 carrier pinout and third connector J1; same J3 and pin-106 rules."
+    },
+    "module_radxa-cm3": {
+      "title": "Radxa CM3",
+      "subtitle": "RK3566 · 4× A55 · 0.8 TOPS",
+      "badge": "5.0 V profile",
+      "description": "Three 100-pin connectors (J1 shown). J3 optional; J3 pins 94/96/98 are USB_5V_IN on CM3 and are left unconnected."
+    },
+    "module_armsom-cm5": {
+      "title": "ArmSoM CM5",
+      "subtitle": "RK3576 · 4× A72 + 4× A53 · 6 TOPS",
+      "badge": "4.0 V profile",
+      "description": "2× 100-pin, no third connector. Pin 78 NC; pin 76 SD detect; RADXA_5V_HDMI must stay open."
+    },
+    "module_libre-alta": {
+      "title": "Libre Computer Alta",
+      "subtitle": "Amlogic A311D · 4× A73 + 2× A53 · 5 TOPS",
+      "badge": "5.0 V profile",
+      "description": "2× 100-pin, no third connector, no wireless. Pin 167 is GPIOX_9, not GND; pin 76 is SD_DET; no VBAT."
+    },
+    "module_libre-solitude": {
+      "title": "Libre Computer Solitude",
+      "subtitle": "Amlogic S905D3 · 4× A55 · 1.2 TOPS",
+      "badge": "5.0 V profile",
+      "description": "2× 100-pin, no third connector, no wireless. Pin 167 is GPIOX_9, not GND; pin 76 is SD_DET."
+    },
+    "module_pine64-soquartz": {
+      "title": "Pine64 SOQuartz",
+      "subtitle": "RK3566 · 4× A55 · 0.8 TOPS",
+      "badge": "5.0 V profile",
+      "description": "2× 100-pin, no third connector. Single HDMI; pins 143–166 carry eDP and are not used; pin 76 reserved."
+    }
+  },
+  "build": {
+    "outputs": [
+      "docs/index.html",
+      "exports/carrier-viewer.html"
+    ]
+  }
+}

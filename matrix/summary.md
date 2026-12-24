@@ -42,6 +42,7 @@ Power details, caveats and sources per module are in [`../data/modules.yaml`](..
 | microSD (4-bit SDMMC0) | baseline | 57, 61, 62, 63, 67, 69, 75, 76 | Universal SDMMC0 4-bit bus -> microSD socket with ESD, pull-ups, load-switch power controlled by pin 75 and profile-selectable detect/RTC on pin 76. |
 | M.2 M-key PCIe x1 NVMe | baseline | 102, 109, 110, 112, 116, 118, 122, 124 | Universal PCIe lane and controls -> M.2 M-key socket (2242/2280), 3.3 V from carrier rail through 3 A load switch, 100 MHz refclk AC-coupled, PERST#/CLKREQ# with 0R/level-shift option. |
 | USB 3.0 host (optional, Pi CM5 only) | optional | 111, 128, 130, 134, 136, 140, 142 | DNP USB-A USB3 port on CM5 port 0; VBUS load switch enabled by pin 111 (VBUS_EN, CM5 only). |
+| Optional third-socket USB 3.0 / USB 2.0 host | optional | — | DNP J3 third 100-pin socket plus one USB 3.0 Type-A port on common Radxa CM3/CM5 J1 pins 45/47/51/53/57/59. Populate only with a Radxa module that has J1; never put 5 V on J3 pins 94/96/98. |
 | Debug UART test pads (optional) | optional | 51, 54, 55, 56 | DNP 0R links to a 4-pin 3.3 V UART header: 51/55 for Pi, Radxa CM5/CM3, Libre, SOQuartz; 54/56 for ArmSoM. No USB-UART bridge fitted. |
 | Auxiliary I2C header (optional) | optional | 80, 82 | DNP 4-pin header with DNP pull-ups; bus numbering and attached devices are module-specific (Radxa CM3 I2C0 is PMIC-attached). Not used in baseline. |
 | 2-lane MIPI CSI (deferred) | deferred | 115, 117, 121, 123, 127, 129 | Matrix shows a common 2-lane CSI lane/clock mapping on these pins, but camera power/control/I2C are not common. Deferred to Rev B; left unconnected. |
@@ -85,7 +86,7 @@ All pins not listed above are **DNC** (do not connect). See the by-pin files for
 
 | ID | Severity | Pins | Title | Hazard | Carrier rule |
 |---|---|---|---|---|---|
-| C-001 | **critical** | J1 (third connector): 94, 96, 98 | Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 feed 5 V into GPIO | 5 V forced into Radxa CM5 GPIO pins -> module damage. | The universal carrier never fits a third socket and never generates or routes 5 V to any third-connector pin. Mechanical keepout only under J1. Do not reuse Radxa CM3 IO board power wiring. |
+| C-001 | **critical** | J1 (third connector): 94, 96, 98 | Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 are 5 V vs GPIO | 5 V forced into Radxa CM5 GPIO pins -> module damage. | J3 is optional and DNP by default. Populate it only with a Radxa CM3/CM5/Lite module that has J1; on all other modules J3 stays DNP and the area remains a keepout. On J3 connect only common GND pins and the common USB 2… |
 | C-002 | **critical** | 167 | Pin 167 is GND on seven modules but GPIOX_9 on Libre Alta/Solitude | Libre GPIO shorted to ground on a standard CM4/CM5-style carrier. | Pin 167 is NOT in the carrier ground group. Leave pin 167 unconnected on the carrier; enough other ground pins (50) remain. Verify with Libre before fabricating. |
 | C-003 | **critical** | 76 | Pin 76 is Pi CM5 RTC battery VBAT, not SD card detect | Grounded card-detect switch shorts the RTC battery; coin cell on a detect pin can back-feed VIO and breaks card detect. | 3-pin selector SD_DET_VBAT: VBAT = CR2032 coin cell for Pi CM5 only; SD_DET = socket switch with pull-up for Radxa CM3 / ArmSoM / Libre; OPEN for Pi CM4, Radxa CM5/Lite and SOQuartz. Never fit both. |
 | C-005 | **critical** | 106 | Pin 106 is Radxa 5V_HDMI but PCIe power enable / USB3 lane on other modules | 5 V on a 3.3 V control output or a high-speed USB3 lane -> damage or link failure. | RADXA_5V_HDMI is a 2-pin jumper, open by default, fitted only for Radxa CM5/CM5 Lite on the 4.0 V profile. Open for every other module. Never connect pin 106 to the M.2 socket. |
@@ -147,7 +148,9 @@ Divergence is computed from kind differences across the nine modules, raised by 
 - `matrix/pin-compatibility-long.csv` — one row per pin-module (best for filtering/pivoting).
 - `matrix/pin-compatibility.json` — full data incl. alternate functions, boot notes and contract metadata.
 - `matrix/conflicts.csv` and `matrix/modules.csv` — conflict register and module catalog as flat tables.
+- `matrix/third-connector-compatibility.md` / `.csv` — optional Radxa J1 → carrier J3 comparison (100 pins).
 - `data/pinout/<module>.csv` — editable source of truth for each module (do not edit generated matrix files).
 - `hardware/netlist/interface-netlist.csv` — derived carrier pin → net list for schematic capture.
+- `hardware/netlist/third-connector-netlist.csv` — J3 pin → net list (GND, optional USB host, never-5-V, NC).
 
 > Blank `boot_function` / `reset_state` means no boot-strap behavior was documented in the reviewed vendor source for that pin; it is not proof that no strap exists. Electrical `voltage_v` and `direction` are transcribed where the vendor states them and otherwise derived from the pin's interface class; verify-signal items are tracked in `docs/verification-plan.md`.

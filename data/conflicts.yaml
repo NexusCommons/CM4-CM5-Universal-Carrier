@@ -11,21 +11,23 @@ notes: >-
 conflicts:
   - id: C-001
     severity: critical
-    title: Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 feed 5 V into GPIO
+    title: Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98 are 5 V vs GPIO
     pins: []
     third_connector_pins: [94, 96, 98]
-    connector: "third connector J1 (not part of the 200-pin dual interface)"
+    connector: "third connector J1 / optional carrier J3 (not part of the 200-pin dual interface)"
     modules: [radxa-cm3, radxa-cm5, radxa-cm5-lite]
     summary: >-
       Radxa CM3 exposes USB_5V_IN on third-connector pins 94/96/98. On Radxa CM5 the same
-      pins are GPIO. Radxa explicitly warns that putting a Radxa CM5 on a Radxa CM3 IO board
-      (or a baseboard that feeds 5 V there) will damage the CM5.
+      pins are GPIO. Radxa warns that feeding 5 V to those pins on a Radxa CM5 will damage it.
+      The carrier includes an optional third socket J3 for Radxa J1 expansion, so this rule
+      applies whenever J3 is populated or its pads are connected.
     hazard: "5 V forced into Radxa CM5 GPIO pins -> module damage."
     carrier_rule: >-
-      The universal carrier never fits a third socket and never generates or routes 5 V to any
-      third-connector pin. Mechanical keepout only under J1. Do not reuse Radxa CM3 IO board
-      power wiring.
-    sources: [radxa-cm5-faq, radxa-cm5-hardware-interface, radxa-cm3-datasheet, radxa-cm3-pinout]
+      J3 is optional and DNP by default. Populate it only with a Radxa CM3/CM5/Lite module that
+      has J1; on all other modules J3 stays DNP and the area remains a keepout. On J3 connect
+      only common GND pins and the common USB 2.0/USB 3.0 host pins 45/47/51/53/57/59. Leave
+      J3 pins 94/96/98 unconnected: never route 5 V, a pull-up or any carrier net to them.
+    sources: [radxa-cm5-faq, radxa-cm5-hardware-interface, radxa-cm3-datasheet, radxa-cm3-pinout, radxa-cm5-pinout]
     status: mitigated-by-design
 
   - id: C-002

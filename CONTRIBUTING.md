@@ -13,7 +13,7 @@ Corrections from module owners, firmware maintainers and people with hardware on
 
 ## Changing the matrix
 
-1. Edit the **source** data only: `data/pinout/<module>.csv`, `data/modules.yaml`, `data/sources.yaml`, `data/carrier-contract.yaml`, `data/conflicts.yaml`.
+1. Edit the **source** data only: `data/pinout/<module>.csv`, `data/third-connector/*.csv`, `data/modules.yaml`, `data/sources.yaml`, `data/carrier-contract.yaml`, `data/conflicts.yaml`, `software/profiles/*.json`, `tools/generate_viewer_assets.py`, `viewer.json`.
 2. Cite the vendor document and revision for every factual change. Add a new source to `data/sources.yaml` first if needed.
 3. If a pin changes its voltage, direction or boot behavior, check whether it creates or removes a conflict; update `data/conflicts.yaml` and the relevant docs (`docs/conflicts.md`, `docs/verification-plan.md`) in the same PR.
 4. If you change the carrier baseline, update `data/carrier-contract.yaml`, the affected feature description in `docs/architecture.md` / `docs/schematic-plan.md`, and the generated files.
@@ -21,6 +21,8 @@ Corrections from module owners, firmware maintainers and people with hardware on
 
    ```powershell
    python tools/build_matrix.py
+   python tools/generate_viewer_assets.py
+   python ../hardware-viewer/tools/build_viewer.py viewer.json
    python tools/build_matrix.py --check
    python -m unittest discover -s tests -v
    python software/capability.py --all
@@ -42,6 +44,8 @@ Open an issue with module id, SKU/revision, carrier profile/jumpers, test, instr
 
 ## Code style
 
-- Python 3.11+, standard library plus PyYAML; keep tools deterministic and offline.
+- Python 3.11+, PyYAML for the matrix tools; NumPy and pygltflib for the concept GLBs. Keep tools deterministic and offline.
 - Add `SPDX-License-Identifier` headers to new files (`GPL-3.0-only` for tools/software, `CERN-OHL-S-2.0` for hardware where the format permits, `CC-BY-SA-4.0` for docs).
-- Do not edit generated files under `matrix/`, `docs/index.html`, `docs/images/carrier-block-diagram.svg` or `hardware/netlist/` by hand. Edit sources and rebuild.
+- Do not edit generated files under `matrix/`, `models/`, `exports/`, `docs/index.html`, `docs/matrix.html`, `docs/images/carrier-block-diagram.svg` or `hardware/netlist/` by hand. Edit sources and rebuild.
+- Mechanical-concept GLBs must stay first-party approximations; do not commit vendor CAD or vendor 3D models.
+- J3 safety rule: never route 5 V to J3 pins 94/96/98 and never default J3 to populated; changing that rule requires maintainer review and a conflict update.

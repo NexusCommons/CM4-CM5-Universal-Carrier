@@ -1,0 +1,101 @@
+pin,carrier_net,status
+1,GND,J3 GND (if J3 fitted)
+2,GND,J3 GND (if J3 fitted)
+3,NC,not connected
+4,NC,not connected
+5,NC,not connected
+6,NC,not connected
+7,GND,J3 GND (if J3 fitted)
+8,NC,not connected
+9,NC,not connected
+10,NC,not connected
+11,NC,not connected
+12,NC,not connected
+13,GND,J3 GND (if J3 fitted)
+14,NC,not connected
+15,NC,not connected
+16,NC,not connected
+17,NC,not connected
+18,NC,not connected
+19,GND,J3 GND (if J3 fitted)
+20,NC,not connected
+21,NC,not connected
+22,GND,J3 GND (if J3 fitted)
+23,NC,not connected
+24,NC,not connected
+25,GND,J3 GND (if J3 fitted)
+26,NC,not connected
+27,NC,not connected
+28,NC,not connected
+29,NC,not connected
+30,NC,not connected
+31,GND,J3 GND (if J3 fitted)
+32,GND,J3 GND (if J3 fitted)
+33,NC,not connected
+34,NC,not connected
+35,NC,not connected
+36,NC,not connected
+37,GND,J3 GND (if J3 fitted)
+38,NC,not connected
+39,NC,not connected
+40,NC,not connected
+41,NC,not connected
+42,GND,J3 GND (if J3 fitted)
+43,GND,J3 GND (if J3 fitted)
+44,NC,not connected
+45,J3_USB_DP,optional J3 USB3-A port (J3 + USB port fitted)
+46,NC,not connected
+47,J3_USB_DM,optional J3 USB3-A port (J3 + USB port fitted)
+48,GND,J3 GND (if J3 fitted)
+49,GND,J3 GND (if J3 fitted)
+50,NC,not connected
+51,J3_USB3_SSTX_P,optional J3 USB3-A port (J3 + USB port fitted)
+52,NC,not connected
+53,J3_USB3_SSTX_N,optional J3 USB3-A port (J3 + USB port fitted)
+54,NC,not connected
+55,GND,J3 GND (if J3 fitted)
+56,GND,J3 GND (if J3 fitted)
+57,J3_USB3_SSRX_P,optional J3 USB3-A port (J3 + USB port fitted)
+58,NC,not connected
+59,J3_USB3_SSRX_N,optional J3 USB3-A port (J3 + USB port fitted)
+60,NC,not connected
+61,GND,J3 GND (if J3 fitted)
+62,GND,J3 GND (if J3 fitted)
+63,NC,not connected
+64,NC,not connected
+65,NC,not connected
+66,NC,not connected
+67,GND,J3 GND (if J3 fitted)
+68,GND,J3 GND (if J3 fitted)
+69,NC,not connected
+70,NC,not connected
+71,NC,not connected
+72,GND,J3 GND (if J3 fitted)
+73,GND,J3 GND (if J3 fitted)
+74,NC,not connected
+75,NC,not connected
+76,GND,J3 GND (if J3 fitted)
+77,NC,not connected
+78,NC,not connected
+79,NC,not connected
+80,NC,not connected
+81,NC,not connected
+82,NC,not connected
+83,NC,not connected
+84,NC,not connected
+85,NC,not connected
+86,NC,not connected
+87,NC,not connected
+88,NC,not connected
+89,NC,not connected
+90,NC,not connected
+91,NC,not connected
+92,NC,not connected
+93,NC,not connected
+94,NC_NEVER_5V,never connect; no 5 V
+95,NC,not connected
+96,NC_NEVER_5V,never connect; no 5 V
+97,NC,not connected
+98,NC_NEVER_5V,never connect; no 5 V
+99,GND,J3 GND (if J3 fitted)
+100,GND,J3 GND (if J3 fitted)

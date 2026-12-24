@@ -141,6 +141,37 @@ class MatrixDataTests(unittest.TestCase):
         self.assertIn("| 76 |", radxa_card)
         self.assertNotIn("C-001", radxa_card)
 
+    def test_optional_third_connector_j3(self):
+        cm3 = cc.load_csv(cc.DATA / "third-connector" / "radxa-cm3-j1.csv")
+        cm5 = cc.load_csv(cc.DATA / "third-connector" / "radxa-cm5-j1.csv")
+        self.assertEqual([int(r["pin"]) for r in cm3], list(range(1, 101)))
+        self.assertEqual([int(r["pin"]) for r in cm5], list(range(1, 101)))
+        # V1.32 CM3 connector 3 overrides
+        c3 = {int(r["pin"]): r["signal"] for r in cm3}
+        self.assertEqual((c3[14], c3[26], c3[34]), ("SARADC_IN3", "NC", "PCIE_PWREN_H"))
+        self.assertEqual(c3[94], "USB_5V_IN")
+        c5 = {int(r["pin"]): r["signal"] for r in cm5}
+        self.assertIn("GPIO", c5[94])
+        net = {int(r["pin"]): r for r in cc.load_csv(ROOT / "hardware" / "netlist" / "third-connector-netlist.csv")}
+        self.assertEqual(len(net), 100)
+        self.assertEqual(sum(1 for r in net.values() if r["carrier_net"] == "GND"), 25)
+        for pin, want in {45: "J3_USB_DP", 47: "J3_USB_DM", 51: "J3_USB3_SSTX_P",
+                          53: "J3_USB3_SSTX_N", 57: "J3_USB3_SSRX_P", 59: "J3_USB3_SSRX_N"}.items():
+            self.assertEqual(net[pin]["carrier_net"], want)
+        for pin in (94, 96, 98):
+            self.assertEqual(net[pin]["carrier_net"], "NC_NEVER_5V")
+        for pin in (63, 65, 74, 78, 80, 82, 84, 86, 88, 92):
+            self.assertEqual(net[pin]["carrier_net"], "NC", pin)
+        tc = cc.load_csv(ROOT / "matrix" / "third-connector-compatibility.csv")
+        self.assertEqual(len(tc), 100)
+        for mid, status in ((m, "optional" if m in {"radxa-cm3", "radxa-cm5", "radxa-cm5-lite"} else "no")
+                            for m in cc.MODULE_ORDER):
+            prof = json.loads((ROOT / "software" / "profiles" / f"{mid}.json").read_text(encoding="utf-8"))
+            self.assertEqual(prof["features"]["j3_usb3_host"], status, mid)
+        for mid in ("radxa-cm3", "radxa-cm5", "radxa-cm5-lite"):
+            prof = json.loads((ROOT / "software" / "profiles" / f"{mid}.json").read_text(encoding="utf-8"))
+            self.assertEqual(prof["features"]["usb3_host"], "optional", mid)
+
     def test_netlist_covers_all_pins(self):
         rows = cc.load_csv(ROOT / "hardware" / "netlist" / "interface-netlist.csv")
         self.assertEqual([int(r["pin"]) for r in rows], list(range(1, 201)))

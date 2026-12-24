@@ -34,7 +34,8 @@
     "gpio_header": "no",
     "fan": "no",
     "usb_pd": "no",
-    "analog_audio": "no"
+    "analog_audio": "no",
+    "j3_usb3_host": "no"
   },
   "notes": [
     "microSD is available only on CM4 Lite; non-Lite modules boot from eMMC.",

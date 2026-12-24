@@ -24,9 +24,10 @@ Raspberry Pi, Compute Module 4, Compute Module 5, Broadcom, Radxa, Radxa CM3, Ra
 
 ## Tools used (not redistributed)
 
-- **Python 3**, **PyYAML** — run the generators, validators and tests.
+- **Python 3**, **PyYAML** — run the matrix generators, validators and tests.
+- **NumPy**, **pygltflib** — used by `tools/generate_viewer_assets.py` to build the first-party concept GLBs; not bundled.
 - **KiCad 8** — opens/verifies the hardware seed.
-- Any modern browser reads `docs/index.html`; the explorer has no third-party JavaScript dependency.
+- Any modern browser reads the 3D viewer (`docs/index.html`) or matrix explorer (`docs/matrix.html`); neither has a third-party JavaScript dependency. The 3D viewer is built with the first-party `FortneyManufacturingLLC/hardware-viewer` engine.
 
 ## Notes
 

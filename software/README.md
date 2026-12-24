@@ -29,4 +29,6 @@ A profile is a **declaration of how the board was built**, not a measurement. Th
 
 Feature values: `yes`, `no`, `optional` (requires DNP/assembly option), `verify` (must be bench-verified before claiming support), `lite_only`.
 
+`j3_usb3_host = optional` marks the Radxa CM3/CM5/Lite combination where the optional J3 third socket and its USB 3.0 Type-A port can be fitted. J3 is DNP by default and must remain unpopulated on every other module.
+
 Profiles use the same module ids as `data/modules.yaml`. If you add a module, add a profile and update `EXPECTED` in `capability.py` and its tests.

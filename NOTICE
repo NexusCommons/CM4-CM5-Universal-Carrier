@@ -11,8 +11,8 @@ First-party material (owned or controlled by Fortney Manufacturing LLC):
     conflict data, generated interface netlist, KiCad schematic seed and any future KiCad
     project, footprints, models, validation reports and design images:
         CERN-OHL-S-2.0  (LICENSE, LICENSES/CERN-OHL-S-2.0.txt)
-  - Tools and explorer code - Python generators/validators under tools/, tests/, software/
-    capability.py and the code of docs/index.html:
+  - Tools, viewer and explorer code - Python generators/validators under tools/, tests/,
+    software/capability.py, the code of docs/index.html and docs/matrix.html:
         GPL-3.0-only    (LICENSES/GPL-3.0-only.txt)
   - Documentation - README.md, docs/*.md, software/README.md, this file and the other policy
     documents:
@@ -20,10 +20,12 @@ First-party material (owned or controlled by Fortney Manufacturing LLC):
   - Logos, trademarks and brand assets:
         All rights reserved (TRADEMARKS.md)
 
-Mixed artifacts: docs/index.html embeds the pin matrix data (CERN-OHL-S-2.0) in a
-GPL-3.0-only web explorer; the embedded data keeps its CERN-OHL-S-2.0 terms. The icons and
-wordmark under docs/assets/ are brand assets and are not licensed under the documentation
-license.
+Mixed artifacts: docs/index.html embeds the first-party concept GLBs (CERN-OHL-S-2.0) in a
+GPL-3.0-only viewer built with the shared FortneyMFG hardware-viewer engine; the embedded
+models keep their CERN-OHL-S-2.0 terms. docs/matrix.html embeds the pin matrix data
+(CERN-OHL-S-2.0) in a GPL-3.0-only explorer; the embedded data keeps its CERN-OHL-S-2.0 terms.
+The icons and wordmark under docs/assets/ are brand assets and are not licensed under the
+documentation license.
 
 Third-party material is NOT licensed under the first-party licenses above. It remains subject
 to its own copyright, license and trademark terms and is listed in THIRD_PARTY_NOTICES.md.

@@ -4,7 +4,7 @@
 
 **Connectors:** 3 (third connector not populated on carrier) · **Pinout revision:** V1.32 (v1.3 pinout XLSX + V1.32 change log on the same sheet) · **Status:** candidate
 
-**Carrier designators:** A: J69 pins 1-100; B: J68 pins 101-200; extra: J1 pins 1-100 (not populated on carrier)
+**Carrier designators:** A: J69 pins 1-100; B: J68 pins 101-200; extra: J1 pins 1-100 (optional carrier J3, DNP)
 
 ## Carrier profile
 
@@ -23,8 +23,9 @@
 Profile notes:
 
 - Pinout pinned to V1.32; V1.3 modules differ at pins 37/93.
-- Third connector J1 pins 94/96/98 are USB_5V_IN and are never connected on the carrier.
+- Optional J3 leaves J1 pins 94/96/98 unconnected (USB_5V_IN on CM3; GPIO on CM5).
 - NVMe is verify until the PCIe control voltage on pins 102/109 is confirmed.
+- Optional J3 third 100-pin socket (DNP default) enables one USB 3.0/USB 2.0 host port on J1 pins 45/47/51/53/57/59; J3 pins 94/96/98 stay unconnected and must never see 5 V.
 
 ## Carrier features
 
@@ -34,7 +35,7 @@ Profile notes:
 | `hdmi0` | yes |
 | `usb2_host` | yes |
 | `usb2_device` | optional |
-| `usb3_host` | no |
+| `usb3_host` | optional |
 | `sd` | yes |
 | `nvme` | verify |
 | `eth_leds` | optional |
@@ -50,6 +51,7 @@ Profile notes:
 | `fan` | no |
 | `usb_pd` | no |
 | `analog_audio` | no |
+| `j3_usb3_host` | optional |
 
 Status values: `yes` (wired, bench verification tracked separately), `optional` (DNP/assembly option), `verify` (bench-verify before claiming), `lite_only`, `no`.
 
@@ -119,7 +121,7 @@ Blank or omitted pins are documented in the full matrix. Reset pulls for ordinar
 
 - V1.32 swaps functions between J69 pin 37/93 and J1 pin 14/26; older V1.3 modules differ.
 - SD card detect is pin 76 on Radxa CM3 but third connector J1 pin 74 on Radxa CM5.
-- J1 pins 94/96/98 are USB_5V_IN; never feed 5 V to those pins on a Radxa CM5.
+- J1 pins 94/96/98 are USB_5V_IN; never feed 5 V to those pins on a Radxa CM5. J3 leaves them unconnected.
 - Datasheet states +5V_INPUT range 3.8-5.2 V; use the 5.0 V profile.
 
 ## Sources

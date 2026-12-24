@@ -51,6 +51,7 @@ Profile notes:
 | `fan` | no |
 | `usb_pd` | no |
 | `analog_audio` | no |
+| `j3_usb3_host` | no |
 
 Status values: `yes` (wired, bench verification tracked separately), `optional` (DNP/assembly option), `verify` (bench-verify before claiming), `lite_only`, `no`.
 

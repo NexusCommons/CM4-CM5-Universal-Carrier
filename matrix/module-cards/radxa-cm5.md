@@ -4,7 +4,7 @@
 
 **Connectors:** 3 (third connector not populated on carrier) · **Pinout revision:** Radxa CM5 V2.21 pinout XLSX (U13-A / U13-B) · **Status:** candidate
 
-**Carrier designators:** A: U13-A pins 1-100; B: U13-B pins 101-200; extra: J1 pins 1-100 (not populated on carrier)
+**Carrier designators:** A: U13-A pins 1-100; B: U13-B pins 101-200; extra: J1 pins 1-100 (optional carrier J3, DNP)
 
 ## Carrier profile
 
@@ -23,9 +23,10 @@
 Profile notes:
 
 - RADXA_5V_HDMI must be fitted on the 4.0 V rail profile; it feeds 5 V to pin 106.
-- SDMMC_DET_L is on third connector J1 pin 74, which the carrier does not populate; microSD boot is not supported in Rev A. Use onboard eMMC or NVMe.
-- USB 3 / Type-C is on J1 and not available on the carrier; usb3_host is no.
+- SDMMC_DET_L is on third connector J1 pin 74, which J3 does not route; microSD boot is not supported in Rev A. Use onboard eMMC or NVMe.
+- USB 3 / Type-C alternate mode on J1 is not available; one USB 3.0 host port is optional through J3.
 - NVMe support is verify until PCIe control levels (pins 102/109) are measured and M.2 PERST#/CLKREQ# conditioning is confirmed.
+- Optional J3 third 100-pin socket (DNP default) enables one USB 3.0/USB 2.0 host port on J1 pins 45/47/51/53/57/59; J3 pins 94/96/98 stay unconnected and must never see 5 V.
 
 ## Carrier features
 
@@ -35,7 +36,7 @@ Profile notes:
 | `hdmi0` | yes |
 | `usb2_host` | yes |
 | `usb2_device` | optional |
-| `usb3_host` | no |
+| `usb3_host` | optional |
 | `sd` | no |
 | `nvme` | verify |
 | `eth_leds` | optional |
@@ -51,6 +52,7 @@ Profile notes:
 | `fan` | no |
 | `usb_pd` | no |
 | `analog_audio` | no |
+| `j3_usb3_host` | optional |
 
 Status values: `yes` (wired, bench verification tracked separately), `optional` (DNP/assembly option), `verify` (bench-verify before claiming), `lite_only`, `no`.
 
@@ -117,11 +119,11 @@ Blank or omitted pins are documented in the full matrix. Reset pulls for ordinar
 
 ## Module caveats
 
-- CRITICAL: Radxa CM3 IO/older designs feed 5 V to third-connector pins 94/96/98; those pins are GPIO on Radxa CM5 and Radxa states the module will be damaged.
+- CRITICAL: Radxa CM3 IO/older designs feed 5 V to J1 pins 94/96/98; those pins are GPIO on Radxa CM5 and Radxa states the module will be damaged. Optional J3 leaves them unconnected.
 - Pin 20 is HP_INT, not EEPROM_nWP.
 - Pin 73 is VCCIO_FLASH, not SD_VDD_OVERRIDE.
 - Pin 106 is 5V_HDMI when VCC_SYSIN is below 5 V.
-- SDMMC_DET_L requires a pull-down by default for microSD boot (third connector J1 pin 74); third connector J1 pin 90 (RTC_32K_SOC) is already in use.
+- SDMMC_DET_L (J1 pin 74) is not routed on J3, so microSD boot is not supported in Rev A; J1 pin 90 (RTC_32K_SOC) is already in use.
 
 ## Sources
 

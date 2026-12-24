@@ -18,7 +18,7 @@ This folder contains the **matrix-derived interface sheet seed** for the carrier
 - Pin names on the socket symbols are **carrier contract nets** from `data/carrier-contract.yaml`, not vendor pin names. For example J1 pin 76 is named `SD_DET_VBAT`, pin 78 is `CM_VREF`, pin 106 is `RADXA_5V_HDMI`, and pin 167 is `NC`.
 - Every DNC pin carries a no-connect flag. Power nets (`GND`, `VSYS_CM`, `CM_3V3`, `CM_1V8`) use power symbols; all other nets use global labels so the future feature sheets (Ethernet, HDMI 0, USB, microSD, M.2, power tree) connect to the same names.
 - `PWR_FLAG` symbols mark `GND`, `VSYS_CM`, `CM_3V3` and `CM_1V8` as driven so the seed sheet ERC-checks on its own.
-- The third-connector keepout, pin 167 rule, pin 76 selector, pin 106 jumper and profile table are written on the sheet. They are design rules, not yet PCB keepouts.
+- The optional J3 third-socket site, pin 167 rule, pin 76 selector, pin 106 jumper and profile table are written on the sheet. They are design rules, not yet PCB keepouts. J3 itself is planned for Sheet 10 (not yet captured).
 
 ## ERC status
 
@@ -45,4 +45,4 @@ The generator uses deterministic UUIDs so repeated builds produce identical file
 
 ## Footprint note
 
-The two sockets are symbol-only here. The planned carrier-side part is a 4.0 mm stack 100-pin mezzanine receptacle (candidate Amphenol `10164227-1004A1RLF`, compatible with the CM5 forward-guidance direction). **The land pattern is not yet created or verified**; do not lay out a board until the vendor drawing is checked and the third-connector/antenna keepouts are defined. See [`../../docs/mechanical.md`](../../docs/mechanical.md).
+The two main sockets are symbol-only here; the optional J3 third socket is not yet drawn. The planned carrier-side part is a 4.0 mm stack 100-pin mezzanine receptacle (candidate Amphenol `10164227-1004A1RLF`, compatible with the CM5 forward-guidance direction). **The land pattern is not yet created or verified**; do not lay out a board until the vendor drawing is checked and the optional J3 and antenna keepouts are defined. See [`../../docs/mechanical.md`](../../docs/mechanical.md).

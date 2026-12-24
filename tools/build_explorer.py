@@ -154,6 +154,7 @@ body.drawer-open .drawer-overlay{opacity:1;pointer-events:auto}
     <span class="tag">Open hardware · Rev A matrix</span>
   </div>
   <nav aria-label="Primary">
+    <a href="index.html">3D viewer</a>
     <a href="#matrix">Matrix</a>
     <a href="#conflicts">Conflicts</a>
     <a href="https://github.com/FortneyManufacturingLLC/CM4-CM5-Universal-Carrier">GitHub</a>
@@ -168,8 +169,8 @@ body.drawer-open .drawer-overlay{opacity:1;pointer-events:auto}
         <span class="pill">Matrix-first</span>
         <span class="pill warn">No fab files yet</span>
       </div>
-      <h1>One socket. <span>Nine compute modules.</span></h1>
-      <p class="lede">Every pin of the dual 100-pin CM4/CM5 interface, transcribed from vendor pinouts for nine ARM64 compute modules and resolved against one conservative carrier contract. Find the pin that will bite you before it reaches copper.</p>
+      <h1>Nine modules. <span>One pin matrix.</span></h1>
+      <p class="lede">Every pin of the dual 100-pin CM4/CM5 interface, transcribed from vendor pinouts for nine ARM64 compute modules and resolved against one carrier contract. Search any pin for its per-module function, carrier treatment, boot notes and conflicts.</p>
     </div>
     <div class="stats" aria-label="Matrix statistics">
       <div class="stat"><b>200</b><small>pins per module</small></div>
@@ -181,7 +182,7 @@ body.drawer-open .drawer-overlay{opacity:1;pointer-events:auto}
 
   <div class="callout" role="note">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9c9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-    <div><strong>Read this first:</strong> the carrier is an architecture baseline (<code>rev-a-seed</code>), not a fabricated board. Pin 167 is <strong>not ground</strong> (Libre GPIOX_9). Pin 76 is Pi CM5 RTC battery, not SD detect. Pin 106 must never see 5&nbsp;V on ArmSoM CM5. Radxa CM3 vs CM5 third-connector pins 94/96/98 are a documented 5&nbsp;V-into-GPIO damage path. <a href="#conflicts">See all conflicts</a>.</div>
+    <div><strong>Read this first:</strong> the carrier is an architecture baseline (<code>rev-a-seed</code>), not a fabricated board. Pin 167 is <strong>not ground</strong> (Libre GPIOX_9). Pin 76 is Pi CM5 RTC battery, not SD detect. Pin 106 must never see 5&nbsp;V on ArmSoM CM5. Optional J3 is DNP by default, Radxa-only, and must never route 5&nbsp;V to J3 pins 94/96/98. <a href="#conflicts">See all conflicts</a>.</div>
   </div>
 
   <section id="matrix" aria-labelledby="matrix-title">
@@ -242,7 +243,7 @@ body.drawer-open .drawer-overlay{opacity:1;pointer-events:auto}
       <div class="note-card"><h3>Power without back-feed</h3><p>One 12&nbsp;V input, a dedicated VSYS_CM buck (5.0&nbsp;V or 4.0&nbsp;V profile), carrier 5&nbsp;V/3.3&nbsp;V rails, and load switches gated by the module's own 3.3&nbsp;V output. Module 3.3&nbsp;V/1.8&nbsp;V outputs are sense/reference only.</p></div>
       <div class="note-card"><h3>Profile jumpers, not firmware trust</h3><p>VSEL (OFF/5V0/4V0), RADXA_5V_HDMI, SD_DET_VBAT, VREF_SEL, BOOT_RECOVERY, EEPROM_WP and USB2_ROLE are physical selections made when a module is installed.</p></div>
       <div class="note-card"><h3>Deliberately excluded</h3><p>Second HDMI, MIPI DSI, eDP, raw 40-pin GPIO, HAT EEPROM, USB-C PD, analog/I2S audio, fan tachometer and pin 19 fan PWM. They are not portable across these nine modules.</p></div>
-      <div class="note-card"><h3>Optional / DNP</h3><p>A CM5-only USB 3.0 host port on pins 111/128/130/134/136/140/142, DNP USB-C device option, Ethernet LEDs, debug UART links and an auxiliary I2C header. None load the baseline.</p></div>
+      <div class="note-card"><h3>Optional / DNP</h3><p>An optional third 100-pin socket J3 with one USB 3.0 host port (Radxa CM3/CM5/Lite only; never 5&nbsp;V on J3 94/96/98), a CM5-only USB 3.0 host port on pins 111/128/130/134/136/140/142, DNP USB-C device option, Ethernet LEDs, debug UART links and an auxiliary I2C header. None load the baseline.</p></div>
       <div class="note-card"><h3>Evidence policy</h3><p>Signal assignments and alternate functions come from vendor pin tables. Voltages and directions are transcribed where the vendor states them and otherwise derived from the interface class; “verify” items are tracked in the repository's verification plan.</p></div>
     </div>
   </section>

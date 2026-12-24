@@ -14,7 +14,7 @@ This repository is maintained by Fortney Manufacturing LLC as an open-hardware, 
 
 - Technical changes are made through issues and pull requests. Maintainers review for source accuracy, matrix consistency, conflict coverage and license compliance.
 - A change to `data/pinout/` or `data/carrier-contract.yaml` requires regenerated derived files and passing checks.
-- Breaking a carrier safety rule (pin 167 open, pin 76 selector, pin 106 jumper, third-connector keepout) requires explicit maintainer review and a documented conflict update.
+- Breaking a carrier safety rule (pin 167 open, pin 76 selector, pin 106 jumper, optional J3 DNP / never-5-V-on-94-96-98 / Radxa-only population) requires explicit maintainer review and a documented conflict update.
 - Licensing stays component-specific as described in `README.md`, `NOTICE` and `THIRD_PARTY_NOTICES.md`. Changes to licensing or commercial terms require owner approval.
 
 ## Community

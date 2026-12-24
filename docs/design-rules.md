@@ -29,6 +29,7 @@ Hard rules for any carrier claiming compatibility with the modules in this matri
 | J4 | Pin 20 is optional EEPROM write-protect only for Pi and Radxa CM3; leave open on Radxa CM5 (HP_INT), Libre/SOQuartz (boot strap). | 20 | Boot-strap disturbance; held headphone interrupt (C-015) |
 | J5 | Do not connect pins 92 or 100 on a universal carrier. They mix outputs, resets, camera GPIO, SPI MISO and power enables. | 92, 100 | Output contention, unintended reset/power state (C-006/7) |
 | J6 | Use pin 99 only for an open-drain NFET or pushbutton to GND. No external pull-up, no push-pull driver. | 99 | Preventing power-up; driving against internal pull-up domain (C-008) |
+| J7 | Optional J3 USB 3.0 Type-A VBUS comes from `5V_SYS` through a 1.5 A current-limited switch with a manual enable jumper and `CM_3V3_VALID` gate. | J3 45/47/51/53/57/59 USB port | Back-feeding VBUS; exceeding rail budget |
 
 ## USB, display, storage, PCIe
 
@@ -43,7 +44,7 @@ Hard rules for any carrier claiming compatibility with the modules in this matri
 | C1 | PCIe lanes and refclk use pins 110/112/116/118/122/124 with AC coupling per PCIe/M.2 practice. Controls use 102 (`CLKREQ#`) and 109 (`PERST#`). Never connect pin 104 or 106 to M.2. | 102, 109, 110, 112, 116, 118, 122, 124 | Missing AC coupling; pin 104/106 conflicts |
 | C2 | Treat 102/109 as 3.3 V M.2 controls. Fit 33 Ω series and DNP level-shifter footprints; verify Radxa CM5 and Libre control voltage before claiming NVMe support. | 102, 109 | 1.8 V logic into 3.3 V M.2 inputs (C-019) |
 | C3 | Do not attach a universal header to GPIO/I2C pins 24–58, 80, 82, 35, 36 or activity/status pins 21, 95, 97. Fit DNP debug UART (51/55 or 54/56) or DNP aux I2C (80/82) only if the selected module's bus is known to tolerate it. | GPIO/I2C/status pins | Pin-function and voltage-domain conflicts |
-| C4 | Do not fit a third connector. Keep its projected footprint plus 1 mm free of tall parts and exposed copper. Never route 5 V to any third-connector pin. | Radxa J1 94/96/98 | Module damage (C-001) |
+| C4 | Optional J3 third socket is **DNP by default**. Fit it only with a Radxa CM3/CM5/Lite module that has J1; on all other modules J3 stays unpopulated and the site is a keepout. J3 connects only common GND and USB host pins 45/47/51/53/57/59. J3 pins 94/96/98 must stay unconnected: never route 5 V there. | Radxa J1 45/47/51/53/57/59; never 94/96/98 | Module damage (C-001); back-feeding USB VBUS |
 | C5 | Do not drive or load pins 16/18/19/21 as shared Ethernet sync, fan or LED signals. Ethernet LEDs, if fitted, are optional DNP on 15/17 only. | 15, 16, 17, 18, 19, 21 | Fan/PWM/UART/USB2/LED conflicts (C-016/17/18) |
 
 ## Review checklist
@@ -56,5 +57,7 @@ Hard rules for any carrier claiming compatibility with the modules in this matri
 - [ ] All carrier load switches are off without `CM_3V3` valid.
 - [ ] Pins 92 and 100 are no-connect; pin 99 is open-drain only.
 - [ ] Optional USB 3, Ethernet LEDs, debug UART and aux I2C are DNP by default with 0 Ω links at the socket.
-- [ ] Third-connector keepout and antenna keepout are in the PCB floorplan.
+- [ ] J3 is DNP in the default BOM; J3 pins 94/96/98 have no copper to any net, especially 5 V.
+- [ ] J3 optional USB 3.0 port uses only pins 45/47/51/53/57/59 and a 1.5 A VBUS switch with manual enable.
+- [ ] J3 footprint/keepout and candidate antenna keepout are in the PCB floorplan.
 - [ ] Bench verification items in [`verification-plan.md`](verification-plan.md) are closed for each module before claiming support.

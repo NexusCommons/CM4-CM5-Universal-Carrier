@@ -25,24 +25,21 @@ The carrier's module outline should be a **soft outline** (silkscreen) around th
 - **Under-module component height:** keep carrier parts under the module ≤2.0 mm (0.5 mm margin). Taller parts — barrel jack, RJ45 MagJack, HDMI, USB-A, M.2 socket, bulk polymer capacitors — must sit outside the module shadow.
 - **Connector current:** all module power flows through six pins of one 100-pin connector. Check the connector’s per-contact current rating and thermal derating; this is a gating mechanical/electrical check before layout. The 4 A continuous rail budget assumes the connector and PCB thermal design support it.
 
-## 3. Third-connector keepout (critical)
+## 3. Optional third connector J3 (critical)
 
-Radxa CM3 and Radxa CM5 / CM5 Lite carry a **third 100-pin connector** on the module that is not part of the universal interface.
+Radxa CM3 and Radxa CM5 / CM5 Lite carry a **third 100-pin connector** (J1) on the module. The carrier provides an **optional third socket footprint J3** under the Radxa J1 location, at the same 4.0 mm stack as the two main sockets. The concept model places it along the module's short edge; the exact location and orientation must be confirmed from vendor 2D/3D files.
 
-- The carrier must **not** fit a third socket.
-- The carrier must **not** route 5 V to any third-connector pin. On Radxa CM3, J1 pins 94/96/98 are `USB_5V_IN`; on Radxa CM5 the same pins are GPIO (conflict C-001).
-- Keep the projected J1 footprint plus a 1 mm margin free of:
-  - components taller than 1.0 mm,
-  - exposed copper, test points, vias with exposed pads,
-  - silkscreen that could be mistaken for a connector footprint.
-- With the 4.0 mm stack, a module-side connector body does not reach the carrier, but a 1.5 mm stack would leave much less margin. Do not combine the third-connector keepout with the 1.5 mm stack.
-- **Open item:** the J1 position is not yet extracted into this repository. Pull the Radxa CM5 V2.21 and CM3 1.32 2D/3D files into the mechanical CAD and publish a dimensioned keepout drawing before layout.
+- **J3 is DNP by default.** Fit J3 and its optional USB 3.0 port only when the installed module is a Radxa CM3 / CM5 / CM5 Lite with J1.
+- **Populate only common functions:** the 25 GND pins and the common USB host pins 45/47/51/53/57/59 (one USB 3.0 Type-A port). All other J3 pins are NC.
+- **Never connect J3 pins 94/96/98.** They are `USB_5V_IN` on Radxa CM3 and GPIO on Radxa CM5; any 5 V on them can damage a CM5 (conflict C-001).
+- **On non-Radxa modules, J3 stays unpopulated** and the projected footprint plus 1 mm margin remains a keepout: no components taller than 1.0 mm, no exposed copper/test points/exposed vias, no silkscreen that could be mistaken for a populated connector. A 4.0 mm-tall socket cannot sit under a module that has no mating J1 without collision risk.
+- **Open item:** extract the J1 position and orientation from the Radxa CM5 V2.21 and CM3 V1.32 2D/3D files into the mechanical CAD and publish a dimensioned J3 drawing before layout. Verify J3 mating on a Radxa sample and J3-DNP clearance on a non-Radxa module.
 
 ## 4. Mounting holes
 
 - Match the module’s 4× M2.5 hole pattern: 55 × 40 mm, inset 3.5 mm from each module edge. Verify on each physical module; vendor mechanical drawings take precedence.
 - Use **grounded M2.5 standoffs** with insulating washers near antenna areas. Do not rely on standoffs for module-to-carrier connector retention; they set the stacking height and must match the 4.0 mm connector height.
-- Carrier-side holes are NPTH or plated with a chassis/ground ring per EMC plan. Keep mounting hardware out of the third-connector keepout.
+- Carrier-side holes are NPTH or plated with a chassis/ground ring per EMC plan. Keep mounting hardware out of the J3 footprint and antenna keepout.
 
 ## 5. Antenna and RF keepout
 
@@ -57,10 +54,10 @@ A planning envelope of about **110 × 90 mm** is proposed for floorplan explorat
 
 - the 55 × 40 mm module site plus 4 mm keepout around mounting holes,
 - 2.1 × 5.5 mm barrel jack, RJ45 MagJack, HDMI-A, USB-A (USB 2 host and optional USB 3), microSD, M.2 M-key 2242/2280 and a CR2032 holder,
-- third-connector keepout and antenna keepout,
+- optional J3 third-socket footprint and keepout, plus the candidate antenna keepout,
 - 4× M3 carrier mounting holes (provisional) at the corners.
 
-The M.2 2280 card is 80 mm long and extends beyond the 55 mm module; place it opposite the third-connector keepout so the module and SSD do not fight for top-side height. The carrier may mount the M.2 socket on the bottom side if under-clearance and antenna keepout allow; decide after mechanical CAD.
+The M.2 2280 card is 80 mm long and extends beyond the 55 mm module; place it opposite the J3 site so the module and SSD do not fight for top-side height. The carrier may mount the M.2 socket on the bottom side if under-clearance and antenna keepout allow; decide after mechanical CAD.
 
 ## 7. Thermal
 
@@ -72,7 +69,7 @@ The M.2 2280 card is 80 mm long and extends beyond the 55 mm module; place it op
 ## 8. Assembly and service
 
 - Module insertion/removal requires even pressure on the module PCB; do not lift by the connector or shield. The 100-pin board-to-board connectors have a limited mating cycle life; use a extraction tool or plastic spudger at the module edges.
-- The third-connector keepout area must not be used to pry a Radxa module.
+- The J3 site must not be used to pry a Radxa module; remove modules evenly by the PCB edges.
 - The CR2032 holder only connects when `SD_DET_VBAT = VBAT` (Pi CM5). Leave the cell out for other modules and for shipping.
 - `VSEL` and `RADXA_5V_HDMI` labels must remain legible with the module installed; place them outside the module shadow or mirror them on the bottom silkscreen.
 
@@ -82,5 +79,5 @@ The M.2 2280 card is 80 mm long and extends beyond the 55 mm module; place it op
 2. Extract Pi CM4/CM5, ArmSoM CM5, Libre CM, SOQuartz mounting hole and antenna dimensions from vendor drawings.
 3. Verify connector land pattern, 4.0 mm stack height, and standoff height with an Amphenol `10164227-1004A1RLF` drawing or sample.
 4. Verify connector per-contact current rating for six pins at 4 A continuous / 6 A peak.
-5. Build a 3D mock of the module site with each module and check third-connector keepout and M.2 2280 clearance; publish a dimensioned keepout drawing.
+5. Build a 3D mock of the module site with each module and check J3 mating with Radxa J1, J3-DNP keepout clearance on non-Radxa modules, antenna keepout and M.2 2280 clearance; publish a dimensioned J3 keepout drawing.
 6. Choose carrier outline, mounting holes and enclosure concept; freeze before PCB layout.

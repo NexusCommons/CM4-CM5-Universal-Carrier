@@ -34,7 +34,8 @@
     "gpio_header": "no",
     "fan": "no",
     "usb_pd": "no",
-    "analog_audio": "no"
+    "analog_audio": "no",
+    "j3_usb3_host": "no"
   },
   "notes": [
     "Pin 76 is reserved: keep SD_DET_VBAT = OPEN.",

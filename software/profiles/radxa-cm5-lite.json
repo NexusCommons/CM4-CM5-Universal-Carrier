@@ -19,7 +19,7 @@
     "hdmi0": "yes",
     "usb2_host": "yes",
     "usb2_device": "optional",
-    "usb3_host": "no",
+    "usb3_host": "optional",
     "sd": "no",
     "nvme": "verify",
     "eth_leds": "optional",
@@ -34,10 +34,12 @@
     "gpio_header": "no",
     "fan": "no",
     "usb_pd": "no",
-    "analog_audio": "no"
+    "analog_audio": "no",
+    "j3_usb3_host": "optional"
   },
   "notes": [
     "Same carrier constraints as Radxa CM5: 4.0 V rail, RADXA_5V_HDMI fitted, no microSD detect, no USB 3 on the dual interface.",
-    "Radxa CM5 Lite has no GPU; vendor lists a 5 TOPS NPU."
+    "Radxa CM5 Lite has no GPU; vendor lists a 5 TOPS NPU.",
+    "Optional J3 third 100-pin socket (DNP default) enables one USB 3.0/USB 2.0 host port on J1 pins 45/47/51/53/57/59; J3 pins 94/96/98 stay unconnected and must never see 5 V."
   ]
 }

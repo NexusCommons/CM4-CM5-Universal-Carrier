@@ -19,7 +19,7 @@
     "hdmi0": "yes",
     "usb2_host": "yes",
     "usb2_device": "optional",
-    "usb3_host": "no",
+    "usb3_host": "optional",
     "sd": "yes",
     "nvme": "verify",
     "eth_leds": "optional",
@@ -34,11 +34,13 @@
     "gpio_header": "no",
     "fan": "no",
     "usb_pd": "no",
-    "analog_audio": "no"
+    "analog_audio": "no",
+    "j3_usb3_host": "optional"
   },
   "notes": [
     "Pinout pinned to V1.32; V1.3 modules differ at pins 37/93.",
-    "Third connector J1 pins 94/96/98 are USB_5V_IN and are never connected on the carrier.",
-    "NVMe is verify until the PCIe control voltage on pins 102/109 is confirmed."
+    "Optional J3 leaves J1 pins 94/96/98 unconnected (USB_5V_IN on CM3; GPIO on CM5).",
+    "NVMe is verify until the PCIe control voltage on pins 102/109 is confirmed.",
+    "Optional J3 third 100-pin socket (DNP default) enables one USB 3.0/USB 2.0 host port on J1 pins 45/47/51/53/57/59; J3 pins 94/96/98 stay unconnected and must never see 5 V."
   ]
 }

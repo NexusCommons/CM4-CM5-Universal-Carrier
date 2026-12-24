@@ -4,7 +4,7 @@
 
 **Connectors:** 3 (third connector not populated on carrier) · **Pinout revision:** Same carrier pinout as Radxa CM5 V2.21 (U13-A / U13-B) · **Status:** candidate
 
-**Carrier designators:** A: U13-A pins 1-100; B: U13-B pins 101-200; extra: J1 pins 1-100 (not populated on carrier)
+**Carrier designators:** A: U13-A pins 1-100; B: U13-B pins 101-200; extra: J1 pins 1-100 (optional carrier J3, DNP)
 
 ## Carrier profile
 
@@ -24,6 +24,7 @@ Profile notes:
 
 - Same carrier constraints as Radxa CM5: 4.0 V rail, RADXA_5V_HDMI fitted, no microSD detect, no USB 3 on the dual interface.
 - Radxa CM5 Lite has no GPU; vendor lists a 5 TOPS NPU.
+- Optional J3 third 100-pin socket (DNP default) enables one USB 3.0/USB 2.0 host port on J1 pins 45/47/51/53/57/59; J3 pins 94/96/98 stay unconnected and must never see 5 V.
 
 ## Carrier features
 
@@ -33,7 +34,7 @@ Profile notes:
 | `hdmi0` | yes |
 | `usb2_host` | yes |
 | `usb2_device` | optional |
-| `usb3_host` | no |
+| `usb3_host` | optional |
 | `sd` | no |
 | `nvme` | verify |
 | `eth_leds` | optional |
@@ -49,6 +50,7 @@ Profile notes:
 | `fan` | no |
 | `usb_pd` | no |
 | `analog_audio` | no |
+| `j3_usb3_host` | optional |
 
 Status values: `yes` (wired, bench verification tracked separately), `optional` (DNP/assembly option), `verify` (bench-verify before claiming), `lite_only`, `no`.
 
@@ -116,7 +118,7 @@ Blank or omitted pins are documented in the full matrix. Reset pulls for ordinar
 ## Module caveats
 
 - Shares every Radxa CM5 pinout conflict; see radxa-cm5.
-- No GPU; NPU rating differs from the user-supplied table (vendor states 5 TOPS).
+- No GPU; vendor lists a 5 TOPS NPU.
 
 ## Sources
 

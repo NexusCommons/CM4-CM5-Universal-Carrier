@@ -14,6 +14,7 @@ source_of_truth:
 
 module_site:
   sockets: 2
+  optional_sockets: 1
   socket_part_candidates:
     - Amphenol 10164227-1004A1RLF (4.0 mm stack, 2.5 mm under-module clearance) - selected for Rev A
     - Amphenol 10164227-1001A1RLF (1.5 mm stack, no under-module clearance)
@@ -26,9 +27,49 @@ module_site:
   mounting_holes: "4x M2.5, inset 3.5 mm from the module edge, 55 x 40 mm hole pattern where the module provides it"
   third_connector_keepout: >-
     Radxa CM3 (J1) and Radxa CM5 / CM5 Lite (J1) carry a third 100-pin connector. The carrier
-    must not fit a third socket, must not route 5 V to any third-connector pin, and must keep
-    the projected third-connector area free of tall parts, exposed conductors and test points.
-    Exact projected outline must be taken from the Radxa 2D/3D files during mechanical design.
+    provides an optional third socket footprint J3 under that location. Populate J3 only with a
+    Radxa module that has J1; on all other modules J3 stays DNP and the projected footprint
+    remains free of tall parts, exposed conductors and test points. Never route 5 V to J3 pins
+    94/96/98. Exact projected outline must be confirmed from the Radxa 2D/3D files.
+
+third_connector:
+  designator: J3
+  description: Optional third 100-pin board-to-board socket for Radxa CM3 / CM5 / CM5 Lite J1 expansion.
+  population: DNP (do not populate by default)
+  fit_for: [radxa-cm3, radxa-cm5, radxa-cm5-lite]
+  must_not_fit_for: [raspberry-pi-cm4, raspberry-pi-cm5, armsom-cm5, libre-alta, libre-solitude, pine64-soquartz]
+  mechanical_rule: >-
+    J3 is the same 4.0 mm stack height as the two main sockets. Populate it only when the
+    installed Radxa module has the mating third connector J1. On modules without J1 the
+    optional socket must stay DNP and the area stays a no-tall-parts keepout. Exact position
+    and orientation come from the Radxa CM5 V2.21 / CM3 V1.32 2D/3D files; the concept model
+    places it under the module short edge.
+  common_ground_pins: [1, 2, 7, 13, 19, 22, 25, 31, 32, 37, 42, 43, 48, 49, 55, 56, 61, 62, 67, 68, 72, 73, 76, 99, 100]
+  usb_port:
+    name: J3 optional USB 3.0 / USB 2.0 host
+    connector: USB 3.0 Type-A
+    pins:
+      "45": J3_USB_DP
+      "47": J3_USB_DM
+      "51": J3_USB3_SSTX_P
+      "53": J3_USB3_SSTX_N
+      "57": J3_USB3_SSRX_P
+      "59": J3_USB3_SSRX_N
+    vbus: "5V_SYS through a 1.5 A current-limited switch; manual J3_USB_VBUS enable jumper, gated by CM_3V3_VALID"
+    note: >-
+      Pins 45/47 and 51/53/57/59 are USB host data on both Radxa CM3 J1 and Radxa CM5 J1.
+      Populate the USB3-A port only together with J3. 100 nF AC coupling on SuperSpeed TX
+      pairs, 90 ohm differential routing, ESD at the connector.
+  never_5v_pins: [94, 96, 98]
+  never_5v_rule: >-
+    J3 pins 94/96/98 are USB_5V_IN on Radxa CM3 and GPIO on Radxa CM5. J3 must leave them
+    unconnected; no 5 V, pull-up or carrier net may reach them. This is the Radxa CM3 vs CM5
+    damage path listed as C-001.
+  nc_pins: "all other J3 pins, including battery pins 78/80/82/84/86/88, power output 92 and second USB2 host pins 63/65"
+  data_files:
+    cm3: data/third-connector/radxa-cm3-j1.csv
+    cm5: data/third-connector/radxa-cm5-j1.csv
+  source_evidence: [radxa-cm5-pinout, radxa-cm3-pinout, radxa-cm5-faq, radxa-cm5-hardware-interface]
 
 profiles:
   - id: 5v0
@@ -253,6 +294,12 @@ features:
     pins: [111, 128, 130, 134, 136, 140, 142]
     summary: "DNP USB-A USB3 port on CM5 port 0; VBUS load switch enabled by pin 111 (VBUS_EN, CM5 only)."
     caveats: ["Only for Raspberry Pi CM5; conflicts with CSI/audio pins on other modules.", "Not USB-C DisplayPort alt mode; data only."]
+  - id: J3_USB3
+    name: Optional third-socket USB 3.0 / USB 2.0 host
+    status: optional
+    pins: []
+    summary: "DNP J3 third 100-pin socket plus one USB 3.0 Type-A port on common Radxa CM3/CM5 J1 pins 45/47/51/53/57/59. Populate only with a Radxa module that has J1; never put 5 V on J3 pins 94/96/98."
+    caveats: ["Mechanical: J3 is 4.0 mm stack and must remain DNP on modules without J1.", "Pins 94/96/98 are USB_5V_IN on Radxa CM3 and GPIO on Radxa CM5: leave unconnected."]
   - id: DEBUG_UART
     name: Debug UART test pads (optional)
     status: optional

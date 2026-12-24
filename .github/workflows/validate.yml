@@ -1,4 +1,4 @@
-name: Validate matrix
+name: Validate matrix and viewer
 
 on:
   push:
@@ -14,14 +14,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out central FortneyMFG viewer
+        uses: actions/checkout@v4
+        with:
+          repository: FortneyManufacturingLLC/hardware-viewer
+          path: .fortney-hardware-viewer
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python -m pip install --upgrade pip pyyaml
-      - name: Validate data and generated files
+        run: python -m pip install --upgrade pip pyyaml "numpy==2.3.1" "pygltflib==1.16.5"
+      - name: Validate matrix data and generated files
         run: python tools/build_matrix.py --check
-      - name: Run matrix and software profile tests
+      - name: Rebuild concept GLBs
+        run: python tools/generate_viewer_assets.py
+      - name: Validate viewer manifest and GLBs
+        run: python .fortney-hardware-viewer/tools/build_viewer.py viewer.json --check
+      - name: Rebuild 3D viewer
+        run: python .fortney-hardware-viewer/tools/build_viewer.py viewer.json
+      - name: Confirm generated artefacts are current
+        run: git diff --exit-code -- models docs/index.html docs/matrix.html exports/carrier-viewer.html
+      - name: Run matrix and viewer tests
         run: python -m unittest discover -s tests -v
       - name: Validate capability profiles
         run: python software/capability.py --all > /dev/null

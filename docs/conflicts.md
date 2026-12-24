@@ -10,16 +10,17 @@ Severity: **critical** = plausible module damage or unbootable board; **high** =
 
 ### C-001 — Radxa CM3 vs Radxa CM5 third-connector pins 94/96/98
 
-Radxa’s own FAQ and hardware-interface warning are unambiguous: do not put a Radxa CM5 on a Radxa CM3 IO board, because the CM3 baseboard feeds 5 V to third-connector pins 94/96/98 (`USB_5V_IN`), while those pins are **GPIO** on the Radxa CM5. The result is module damage.
+Radxa's own FAQ and hardware-interface warning are unambiguous: do not put a Radxa CM5 on a Radxa CM3 IO board, because the CM3 baseboard feeds 5 V to third-connector pins 94/96/98 (`USB_5V_IN`), while those pins are **GPIO** on the Radxa CM5. The result is module damage.
 
-Rev A applies that warning as a hard constraint:
+Rev A includes the third connector as an **optional carrier socket J3**, with these constraints:
 
-- No third socket is fitted.
-- No 5 V net or pull-up reaches any third-connector pin.
-- A third-connector keepout is a mechanical requirement (see [`mechanical.md`](mechanical.md)).
+- J3 is **DNP by default**. Fit it only with a Radxa CM3 / CM5 / CM5 Lite module that has the mating J1.
+- On non-Radxa modules (and when J3 is not fitted), the site stays a no-tall-parts keepout (see [`mechanical.md`](mechanical.md)).
+- J3 connects only the 25 common GND pins and the common USB host pins 45/47/51/53/57/59 (optional USB 3.0 Type-A port).
+- J3 pins 94/96/98 are left unconnected. Never route 5 V, a pull-up or any carrier net to them.
 - The carrier does not reuse Radxa CM3 IO board power wiring.
 
-[Sources: `radxa-cm5-faq`, `radxa-cm5-hardware-interface`, `radxa-cm3-datasheet`, `radxa-cm3-pinout`.]
+The full 100-pin comparison is in [`matrix/third-connector-compatibility.md`](../matrix/third-connector-compatibility.md). [Sources: `radxa-cm5-faq`, `radxa-cm5-hardware-interface`, `radxa-cm3-datasheet`, `radxa-cm3-pinout`, `radxa-cm5-pinout`.]
 
 ### C-002 — Pin 167 is GND on seven modules, GPIOX_9 on Libre
 

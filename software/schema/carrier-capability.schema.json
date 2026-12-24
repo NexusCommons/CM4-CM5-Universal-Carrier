@@ -127,7 +127,8 @@
         "gpio_header",
         "fan",
         "usb_pd",
-        "analog_audio"
+        "analog_audio",
+        "j3_usb3_host"
       ],
       "properties": {
         "eth0": {
@@ -302,6 +303,15 @@
           ]
         },
         "analog_audio": {
+          "enum": [
+            "yes",
+            "no",
+            "optional",
+            "verify",
+            "lite_only"
+          ]
+        },
+        "j3_usb3_host": {
           "enum": [
             "yes",
             "no",

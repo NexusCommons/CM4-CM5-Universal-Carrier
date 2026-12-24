@@ -34,7 +34,8 @@
     "gpio_header": "no",
     "fan": "no",
     "usb_pd": "no",
-    "analog_audio": "no"
+    "analog_audio": "no",
+    "j3_usb3_host": "no"
   },
   "notes": [
     "SD_DET_VBAT = VBAT connects the CR2032 holder to pin 76; never fit SD_DET here.",

@@ -1,0 +1,101 @@
+pin,signal,kind,voltage_v,direction,alt_functions,notes,source
+1,GND,gnd,0,passive,,,radxa-cm3-pinout
+2,GND,gnd,0,passive,,,radxa-cm3-pinout
+3,MIPI_DSI_TX0_D2N/LVDS_TX0_D2N,dsi,diff,out,MIPI_DSI_TX0_D2N; LVDS_TX0_D2N,,radxa-cm3-pinout
+4,GPIO3_A1,gpio,1.8/3.3 (VIO),bidir,GPIO3_A1; VOP_BT1120_D0; SPI1_CS0_M1; SDMMC2_D0_M1,,radxa-cm3-pinout
+5,MIPI_DSI_TX0_D2P/LVDS_TX0_D2P,dsi,diff,out,MIPI_DSI_TX0_D2P; LVDS_TX0_D2P,,radxa-cm3-pinout
+6,GPIO3_B4,gpio,1.8/3.3 (VIO),bidir,GPIO3_B4; VOP_BT1120_D10; GMAC1_RXER_M0; I2C5_SDA_M0; PDM_SDI1_M2,,radxa-cm3-pinout
+7,GND,gnd,0,passive,,,radxa-cm3-pinout
+8,GPIO3_C1,gpio,1.8/3.3 (VIO),bidir,GPIO3_C1; VOP_BT1120_D13; SPI1_MOSI_M1; PCIE20_PERSTn_M1; I2S1_SDO2_M2,,radxa-cm3-pinout
+9,MIPI_DSI_TX0_D3N/LVDS_TX0_D3N,dsi,diff,out,MIPI_DSI_TX0_D3N; LVDS_TX0_D3N,,radxa-cm3-pinout
+10,GPIO3_C2,gpio,1.8/3.3 (VIO),bidir,GPIO3_C2; VOP_BT1120_D14; SPI1_MISO_M1; UART5_TX_M1; I2S1_SDO3_M2,,radxa-cm3-pinout
+11,MIPI_DSI_TX0_D3P/LVDS_TX0_D3P,dsi,diff,out,MIPI_DSI_TX0_D3P; LVDS_TX0_D3P,,radxa-cm3-pinout
+12,GPIO3_C3,gpio,1.8/3.3 (VIO),bidir,GPIO3_C3; VOP_BT1120_D15; SPI1_CLK_M1; UART5_RX_M1; I2S1_SCLK_RX_M2,,radxa-cm3-pinout
+13,GND,gnd,0,passive,,,radxa-cm3-pinout
+14,SARADC_IN3,analog,analog (1.8 V),analog,,V1.32: SARADC_IN3 (V1.3 was PCIE_PWREN_H; swapped with J69 pin 37).,radxa-cm3-pinout
+15,EDP_TX_D0P,edp_audio,diff,out,EDP_TX_D0P,,radxa-cm3-pinout
+16,NC,nc,-,nc,,,radxa-cm3-pinout
+17,EDP_TX_D0N,edp_audio,diff,out,EDP_TX_D0N,,radxa-cm3-pinout
+18,GPIO_D5,gpio,1.8/3.3 (VIO),bidir,GPIO0_D5,,radxa-cm3-pinout
+19,GND,gnd,0,passive,,,radxa-cm3-pinout
+20,GPIO_D6,gpio,1.8/3.3 (VIO),bidir,GPIO0_D6,,radxa-cm3-pinout
+21,EDP_TX_D1P,edp_audio,diff,out,EDP_TX_D1P,,radxa-cm3-pinout
+22,GND,gnd,0,passive,,,radxa-cm3-pinout
+23,EDP_TX_D1N,edp_audio,diff,out,EDP_TX_D1N,,radxa-cm3-pinout
+24,GPIO2_C6,gpio,1.8/3.3 (VIO),bidir,GPIO2_C6; CLK32K_OUT1; UART8_RX_M0; SPI1_CS1_M0,,radxa-cm3-pinout
+25,GND,gnd,0,passive,,,radxa-cm3-pinout
+26,NC,nc,-,nc,,V1.32: NC (V1.3 was SARADC_VIN0_KEY/RECOVERY; swapped with J69 pin 93).,radxa-cm3-pinout
+27,EDP_TX_D2P,edp_audio,diff,out,EDP_TX_D2P,,radxa-cm3-pinout
+28,SARADC_VIN1_HW_ID,analog,analog (1.8 V),analog,SARADC_VIN1,,radxa-cm3-pinout
+29,EDP_TX_D2N,edp_audio,diff,out,EDP_TX_D2N,,radxa-cm3-pinout
+30,SARADC_VIN2_HP_HOOK,analog,analog (1.8 V),analog,,,radxa-cm3-pinout
+31,GND,gnd,0,passive,,,radxa-cm3-pinout
+32,GND,gnd,0,passive,,,radxa-cm3-pinout
+33,EDP_TX_D3P,edp_audio,diff,out,EDP_TX_D3P,,radxa-cm3-pinout
+34,PCIE_PWREN_H,pcie_ctrl,verify,depends,,V1.32: PCIE_PWREN_H (V1.3 was 4G_DISABLE).,radxa-cm3-pinout
+35,EDP_TX_D3N,edp_audio,diff,out,EDP_TX_D3N,,radxa-cm3-pinout
+36,HP_DET_L,ctrl,1.8/3.3 (VIO),depends,GPIO4_C6; PWM13_M1; SPI3_CS0_M1; SATA0_ACT_LED; UART9_RX_M1; I2S3_SDI_M1,,radxa-cm3-pinout
+37,GND,gnd,0,passive,,,radxa-cm3-pinout
+38,PDM_SDI2_M0_ADC,audio,diff / VIO,diff,GPIO1_B1; I2S1_SDO2_M0; I2S1_SDI2_M0; PDM_SDI2_M0; PCIE20_WAKEn_M2,,radxa-cm3-pinout
+39,EDP_TX_AUXP,edp_audio,diff,out,EDP_TX_AUXP,,radxa-cm3-pinout
+40,PDM_CLK1_M0,audio,diff / VIO,diff,GPIO1_A4; I2S1_SCLK_RX_M0; UART4_RX_M0; PDM_CLK1_M0; SPDIF_TX_M0,,radxa-cm3-pinout
+41,EDP_TX_AUXN,edp_audio,diff,out,EDP_TX_AUXN,,radxa-cm3-pinout
+42,GND,gnd,0,passive,,,radxa-cm3-pinout
+43,GND,gnd,0,passive,,,radxa-cm3-pinout
+44,I2C3_SCL_ACODEC,i2c,1.8/3.3 (VIO),bidir,GPIO1_A1; I2C3_SCL_M0; UART3_TX_M0; AUDIOPWM_LOUT_N,,radxa-cm3-pinout
+45,USB3_HOST1_DP,usb2,diff,diff,USB_HOST1_DP; --,,radxa-cm3-pinout
+46,I2C3_SDA_ACODEC,i2c,1.8/3.3 (VIO),bidir,GPIO1_A0; I2C3_SDA_M0; UART3_RX_M0; AUDIOPWM_LOUT_P,,radxa-cm3-pinout
+47,USB3_HOST1_DM,usb2,diff,diff,USB_HOST1_DM,,radxa-cm3-pinout
+48,GND,gnd,0,passive,,,radxa-cm3-pinout
+49,GND,gnd,0,passive,,,radxa-cm3-pinout
+50,HPL_OUT,audio,diff / VIO,diff,,,radxa-cm3-pinout
+51,USB3_HOST1_SSTXP,usb3,diff,diff,USB3_HOST1_SSTXP; SATA1_TXP,,radxa-cm3-pinout
+52,HP_SNS,audio,diff / VIO,diff,,,radxa-cm3-pinout
+53,USB3_HOST1_SSTXN,usb3,diff,diff,USB3_HOST1_SSTXN; SATA1_TXN,,radxa-cm3-pinout
+54,HPR_OUT,audio,diff / VIO,diff,,,radxa-cm3-pinout
+55,GND,gnd,0,passive,,,radxa-cm3-pinout
+56,GND,gnd,0,passive,,,radxa-cm3-pinout
+57,USB3_HOST1_SSRXP,usb3,diff,diff,USB3_HOST1_SSRXP; SATA1_RXP,,radxa-cm3-pinout
+58,SPKN_OUT,audio,diff / VIO,diff,,,radxa-cm3-pinout
+59,USB3_HOST1_SSRXN,usb3,diff,diff,USB3_HOST1_SSRXN; SATA1_RXN,,radxa-cm3-pinout
+60,SPKP_OUT,audio,diff / VIO,diff,,,radxa-cm3-pinout
+61,GND,gnd,0,passive,,,radxa-cm3-pinout
+62,GND,gnd,0,passive,,,radxa-cm3-pinout
+63,USB2_HOST2_DP,usb2,diff,diff,USB_HOST2_DP,,radxa-cm3-pinout
+64,MIC1_IN,audio,diff / VIO,diff,,,radxa-cm3-pinout
+65,USB2_HOST2_DM,usb2,diff,diff,USB_HOST2_DM,,radxa-cm3-pinout
+66,MIC2_IN,audio,diff / VIO,diff,,,radxa-cm3-pinout
+67,GND,gnd,0,passive,,,radxa-cm3-pinout
+68,GND,gnd,0,passive,,,radxa-cm3-pinout
+69,USB2_HOST3_DP,usb2,diff,diff,USB_HOST3_DP,,radxa-cm3-pinout
+70,SPDIF_TX_M2,audio,diff / VIO,diff,GPIO4_C4; EDP_HPDIN_M0; SPDIF_TX_M2; SATA2_ACT_LED; I2S3_LRCK_M1,,radxa-cm3-pinout
+71,USB2_HOST3_DM,usb2,diff,diff,USB_HOST3_DM,,radxa-cm3-pinout
+72,GND,gnd,0,passive,,,radxa-cm3-pinout
+73,GND,gnd,0,passive,,,radxa-cm3-pinout
+74,WIFI_PWREN,ctrl,1.8/3.3 (VIO),depends,GPIO0_A0; REFCLK_OUT,,radxa-cm3-pinout
+75,PDM_CLK0_M1,audio,diff / VIO,diff,GPIO3_D6; CIF_D8; EBC_SDDO8; GMAC1_TXD2_M1; UART1_TX_M1; PDM_CLK0_M1,,radxa-cm3-pinout
+76,GND,gnd,0,passive,,,radxa-cm3-pinout
+77,PDM_SDIO_M1,audio,diff / VIO,diff,GPIO3_D7; CIF_D9; EBC_SDDO9; GMAC1_TXD3_M1; UART1_RX_M1; PDM_SDI0_M1,,radxa-cm3-pinout
+78,VCC_BAT-,battery,3.0-4.2 (battery),power,,,radxa-cm3-pinout
+79,PDM_CLK1_M1,audio,diff / VIO,diff,GPIO4_A0; CIF_D10; EBC_SDDO10; GMAC1_TXCLK_M1; PDM_CLK1_M1,,radxa-cm3-pinout
+80,VCC_BAT-,battery,3.0-4.2 (battery),power,,,radxa-cm3-pinout
+81,PDM_SDI1_M1,audio,diff / VIO,diff,GPIO4_A1; CIF_D11; EBC_SDDO11; GMAC1_RXD2_M1; PDM_SDI1_M1,,radxa-cm3-pinout
+82,VCC_BAT-,battery,3.0-4.2 (battery),power,,,radxa-cm3-pinout
+83,PDM_SDI2_M1,audio,diff / VIO,diff,GPIO4_A2; CIF_D12; EBC_SDDO12; GMAC1_RXD3_M1; UART7_TX_M2; PDM_SDI2_M1,,radxa-cm3-pinout
+84,VCC_BAT+,battery,3.0-4.2 (battery),power,,,radxa-cm3-pinout
+85,PDM_SDI3_M1,audio,diff / VIO,diff,GPIO4_A3; CIF_D13; EBC_SDDO13; GMAC1_RXCLK_M1; UART7_RX_M2; PDM_SDI3_M1,,radxa-cm3-pinout
+86,VCC_BAT+,battery,3.0-4.2 (battery),power,,,radxa-cm3-pinout
+87,GPIO_B3,gpio,1.8/3.3 (VIO),bidir,GPIO0_B3; I2C1_SCL; MCU_JTAG_TDO,,radxa-cm3-pinout
+88,VCC_BAT+,battery,3.0-4.2 (battery),power,,,radxa-cm3-pinout
+89,GPIO_B4,gpio,1.8/3.3 (VIO),bidir,GPIO0_B4; I2C1_SDA; PCIE20_BUTTONRSTn; MCU_JTAG_TCK,,radxa-cm3-pinout
+90,TS,other,verify,verify,,,radxa-cm3-pinout
+91,NC,nc,-,nc,,,radxa-cm3-pinout
+92,N17778843,other,verify,verify,,,radxa-cm3-pinout
+93,GPIO_C1,gpio,1.8/3.3 (VIO),bidir,GPIO0_C1; PWM2_M0; NPUAVS; UART0_TX; MCU_JTAG_TDI,,radxa-cm3-pinout
+94,USB_5V_IN,power_in,5.0,power_in,,USB_5V_IN on CM3. J3 never connects 5 V; this pin is GPIO on CM5 (damage if 5 V is applied).,radxa-cm3-pinout
+95,GPIO_C4,gpio,1.8/3.3 (VIO),bidir,GPIO0_C4; PWM5; SPI0_CS1_M0; UART0_RTSn,,radxa-cm3-pinout
+96,USB_5V_IN,power_in,5.0,power_in,,USB_5V_IN on CM3. J3 never connects 5 V; this pin is GPIO on CM5 (damage if 5 V is applied).,radxa-cm3-pinout
+97,USB_OTG0_VBUSDET,usb_ctrl,verify,depends,USB_OTG0_VBUSDET,,radxa-cm3-pinout
+98,USB_5V_IN,power_in,5.0,power_in,,USB_5V_IN on CM3. J3 never connects 5 V; this pin is GPIO on CM5 (damage if 5 V is applied).,radxa-cm3-pinout
+99,GND,gnd,0,passive,,,radxa-cm3-pinout
+100,GND,gnd,0,passive,,,radxa-cm3-pinout

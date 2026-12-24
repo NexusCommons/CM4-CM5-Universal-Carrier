@@ -34,7 +34,8 @@
     "gpio_header": "no",
     "fan": "no",
     "usb_pd": "no",
-    "analog_audio": "no"
+    "analog_audio": "no",
+    "j3_usb3_host": "no"
   },
   "notes": [
     "RADXA_5V_HDMI must be open: pin 106 is USB3_OTG0_SSTX2N on ArmSoM.",
