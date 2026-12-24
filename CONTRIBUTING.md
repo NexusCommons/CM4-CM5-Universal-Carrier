@@ -30,7 +30,7 @@ Corrections from module owners, firmware maintainers and people with hardware on
    python software/capability.py --all
    ```
 
-   Snapshot capture needs Playwright with Chromium; it is optional for data-only changes. If `docs/images/viewer-*.jpg` changes, include the refreshed images in the same PR.
+   Snapshot capture needs Playwright with Chromium; it is optional for data-only changes. If viewer images (`docs/images/viewer-*.jpg` or `radxa-cm5-j3-lift.jpg`) change, include the refreshed images in the same PR.
 
 6. Include a short note in the PR describing **what source changed** and **which carrier rule is affected**. A measurement photo/scope trace is ideal evidence for a conflict closure.
 
@@ -50,7 +50,7 @@ Open an issue with module id, SKU/revision, carrier profile/jumpers, test, instr
 
 - Python 3.11+, PyYAML for the matrix tools; NumPy, pygltflib and Pillow for the concept GLBs and embedded textures. Keep tools deterministic and offline; do not rely on system fonts or network assets.
 - Add `SPDX-License-Identifier` headers to new files (`GPL-3.0-only` for tools/software, `CERN-OHL-S-2.0` for hardware where the format permits, `CC-BY-SA-4.0` for docs).
-- Do not edit generated files under `matrix/`, `models/`, `exports/`, `docs/index.html`, `docs/matrix.html`, `docs/images/viewer-*.jpg`, `docs/images/carrier-block-diagram.svg` or `hardware/netlist/` by hand. Edit sources and rebuild; snapshots are refreshed with `tools/capture_viewer_snapshots.py`.
+- Do not edit generated files under `matrix/`, `models/`, `exports/`, `docs/index.html`, `docs/matrix.html`, `docs/images/viewer-*.jpg`, `docs/images/radxa-cm5-j3-lift.jpg`, `docs/images/carrier-block-diagram.svg` or `hardware/netlist/` by hand. Edit sources and rebuild; snapshots are refreshed with `tools/capture_viewer_snapshots.py`.
 - Mechanical-concept GLBs and textures must stay first-party approximations; do not commit vendor CAD, vendor 3D models, vendor artwork or third-party fonts. No copper routing is implied by the concept textures; do not add invented traces while the carrier is unrouted.
 - Changing `viewer.json` controls, J3 layers or constraints must keep J3 DNP by default, Radxa-only, and never 5 V on J3 pins 94/96/98. Update `tests/test_viewer.py` and `docs/viewer.md` with any new control, preset or download.
 - J3 safety rule: never route 5 V to J3 pins 94/96/98 and never default J3 to populated; changing that rule requires maintainer review and a conflict update.

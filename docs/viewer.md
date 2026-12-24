@@ -91,12 +91,15 @@ under `matrix/` and `data/`.
   `power_input_and_regulators`, `ethernet_magjack`, `hdmi0`, `usb2_host`, `microsd`, `m2_nvme`
   and `profile_headers`; those names drive the inspector. Each module GLB is a single
   `module_<id>` node. `j3-optional.glb` contains `j3_socket` and `j3_usb3_port`.
-- **Textures:** carrier, module and M.2 card top/bottom surfaces are PNG RGBA textures embedded
-  in the GLBs with `TEXCOORD_0` and `alphaMode: "MASK"`. Alpha cuts the rounded board corners
-  and mounting-hole bores. No external image files are needed.
-- **Determinism:** textures use Pillow primitives and a built-in 5x7 bitmap font, so no system
-  font is required. The CI pins Pillow, NumPy and pygltflib and confirms regenerated models
-  match the committed files.
+- **Textures:** carrier top/bottom, module top/bottom and the M.2 card top are indexed-colour
+  PNG textures embedded in the GLBs with `TEXCOORD_0` and `alphaMode: "MASK"`. One transparent
+  palette entry cuts the rounded board corners and mounting-hole bores; all other entries are
+  flat sRGB colours. No external image files are needed.
+- **Determinism:** textures use Pillow primitives and a built-in 5x7 bitmap font, then an
+  in-repo indexed PNG encoder (no system font or platform PNG filter heuristics). GLB
+  vertices, normals and UVs are quantized and signed zeros normalized before float32 output,
+  so Windows and Linux generate byte-identical models. The CI pins Pillow, NumPy and pygltflib
+  and confirms regenerated models match the committed files.
 - **First-party geometry:** connector shells, barrels, sockets, shields, passives, coin cell
   holder, VSEL switch, headers, M.2 card and module bodies are simple first-party triangle
   meshes; no STEP, vendor 3D or KiCad library model is redistributed.
