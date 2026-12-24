@@ -13,7 +13,7 @@ Corrections from module owners, firmware maintainers and people with hardware on
 
 ## Changing the matrix
 
-1. Edit the **source** data only: `data/pinout/<module>.csv`, `data/third-connector/*.csv`, `data/modules.yaml`, `data/sources.yaml`, `data/carrier-contract.yaml`, `data/conflicts.yaml`, `software/profiles/*.json`, `tools/generate_viewer_assets.py`, `viewer.json`.
+1. Edit the **source** data only: `data/pinout/<module>.csv`, `data/third-connector/*.csv`, `data/modules.yaml`, `data/sources.yaml`, `data/carrier-contract.yaml`, `data/conflicts.yaml`, `software/profiles/*.json`, `tools/concept_layout.py`, `tools/concept_surface.py`, `tools/mini_glb.py`, `tools/generate_viewer_assets.py`, `viewer.json`.
 2. Cite the vendor document and revision for every factual change. Add a new source to `data/sources.yaml` first if needed.
 3. If a pin changes its voltage, direction or boot behavior, check whether it creates or removes a conflict; update `data/conflicts.yaml` and the relevant docs (`docs/conflicts.md`, `docs/verification-plan.md`) in the same PR.
 4. If you change the carrier baseline, update `data/carrier-contract.yaml`, the affected feature description in `docs/architecture.md` / `docs/schematic-plan.md`, and the generated files.
@@ -23,10 +23,14 @@ Corrections from module owners, firmware maintainers and people with hardware on
    python tools/build_matrix.py
    python tools/generate_viewer_assets.py
    python ../hardware-viewer/tools/build_viewer.py viewer.json
+   python tools/capture_viewer_snapshots.py   # when viewer geometry or copy changes
    python tools/build_matrix.py --check
+   python ../hardware-viewer/tools/build_viewer.py viewer.json --check
    python -m unittest discover -s tests -v
    python software/capability.py --all
    ```
+
+   Snapshot capture needs Playwright with Chromium; it is optional for data-only changes. If `docs/images/viewer-*.jpg` changes, include the refreshed images in the same PR.
 
 6. Include a short note in the PR describing **what source changed** and **which carrier rule is affected**. A measurement photo/scope trace is ideal evidence for a conflict closure.
 
@@ -44,8 +48,9 @@ Open an issue with module id, SKU/revision, carrier profile/jumpers, test, instr
 
 ## Code style
 
-- Python 3.11+, PyYAML for the matrix tools; NumPy and pygltflib for the concept GLBs. Keep tools deterministic and offline.
+- Python 3.11+, PyYAML for the matrix tools; NumPy, pygltflib and Pillow for the concept GLBs and embedded textures. Keep tools deterministic and offline; do not rely on system fonts or network assets.
 - Add `SPDX-License-Identifier` headers to new files (`GPL-3.0-only` for tools/software, `CERN-OHL-S-2.0` for hardware where the format permits, `CC-BY-SA-4.0` for docs).
-- Do not edit generated files under `matrix/`, `models/`, `exports/`, `docs/index.html`, `docs/matrix.html`, `docs/images/carrier-block-diagram.svg` or `hardware/netlist/` by hand. Edit sources and rebuild.
-- Mechanical-concept GLBs must stay first-party approximations; do not commit vendor CAD or vendor 3D models.
+- Do not edit generated files under `matrix/`, `models/`, `exports/`, `docs/index.html`, `docs/matrix.html`, `docs/images/viewer-*.jpg`, `docs/images/carrier-block-diagram.svg` or `hardware/netlist/` by hand. Edit sources and rebuild; snapshots are refreshed with `tools/capture_viewer_snapshots.py`.
+- Mechanical-concept GLBs and textures must stay first-party approximations; do not commit vendor CAD, vendor 3D models, vendor artwork or third-party fonts. No copper routing is implied by the concept textures; do not add invented traces while the carrier is unrouted.
+- Changing `viewer.json` controls, J3 layers or constraints must keep J3 DNP by default, Radxa-only, and never 5 V on J3 pins 94/96/98. Update `tests/test_viewer.py` and `docs/viewer.md` with any new control, preset or download.
 - J3 safety rule: never route 5 V to J3 pins 94/96/98 and never default J3 to populated; changing that rule requires maintainer review and a conflict update.

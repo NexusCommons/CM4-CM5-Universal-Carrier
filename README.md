@@ -26,7 +26,7 @@
 
 | You need | Go to |
 |---|---|
-| To see the carrier, optional third socket and nine module overlays in 3D | [3D concept viewer](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/) |
+| To configure the carrier in 3D with any of the nine modules, optional J3 and keepout plan | [3D configurator](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/) &middot; [Viewer notes](docs/viewer.md) |
 | Can I fit module X on carrier Y, and what breaks? | [Live matrix explorer](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html) · [Matrix summary](matrix/summary.md) |
 | A module-specific pinout and carrier rules | [Module quick cards](matrix/module-cards/README.md) |
 | The optional third 100-pin connector (Radxa J1 → carrier J3) | [Third-connector comparison](matrix/third-connector-compatibility.md) |
@@ -46,7 +46,7 @@
 | Interface netlist and KiCad interface sheet | Generated; ERC 0 errors, 60 expected single-use global-label warnings |
 | Feature schematics (power, Ethernet, HDMI, USB, SD, M.2) | Not captured; specified in [Schematic plan](docs/schematic-plan.md) |
 | Footprints, PCB layout, fabrication data | Not started; gated on the [verification plan](docs/verification-plan.md) |
-| 3D concept viewer | Live at [fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/): carrier, keepouts, optional J3 and nine module overlays |
+| 3D concept viewer | Live at [fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/): configurable carrier, nine module overlays, optional J3 and USB 3.0, keepout presets, inspector and downloads |
 | Matrix explorer | Live at [.../matrix.html](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html) |
 
 > Do not fabricate from this repository yet. The matrix is transcribed from vendor documentation and has open hardware-verification items.
@@ -103,7 +103,7 @@ Detailed requirements: [Architecture](docs/architecture.md) · [Power](docs/powe
 
 | Form | Use |
 |---|---|
-| [Live explorer](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/) | Search and filter all 200 pins; click a row for treatment, conflicts and per-module details |
+| [Live explorer](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html) | Search and filter all 200 pins; click a row for treatment, conflicts and per-module details |
 | [Module quick cards](matrix/module-cards/README.md) | One-page per-module reference: profile, power, special pins, conflicts, features |
 | [Support matrix](matrix/support-matrix.md) | Module-selection table: feature status per module |
 | [Third-connector comparison](matrix/third-connector-compatibility.md) | Optional Radxa J1 → carrier J3: 100 pins, what is shared, what stays NC, never-5-V pins |
@@ -131,8 +131,8 @@ Detailed requirements: [Architecture](docs/architecture.md) · [Power](docs/powe
 
 ```text
 CM4-CM5-Universal-Carrier/
-├─ models/                      generated concept GLBs: carrier, keepouts, optional J3, nine modules
-├─ viewer.json                  hardware-viewer manifest for the 3D concept viewer
+├─ models/                      generated concept GLBs (carrier, keepouts, optional J3, nine modules) + viewer-downloads.json
+├─ viewer.json                  hardware-viewer configurator manifest: controls, presets, layers, inspector, downloads
 ├─ exports/                     self-contained 3D viewer copy
 ├─ data/
 │  ├─ modules.yaml              module catalog, power budgets, caveats, sources
@@ -146,8 +146,8 @@ CM4-CM5-Universal-Carrier/
 │  ├─ netlist/                  interface and J3 netlists
 │  └─ CM4-CM5-Universal-Carrier/  KiCad interface sheet seed and notes
 ├─ docs/                        architecture, design rules, power, schematic plan, mechanical,
-│                               software, conflicts, verification plan, references
-│  ├─ index.html                generated 3D viewer (Pages landing page)
+│                               software, conflicts, verification plan, references, viewer notes
+│  ├─ index.html                generated 3D configurator (Pages landing page)
 │  └─ matrix.html               generated pin matrix explorer
 ├─ software/                    capability schema, profiles and reference loader
 ├─ tools/  tests/  reports/     generators, validation, CI artefacts
@@ -156,38 +156,52 @@ CM4-CM5-Universal-Carrier/
 
 ## Working with the data
 
-Requires Python 3.11+ and PyYAML.
+Requires Python 3.11+, PyYAML, NumPy, pygltflib and Pillow. Snapshot capture additionally needs Playwright with Chromium.
 
 ```powershell
 python tools/build_matrix.py          # regenerate matrix, module cards, J3 comparison, netlists, schematic seed, matrix explorer
-python tools/generate_viewer_assets.py  # regenerate concept GLBs (numpy + pygltflib)
+python tools/generate_viewer_assets.py  # regenerate concept GLBs, embedded textures and viewer-downloads.json
 python ../hardware-viewer/tools/build_viewer.py viewer.json  # rebuild docs/index.html + exports/carrier-viewer.html
+python tools/capture_viewer_snapshots.py  # optional: recapture docs/images/viewer-*.jpg with Playwright
 python tools/build_matrix.py --check  # validate data + confirm generated matrix files are current
 python -m unittest discover -s tests -v
 python software/capability.py --all
 ```
 
-Edit sources only: `data/pinout/*.csv`, `data/third-connector/*.csv`, `data/modules.yaml`, `data/sources.yaml`, `data/carrier-contract.yaml`, `data/conflicts.yaml`, `software/profiles/*.json`, `tools/generate_viewer_assets.py`, `viewer.json`. Do not hand-edit `matrix/`, `docs/matrix.html`, `docs/index.html`, the GLBs, exports, block diagram, netlists or the KiCad seed; rebuild them.
+Edit sources only: `data/pinout/*.csv`, `data/third-connector/*.csv`, `data/modules.yaml`, `data/sources.yaml`, `data/carrier-contract.yaml`, `data/conflicts.yaml`, `software/profiles/*.json`, `tools/concept_layout.py`, `tools/concept_surface.py`, `tools/mini_glb.py`, `tools/generate_viewer_assets.py`, `viewer.json`. Do not hand-edit `matrix/`, `docs/matrix.html`, `docs/index.html`, `docs/images/viewer-*.jpg`, the GLBs, `models/viewer-downloads.json`, exports, block diagram, netlists or the KiCad seed; rebuild them. Snapshot JPEGs are refreshed with the capture script.
 
 The validator fails on missing/duplicate pins, unknown sources, overlapping carrier blocks, stale generated files, or any power/ground/reference mismatch not covered by a conflict rule. See [CONTRIBUTING.md](CONTRIBUTING.md) for adding a module or correcting a pin.
 
 ## 3D concept viewer
 
-<a href="https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/"><img src="docs/images/viewer-hero.jpg" alt="CM4 / CM5 Universal Carrier 3D concept viewer" width="920"></a>
+<a href="https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/"><img src="docs/images/viewer-hero.jpg" alt="CM4 / CM5 Universal Carrier 3D configurator showing the Rev A carrier concept with a Raspberry Pi CM5 overlay" width="920"></a>
 
-The Pages landing page is a self-contained WebGL viewer built with the shared [`hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) engine. It shows a **mechanical concept** carrier (not a routed PCB), the optional J3 third socket and USB 3.0 port, keepout outlines and overlays for all nine modules. Use the sidebar to toggle layers, **Solo** a module, open **Layers**, and drag **Lift module** to separate the overlay from the carrier.
+The Pages landing page is a self-contained WebGL configurator built with the shared [`hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) engine. It shows a **mechanical floorplan concept** of the Rev A carrier (not a routed PCB): textured solder mask, silkscreen and pads, detailed first-party connector and component shapes, an implied M.2 2280 card, the optional J3 third socket and USB 3.0 port, and overlays for all nine modules.
+
+- **Configure:** pick one of the nine modules, show or hide the module overlay, fit J3 and its USB 3.0 port, or turn on the floorplan keepouts.
+- **Presets:** `Pi CM5 baseline`, `Radxa CM5 + J3`, `Radxa CM3 + J3`, `Keepout plan` and `Carrier only`.
+- **Rules on screen:** switching to a non-Radxa module clears J3 automatically, and the status card shows the voltage profile, J3 safety rule or any invalid J3 combination.
+- **Inspect:** click a part for its carrier role, pin notes and open items; use `Lift module` to separate the selected overlay from the carrier.
+- **Views:** 3/4 Top, Top, I/O edge, Side and 3/4 Bottom; drag to orbit, scroll to zoom, and use PNG for the current view.
+- **Downloads:** export the visible scene as a GLB, or download the selected module's generated quick card (`.md`) and 200-pin source matrix (`.csv`).
 
 <p align="center">
-  <img src="docs/images/radxa-cm5-j3-lift.jpg" alt="Radxa CM5 overlay lifted over the carrier with optional J3 socket and USB 3.0 port visible" width="760">
+  <img src="docs/images/radxa-cm5-j3-lift.jpg" alt="Radxa CM5 overlay lifted over the carrier with optional J3 socket and USB 3.0 port visible" width="780">
+</p>
+<p align="center">
+  <img src="docs/images/viewer-keepout-plan.jpg" alt="Carrier floorplan with cyan module outline, amber antenna keepout and red J3 site" width="780">
 </p>
 
 | Source | Purpose |
 |---|---|
-| [`tools/generate_viewer_assets.py`](tools/generate_viewer_assets.py) | Generates the carrier, keepout, J3 and module GLBs under `models/` |
-| [`viewer.json`](viewer.json) | hardware-viewer manifest: groups, copy, inspector entries, camera and explode settings |
-| [`tools/mini_glb.py`](tools/mini_glb.py) | First-party triangle-mesh GLB builder |
+| [`tools/generate_viewer_assets.py`](tools/generate_viewer_assets.py) | Generates the carrier, keepout, J3 and nine module GLBs, embedded textures and `models/viewer-downloads.json` |
+| [`tools/concept_layout.py`](tools/concept_layout.py) | Shared millimetre floorplan coordinates used by geometry and textures |
+| [`tools/concept_surface.py`](tools/concept_surface.py) | Deterministic silkscreen, pad and solder-mask textures with a built-in bitmap font |
+| [`tools/mini_glb.py`](tools/mini_glb.py) | First-party triangle-mesh and textured-plane GLB builder |
+| [`viewer.json`](viewer.json) | hardware-viewer manifest: controls, presets, layers, constraints, inspector, camera, downloads |
+| [`tools/capture_viewer_snapshots.py`](tools/capture_viewer_snapshots.py) | Playwright snapshot script for the README and [viewer notes](docs/viewer.md) images |
 
-The GLBs are first-party approximations from the carrier contract and published module dimensions; no vendor CAD is redistributed. The J3 and antenna keepout positions are planning estimates to be confirmed from vendor 2D/3D files.
+All models and textures are first-party approximations from the carrier contract and published module outlines; no vendor CAD or vendor artwork is redistributed. The GLBs are Y-up in metres, built deterministically from millimetres. Pads, silkscreen, component placement and the M.2 card are illustrative and **no copper routing is implied**. The J3 and antenna keepout positions are planning estimates to be confirmed from vendor 2D/3D files. See [docs/viewer.md](docs/viewer.md) for the full viewer notes and snapshot gallery.
 
 ## Hardware seed
 
