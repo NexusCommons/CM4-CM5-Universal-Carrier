@@ -1,8 +1,9 @@
 {
   "schema": "fortney.hardware-viewer/v1",
   "page": {
-    "title": "CM4 / CM5 Universal Carrier | 3D Configurator | FortneyMFG",
+    "title": "CM4 / CM5 Universal Carrier | 3D Configurator | AgOpenNexus",
     "eyebrow": [
+      "AgOpenNexus",
       "Open hardware",
       "Rev A mechanical concept",
       "CERN-OHL-S-2.0"
@@ -29,8 +30,8 @@
       "Scroll to zoom",
       "Click a part"
     ],
-    "mark_html": "FortneyMFG <span class=\"sep\">/</span> Open hardware",
-    "note_html": "Rev A mechanical floorplan concept: pads, silkscreen, components and the M.2 card are illustrative, no copper routing is implied, and module overlays are first-party approximations from published outlines, not vendor CAD. Keepout frames (cyan module outline, amber antenna candidate, red J3 site) are planning estimates to verify against vendor 2D/3D files. <strong>J3 is DNP by default</strong>, Radxa-only, and must never see 5 V on pins 94/96/98.",
+    "mark_html": "AgOpenNexus <span class=\"sep\">/</span> Open hardware",
+    "note_html": "Rev A mechanical floorplan concept: pads, silkscreen, components and the M.2 card are illustrative, no copper routing is implied, and module overlays are first-party approximations from published outlines, not vendor CAD. Keepout frames (cyan module outline, amber antenna candidate, red J3 site) are planning estimates to verify against vendor 2D/3D files. <strong>J3 is DNP by default</strong>, Radxa-only, and must never see 5 V on pins 94/96/98.<footer style=\"margin-top:1rem;font-size:.85em\">Supported by <a href=\"https://fortneymfg.com\">FortneyMFG</a></footer>",
     "count_noun": "layers visible",
     "stage_badge": "Rev A mechanical concept"
   },
@@ -703,7 +704,7 @@
       ],
       "link": {
         "label": "Third-connector comparison",
-        "url": "https://github.com/FortneyManufacturingLLC/CM4-CM5-Universal-Carrier/blob/main/matrix/third-connector-compatibility.md"
+        "url": "https://github.com/NexusCommons/CM4-CM5-Universal-Carrier/blob/main/matrix/third-connector-compatibility.md"
       }
     },
     "j3_usb3_port": {
@@ -1004,5 +1005,10 @@
       "docs/index.html",
       "exports/carrier-viewer.html"
     ]
+  },
+  "brand": {
+    "wordmark": "docs/assets/agopennexus-wordmark.svg",
+    "favicon": "docs/assets/agopennexus-favicon.svg",
+    "wordmark_width": 250
   }
 }
