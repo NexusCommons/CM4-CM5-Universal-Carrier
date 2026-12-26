@@ -7,8 +7,8 @@ The Pages landing page is a self-contained WebGL configurator built with the sha
 engine. This repository carries only `viewer.json`, the generated GLBs under `models/` and
 first-party generator scripts. There is no third-party JavaScript dependency and no vendor CAD.
 
-- **Live:** <https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/>
-- **Matrix explorer:** <https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html>
+- **Live:** <https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/>
+- **Matrix explorer:** <https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/matrix.html>
 - **Offline copy:** `exports/carrier-viewer.html` (identical to `docs/index.html`)
 
 ## What the viewer is - and is not

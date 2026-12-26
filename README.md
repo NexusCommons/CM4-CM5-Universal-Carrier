@@ -1,12 +1,6 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/fortneymfg-wordmark-white.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/fortneymfg-wordmark-color.svg">
-    <img src="docs/assets/fortneymfg-wordmark-color.svg" alt="FortneyMFG" width="420">
-  </picture>
-</p>
+<h2 align="center">AgOpenNexus</h2>
 
 <h1 align="center">CM4 / CM5 Universal Carrier</h1>
 
@@ -15,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/"><img alt="Live 3D concept viewer" src="https://img.shields.io/badge/3D%20VIEWER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
-  <a href="https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html"><img alt="Live matrix explorer" src="https://img.shields.io/badge/MATRIX%20EXPLORER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
+  <a href="https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/"><img alt="Live 3D concept viewer" src="https://img.shields.io/badge/3D%20VIEWER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
+  <a href="https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/matrix.html"><img alt="Live matrix explorer" src="https://img.shields.io/badge/MATRIX%20EXPLORER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="matrix/summary.md"><img alt="Matrix 200 pins x 9 modules" src="https://img.shields.io/badge/MATRIX-200%20pins%20%C3%97%209%20modules%20%2B%20J3-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="LICENSE"><img alt="Hardware: CERN-OHL-S-2.0" src="https://img.shields.io/badge/HARDWARE-CERN--OHL--S--2.0-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="NOTICE"><img alt="Tools GPL-3.0-only, docs CC-BY-SA-4.0" src="https://img.shields.io/badge/TOOLS%20%2F%20DOCS-GPL--3.0--only%20%2F%20CC--BY--SA--4.0-19457D?style=flat-square&labelColor=BCC4CC"></a>
@@ -26,8 +20,8 @@
 
 | You need | Go to |
 |---|---|
-| To configure the carrier in 3D with any of the nine modules, optional J3 and keepout plan | [3D configurator](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/) &middot; [Viewer notes](docs/viewer.md) |
-| Can I fit module X on carrier Y, and what breaks? | [Live matrix explorer](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html) · [Matrix summary](matrix/summary.md) |
+| To configure the carrier in 3D with any of the nine modules, optional J3 and keepout plan | [3D configurator](https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/) &middot; [Viewer notes](docs/viewer.md) |
+| Can I fit module X on carrier Y, and what breaks? | [Live matrix explorer](https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/matrix.html) · [Matrix summary](matrix/summary.md) |
 | A module-specific pinout and carrier rules | [Module quick cards](matrix/module-cards/README.md) |
 | The optional third 100-pin connector (Radxa J1 → carrier J3) | [Third-connector comparison](matrix/third-connector-compatibility.md) |
 | The carrier design rules | [Design rules](docs/design-rules.md) · [Conflict register](docs/conflicts.md) |
@@ -46,8 +40,8 @@
 | Interface netlist and KiCad interface sheet | Generated; ERC 0 errors, 60 expected single-use global-label warnings |
 | Feature schematics (power, Ethernet, HDMI, USB, SD, M.2) | Not captured; specified in [Schematic plan](docs/schematic-plan.md) |
 | Footprints, PCB layout, fabrication data | Not started; gated on the [verification plan](docs/verification-plan.md) |
-| 3D concept viewer | Live at [fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/): configurable carrier, nine module overlays, optional J3 and USB 3.0, keepout presets, inspector and downloads |
-| Matrix explorer | Live at [.../matrix.html](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html) |
+| 3D concept viewer | Live at [nexuscommons.github.io/CM4-CM5-Universal-Carrier](https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/): configurable carrier, nine module overlays, optional J3 and USB 3.0, keepout presets, inspector and downloads |
+| Matrix explorer | Live at [.../matrix.html](https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/matrix.html) |
 
 > Do not fabricate from this repository yet. The matrix is transcribed from vendor documentation and has open hardware-verification items.
 
@@ -103,7 +97,7 @@ Detailed requirements: [Architecture](docs/architecture.md) · [Power](docs/powe
 
 | Form | Use |
 |---|---|
-| [Live explorer](https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html) | Search and filter all 200 pins; click a row for treatment, conflicts and per-module details |
+| [Live explorer](https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/matrix.html) | Search and filter all 200 pins; click a row for treatment, conflicts and per-module details |
 | [Module quick cards](matrix/module-cards/README.md) | One-page per-module reference: profile, power, special pins, conflicts, features |
 | [Support matrix](matrix/support-matrix.md) | Module-selection table: feature status per module |
 | [Third-connector comparison](matrix/third-connector-compatibility.md) | Optional Radxa J1 → carrier J3: 100 pins, what is shared, what stays NC, never-5-V pins |
@@ -119,7 +113,7 @@ Detailed requirements: [Architecture](docs/architecture.md) · [Power](docs/powe
 
 **Coverage:** 200 pins × 9 modules = 1,800 assignments. Each row has a signal, kind, voltage, direction, alternate functions, boot/reset notes where documented, and a source.
 
-<a href="https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/matrix.html"><img src="docs/images/matrix-explorer.jpg" alt="CM4 / CM5 pin matrix explorer" width="760"></a>
+<a href="https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/matrix.html"><img src="docs/images/matrix-explorer.jpg" alt="CM4 / CM5 pin matrix explorer" width="760"></a>
 
 **Data notes:**
 - Blank `boot_function` or `reset_state` means no boot-strap behavior was documented in the reviewed source; it does not prove none exists.
@@ -174,7 +168,7 @@ The validator fails on missing/duplicate pins, unknown sources, overlapping carr
 
 ## 3D concept viewer
 
-<a href="https://fortneymanufacturingllc.github.io/CM4-CM5-Universal-Carrier/"><img src="docs/images/viewer-hero.jpg" alt="CM4 / CM5 Universal Carrier 3D configurator showing the Rev A carrier concept with a Raspberry Pi CM5 overlay" width="920"></a>
+<a href="https://nexuscommons.github.io/CM4-CM5-Universal-Carrier/"><img src="docs/images/viewer-hero.jpg" alt="CM4 / CM5 Universal Carrier 3D configurator showing the Rev A carrier concept with a Raspberry Pi CM5 overlay" width="920"></a>
 
 The Pages landing page is a self-contained WebGL configurator built with the shared [`hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) engine. It shows a **mechanical floorplan concept** of the Rev A carrier (not a routed PCB): textured solder mask, silkscreen and pads, detailed first-party connector and component shapes, an implied M.2 2280 card, the optional J3 third socket and USB 3.0 port, and overlays for all nine modules.
 
@@ -225,3 +219,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [SECU
 | Names, logos and brand assets | **All rights reserved** | [`TRADEMARKS.md`](TRADEMARKS.md) |
 
 Vendor documents are not redistributed; pinout facts are recorded with citations. Raspberry Pi, Radxa, ArmSoM, Libre Computer, Pine64, SOQuartz, HDMI, KiCad and other names are trademarks of their respective owners. See [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+<sub>Supported by <a href="https://fortneymfg.com">FortneyMFG</a>.</sub>

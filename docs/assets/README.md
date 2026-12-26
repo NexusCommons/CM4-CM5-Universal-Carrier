@@ -15,5 +15,8 @@ Identity palette: **Navy `#19457D` (RGB 25, 69, 125)** and **Cool Silver `#BCC4C
 
 These files are brand assets of Fortney Manufacturing LLC and are **all rights reserved**; they
 are not licensed under the repository's CERN-OHL-S-2.0, GPL-3.0-only or CC-BY-SA-4.0 grants.
-See [`TRADEMARKS.md`](../../TRADEMARKS.md). The README and the explorer top bar use these
-local copies.
+See [`TRADEMARKS.md`](../../TRADEMARKS.md). The AgOpenNexus viewer and explorer select the local text wordmark through their existing branding settings.
+
+## AgOpenNexus viewer identity
+
+`agopennexus-wordmark.svg` renders the project name as plain text. `agopennexus-favicon.svg` renders the initials AN. These frontend assets were generated for this hardware project.
